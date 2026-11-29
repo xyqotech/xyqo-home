@@ -377,7 +377,7 @@ export const projectsFr: Record<ProjectSlug, Project> = {
     },
     media: [
       {
-        src: '/projects/contract-reader/interface.png',
+        src: '/projects/contract-reader/interface.jpg',
         alt: 'Interface de Contract Reader avec le bandeau « démo momentanément indisponible »',
         caption: "L'interface de dépôt, démo en pause",
         width: 1280,

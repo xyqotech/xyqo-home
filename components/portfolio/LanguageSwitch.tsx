@@ -14,22 +14,23 @@ export default function LanguageSwitch({ current, label }: { current: Locale; la
         {locales.map((locale) => (
           <li key={locale}>
             {locale === current ? (
-              <span
-                aria-current="true"
-                aria-label={`${locale.toUpperCase()} – ${names[locale]}`}
-                className="block rounded bg-console-surface px-2 py-1 text-console-accent"
-              >
+              <span aria-current="true" className="block rounded bg-console-surface px-2 py-1 text-console-accent">
                 {locale.toUpperCase()}
+                <span className="sr-only" lang={locale}>
+                  {' '}
+                  {names[locale]}
+                </span>
               </span>
             ) : (
+              // Le nom accessible (« EN English ») contient le texte visible : règle axe label-content-name-mismatch.
               <Link
                 href={switchLocalePath(pathname, locale)}
                 hrefLang={locale}
                 lang={locale}
-                aria-label={`${locale.toUpperCase()} – ${names[locale]}`}
                 className="block rounded px-2 py-1 text-console-muted hover:text-console-text"
               >
                 {locale.toUpperCase()}
+                <span className="sr-only"> {names[locale]}</span>
               </Link>
             )}
           </li>

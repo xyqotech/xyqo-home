@@ -368,7 +368,7 @@ export const projectsEn: Record<ProjectSlug, Project> = {
     },
     media: [
       {
-        src: '/projects/contract-reader/interface.png',
+        src: '/projects/contract-reader/interface.jpg',
         alt: 'Contract Reader interface with the "demo temporarily unavailable" banner',
         caption: 'The upload interface, demo paused',
         width: 1280,
