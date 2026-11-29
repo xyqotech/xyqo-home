@@ -1,9 +1,11 @@
 import type { Project, ProjectSlug } from './types';
 import { excerptCode } from './test-excerpts';
+import { storiesFr } from './stories.fr';
 
 export const projectsFr: Record<ProjectSlug, Project> = {
   qa360: {
     slug: 'qa360',
+    story: storiesFr.qa360,
     name: 'QA360',
     pitch: "Un résultat de test qu'on peut remettre à quelqu'un qui ne vous fait pas confiance.",
     badge: { label: 'Licence MIT · v3.0.0', tone: 'info' },
@@ -84,6 +86,7 @@ export const projectsFr: Record<ProjectSlug, Project> = {
   },
   senbimo: {
     slug: 'senbimo',
+    story: storiesFr.senbimo,
     name: 'SenBimo',
     pitch:
       'Plateforme sénégalaise de logement : location courte durée et gestion locative longue durée, dans un même produit.',
@@ -190,6 +193,7 @@ export const projectsFr: Record<ProjectSlug, Project> = {
   },
   ytosign: {
     slug: 'ytosign',
+    story: storiesFr.ytosign,
     name: 'Ytosign',
     pitch:
       "Signature électronique auto-hébergeable : les signataires n'ont besoin ni de compte ni d'application, juste d'un lien et d'un code reçu par e-mail.",
@@ -351,6 +355,7 @@ export const projectsFr: Record<ProjectSlug, Project> = {
   },
   'contract-reader': {
     slug: 'contract-reader',
+    story: storiesFr['contract-reader'],
     name: 'Contract Reader',
     pitch:
       "Analyse de contrats PDF par l'IA : parties, obligations, finances, risques et conformité RGPD, restitués dans un rapport « Board-Ready ».",

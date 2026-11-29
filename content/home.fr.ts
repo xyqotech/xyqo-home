@@ -38,9 +38,20 @@ export const homeFr: HomeContent = {
   projectsSection: {
     title: 'Réalisations',
     intro:
-      "Cinq produits conçus, construits et exploités de bout en bout. Chaque étude de cas détaille l'architecture, les tests, la CI et ce qui reste à faire.",
+      "Cinq produits conçus, construits et exploités de bout en bout. Chaque étude de cas commence par l'essentiel en langage courant, puis détaille l'architecture, les tests et ce qui reste à faire.",
     readCaseStudy: "Lire l'étude de cas",
     stackLabel: 'Technologies',
+    audienceLabel: 'Pour qui :',
+    ecosystem: {
+      title: 'Trois produits qui travaillent ensemble',
+      caption: 'Chaque maillon a son étude de cas. QA360 et Contract Reader sont des produits indépendants.',
+      nodes: [
+        { slug: 'senbimo', tag: 'plateforme de logement' },
+        { slug: 'ytosign', tag: 'signature électronique' },
+        { slug: 'kalmqa-lab', tag: 'infrastructure et supervision' },
+      ],
+      links: ['fait signer ses baux avec', 'déployé et supervisé par'],
+    },
   },
   testing: {
     title: 'Tests automatisés',
@@ -60,8 +71,8 @@ export const homeFr: HomeContent = {
     site: {
       name: 'xyqo.ai (ce site)',
       coverage: {
-        unit: '5 specs de contenu : FR et EN identiques, aucune donnée personnelle, chiffres de cette matrice recoupés',
-        e2e: '9 specs, sur ordinateur et sur Pixel 7',
+        unit: '6 specs de contenu : FR et EN identiques, aucune donnée personnelle, chiffres de cette matrice et des récits recoupés',
+        e2e: '10 specs, sur ordinateur et sur Pixel 7',
         focus: 'axe WCAG 2.2 AA sur chaque page, en-têtes de sécurité et CSP, SEO, liens internes',
         ci: 'À chaque PR : lint, types, tests et Lighthouse CI (performance ≥ 90, le reste ≥ 95)',
       },
@@ -239,6 +250,22 @@ export const homeFr: HomeContent = {
     links: 'Liens',
     codeOnRequest: 'code présenté sur demande',
     media: 'Aperçu',
+    skipToTechnical: "Profil technique ? Passer directement à l'architecture et aux tests",
+    overview: 'En bref',
+    audience: 'Pour qui',
+    before: 'Avant',
+    after: 'Avec',
+    context: 'Fil rouge :',
+    howItWorks: 'Comment ça marche',
+    step: 'Étape',
+    decisions: 'Mes choix, et pourquoi',
+    demonstrates: 'Ce que ça démontre',
+    forRecruiter: 'Pour un recruteur',
+    forClient: 'Pour votre projet',
+    glossary: 'Lexique',
+    underTheHood: 'Sous le capot',
+    underTheHoodIntro:
+      "Pour les profils techniques : le problème en détail, l'architecture, les tests, la CI et ce qui reste à faire.",
     problem: 'Le problème',
     built: "Ce que j'ai construit",
     architecture: 'Architecture',

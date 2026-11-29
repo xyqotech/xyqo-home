@@ -8,11 +8,13 @@ export default function ProjectCard({
   locale,
   readLabel,
   stackLabel,
+  audienceLabel,
 }: {
   project: Project;
   locale: Locale;
   readLabel: string;
   stackLabel: string;
+  audienceLabel: string;
 }) {
   return (
     <article className="flex h-full flex-col rounded-xl border border-console-line bg-console-surface p-6">
@@ -21,6 +23,11 @@ export default function ProjectCard({
         <StatusBadge {...project.badge} />
       </div>
       <p className="mt-3 text-console-muted">{project.pitch}</p>
+      {project.story ? (
+        <p className="mt-3 text-sm">
+          <span className="font-semibold text-console-accent">{audienceLabel}</span> {project.story.audience}
+        </p>
+      ) : null}
       <p className="mt-4 border-l-2 border-console-accent pl-3 text-sm">{project.proof}</p>
       <ul aria-label={stackLabel} className="mt-4 flex flex-wrap gap-2">
         {project.stack.map((tech) => (

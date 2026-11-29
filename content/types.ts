@@ -69,6 +69,69 @@ export interface CodeExcerpt {
   caption: string;
 }
 
+/** Pictogrammes disponibles pour les étapes « Comment ça marche » (voir components/portfolio/StoryIcon.tsx). */
+export const storyIcons = [
+  'install',
+  'terminal',
+  'share',
+  'verify',
+  'diff',
+  'search',
+  'calendar',
+  'home',
+  'chat',
+  'contract',
+  'wallet',
+  'upload',
+  'fields',
+  'mail',
+  'phone',
+  'seal',
+  'text',
+  'sparkles',
+  'report',
+  'users',
+] as const;
+export type StoryIcon = (typeof storyIcons)[number];
+
+export interface StoryStep {
+  icon: StoryIcon;
+  title: string;
+  text: string;
+}
+
+/** Un choix de conception et ce qu'il garantit, tel que documenté dans le dépôt. */
+export interface Decision {
+  choice: string;
+  why: string;
+}
+
+export interface GlossaryEntry {
+  term: string;
+  definition: string;
+}
+
+/** Lecture rapide d'une réalisation, pour un recruteur ou un client non technique. */
+export interface ProjectStory {
+  /** Pour qui. */
+  audience: string;
+  /** La situation sans le produit. */
+  before: string;
+  /** Ce que le produit change. */
+  after: string;
+  /** Fil rouge : comment la réalisation s'articule avec les autres. */
+  context: string;
+  steps: StoryStep[];
+  decisions: Decision[];
+  /** Ce que la réalisation démontre, pour un recruteur. */
+  recruiter: string[];
+  /** Ce que je peux faire sur le projet d'un client. */
+  client: string[];
+  /** Appel au contact propre à la réalisation. */
+  cta: string;
+  glossary: GlossaryEntry[];
+}
+
 export interface HomeContent {
   locale: Locale;
   meta: { title: string; description: string };
@@ -92,7 +155,15 @@ export interface HomeContent {
     ctaJob: string;
     ctaMission: string;
   };
-  projectsSection: { title: string; intro: string; readCaseStudy: string; stackLabel: string };
+  projectsSection: {
+    title: string;
+    intro: string;
+    readCaseStudy: string;
+    stackLabel: string;
+    audienceLabel: string;
+    /** Fil rouge : une chaîne de réalisations reliées ; links[i] relie nodes[i] à nodes[i + 1]. */
+    ecosystem: { title: string; caption: string; nodes: { slug: ProjectSlug; tag: string }[]; links: string[] };
+  };
   testing: {
     title: string;
     intro: string;
@@ -139,6 +210,22 @@ export interface HomeContent {
     links: string;
     codeOnRequest: string;
     media: string;
+    skipToTechnical: string;
+    overview: string;
+    audience: string;
+    before: string;
+    /** Suivi du nom du produit : « Avec Ytosign ». */
+    after: string;
+    context: string;
+    howItWorks: string;
+    step: string;
+    decisions: string;
+    demonstrates: string;
+    forRecruiter: string;
+    forClient: string;
+    glossary: string;
+    underTheHood: string;
+    underTheHoodIntro: string;
     problem: string;
     built: string;
     architecture: string;
@@ -179,6 +266,8 @@ export interface Project {
   /** Extrait d'un vrai test, absent pour les produits sans tests automatisés. */
   excerpt?: CodeExcerpt;
   pipeline: { title: string; steps: PipelineStep[] };
+  /** Lecture rapide ; absente de kalmqa-lab tant que sa refonte n'est pas livrée. */
+  story?: ProjectStory;
   terminal?: string[];
   media: Media[];
   nextSteps: string[];

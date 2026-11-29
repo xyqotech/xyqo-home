@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import type { ReactNode } from 'react';
 import type { Locale } from '@/lib/i18n';
 import type { HomeContent, Project } from '@/content/types';
 import StatusBadge from './StatusBadge';
@@ -7,17 +6,8 @@ import Pipeline from './Pipeline';
 import Terminal from './Terminal';
 import CodeExcerpt from './CodeExcerpt';
 import MediaGallery from './MediaGallery';
-
-function CaseSection({ id, title, children }: { id: string; title: string; children: ReactNode }) {
-  return (
-    <section id={id} aria-labelledby={`${id}-title`} className="mt-14 scroll-mt-28 md:scroll-mt-20">
-      <h2 id={`${id}-title`} className="text-2xl font-semibold">
-        {title}
-      </h2>
-      <div className="mt-4">{children}</div>
-    </section>
-  );
-}
+import CaseSection from './CaseSection';
+import StorySections from './StorySections';
 
 const listClass = 'list-inside list-disc space-y-2 text-console-muted';
 
@@ -76,9 +66,27 @@ export default function CaseStudy({
             </p>
           ) : null}
         </div>
+        {project.story ? (
+          <a
+            href="#under-the-hood"
+            className="mt-6 inline-flex text-sm text-console-muted underline underline-offset-4 hover:text-console-text"
+          >
+            {labels.skipToTechnical}
+          </a>
+        ) : null}
       </header>
 
-      <MediaGallery media={project.media} title={labels.media} />
+      {project.story ? (
+        <StorySections
+          locale={locale}
+          labels={labels}
+          name={project.name}
+          story={project.story}
+          media={<MediaGallery media={project.media} title={labels.media} />}
+        />
+      ) : (
+        <MediaGallery media={project.media} title={labels.media} />
+      )}
 
       <CaseSection id="problem" title={labels.problem}>
         <p className="leading-relaxed text-console-muted">{project.problem}</p>

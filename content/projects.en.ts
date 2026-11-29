@@ -1,9 +1,11 @@
 import type { Project, ProjectSlug } from './types';
 import { excerptCode } from './test-excerpts';
+import { storiesEn } from './stories.en';
 
 export const projectsEn: Record<ProjectSlug, Project> = {
   qa360: {
     slug: 'qa360',
+    story: storiesEn.qa360,
     name: 'QA360',
     pitch: 'A test result you can hand to someone who does not trust you.',
     badge: { label: 'MIT license · v3.0.0', tone: 'info' },
@@ -84,6 +86,7 @@ export const projectsEn: Record<ProjectSlug, Project> = {
   },
   senbimo: {
     slug: 'senbimo',
+    story: storiesEn.senbimo,
     name: 'SenBimo',
     pitch: 'A Senegalese housing platform: short-term rentals and long-term property management in one product.',
     badge: { label: 'In production', tone: 'pass' },
@@ -186,6 +189,7 @@ export const projectsEn: Record<ProjectSlug, Project> = {
   },
   ytosign: {
     slug: 'ytosign',
+    story: storiesEn.ytosign,
     name: 'Ytosign',
     pitch: 'Self-hostable e-signature: signers need neither an account nor an app, just a link and a code sent by email.',
     badge: { label: 'Apache-2.0 license', tone: 'info' },
@@ -345,6 +349,7 @@ export const projectsEn: Record<ProjectSlug, Project> = {
   },
   'contract-reader': {
     slug: 'contract-reader',
+    story: storiesEn['contract-reader'],
     name: 'Contract Reader',
     pitch:
       'AI analysis of PDF contracts: parties, obligations, financials, risks and GDPR compliance, delivered as a "Board-Ready" report.',
