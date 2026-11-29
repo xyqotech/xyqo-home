@@ -12,6 +12,7 @@ export default function MediaGallery({ media, title }: { media: Media[]; title: 
             alt={item.alt}
             width={item.width}
             height={item.height}
+            sizes="(min-width: 768px) 50vw, 100vw"
             className="h-auto w-full rounded-lg border border-console-line"
           />
         );
