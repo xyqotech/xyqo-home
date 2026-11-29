@@ -37,9 +37,20 @@ export const homeEn: HomeContent = {
   projectsSection: {
     title: 'Projects',
     intro:
-      'Five products designed, built and run end to end. Each case study covers the architecture, the tests, the CI and what is left to do.',
+      'Five products designed, built and run end to end. Each case study starts with the essentials in plain language, then covers the architecture, the tests and what is left to do.',
     readCaseStudy: 'Read the case study',
     stackLabel: 'Technologies',
+    audienceLabel: "Who it's for:",
+    ecosystem: {
+      title: 'Three products that work together',
+      caption: 'Each link has its own case study. QA360 and Contract Reader are standalone products.',
+      nodes: [
+        { slug: 'senbimo', tag: 'housing platform' },
+        { slug: 'ytosign', tag: 'electronic signature' },
+        { slug: 'kalmqa-lab', tag: 'infrastructure and monitoring' },
+      ],
+      links: ['signs its leases with', 'deployed and monitored by'],
+    },
   },
   testing: {
     title: 'Test automation',
@@ -59,8 +70,8 @@ export const homeEn: HomeContent = {
     site: {
       name: 'xyqo.ai (this site)',
       coverage: {
-        unit: "5 content specs: identical FR and EN, no personal data, this matrix's figures cross-checked",
-        e2e: '9 specs, on desktop and Pixel 7',
+        unit: "6 content specs: identical FR and EN, no personal data, the figures in this matrix and in the stories cross-checked",
+        e2e: '10 specs, on desktop and Pixel 7',
         focus: 'axe WCAG 2.2 AA on every page, security headers and CSP, SEO, internal links',
         ci: 'On every PR: lint, types, tests and Lighthouse CI (performance ≥ 90, the rest ≥ 95)',
       },
@@ -237,6 +248,22 @@ export const homeEn: HomeContent = {
     links: 'Links',
     codeOnRequest: 'code shown on request',
     media: 'Preview',
+    skipToTechnical: 'Technical reader? Skip straight to the architecture and the tests',
+    overview: 'At a glance',
+    audience: "Who it's for",
+    before: 'Before',
+    after: 'With',
+    context: 'Common thread:',
+    howItWorks: 'How it works',
+    step: 'Step',
+    decisions: 'My choices, and why',
+    demonstrates: 'What it shows',
+    forRecruiter: 'For a recruiter',
+    forClient: 'For your project',
+    glossary: 'Glossary',
+    underTheHood: 'Under the hood',
+    underTheHoodIntro:
+      'For technical readers: the problem in detail, the architecture, the tests, the CI and what is left to do.',
     problem: 'The problem',
     built: 'What I built',
     architecture: 'Architecture',

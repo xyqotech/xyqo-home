@@ -1,0 +1,322 @@
+import type { ProjectSlug, ProjectStory } from './types';
+
+/**
+ * Lecture rapide de chaque réalisation. Chaque fait vient du dépôt du produit (README, docs, code) ;
+ * kalmqa-lab n'en a pas encore : sa refonte est en cours.
+ */
+export const storiesFr: Partial<Record<ProjectSlug, ProjectStory>> = {
+  qa360: {
+    audience:
+      "Les équipes qui remettent des résultats de tests à quelqu'un d'extérieur : un client, un auditeur, une autre équipe.",
+    before:
+      "Un rapport « 42 tests réussis » ne dit ni quels tests ont tourné, ni s'il a été retouché. Celui qui le reçoit doit croire l'équipe sur parole.",
+    after:
+      "QA360 scelle le résultat dans une preuve signée : le verdict, la liste exacte des tests et ce qui n'a pas pu être décidé. N'importe qui la vérifie hors ligne, sans installer QA360.",
+    context:
+      "QA360 transforme en produit deux piliers de mon expertise : les quality gates en CI et un reporting qualité qu'un tiers peut contrôler.",
+    steps: [
+      {
+        icon: 'install',
+        title: "Installer l'outil",
+        text: 'Un outil en ligne de commande pour Node.js 20 ou plus. qa360 init repère vos outils de test et prépare la configuration.',
+      },
+      {
+        icon: 'terminal',
+        title: 'Lancer les tests sous scellé',
+        text: 'qa360 run -- npx playwright test exécute votre suite habituelle et enregistre la liste exacte des tests, pas seulement leur nombre.',
+      },
+      {
+        icon: 'seal',
+        title: 'Recevoir une preuve signée',
+        text: 'Un fichier signé : verdict pass, fail ou inconclusive, périmètre testé et points non décidés.',
+      },
+      {
+        icon: 'share',
+        title: 'La transmettre',
+        text: "Le fichier et la clé publique, ou une page HTML autonome pour un destinataire qui n'a pas QA360.",
+      },
+      {
+        icon: 'verify',
+        title: 'Le destinataire vérifie',
+        text: "Hors ligne, sur une machine qui n'a jamais vu le projet : si un seul octet a changé, la vérification échoue.",
+      },
+    ],
+    decisions: [
+      {
+        choice: 'Sceller la liste des tests, pas leur nombre',
+        why: '« 42 passed » se lit pareil quand un fichier de tests a discrètement disparu. Avec la liste scellée, qa360 diff nomme le test manquant.',
+      },
+      {
+        choice: 'Un troisième verdict : inconclusive',
+        why: "« Aucun échec » ne veut pas dire « tout a été vérifié ». Quand l'outil ne peut pas trancher, il le dit, sans jamais l'annoncer comme un succès.",
+      },
+      {
+        choice: 'Un vérificateur sans aucune requête réseau',
+        why: 'Il fonctionne dans un fichier ouvert hors ligne, là où un client ouvre la preuve reçue par e-mail. Un piège de test échoue à la moindre requête.',
+      },
+    ],
+    recruiter: [
+      'Concevoir un outil qualité complet : format de preuve, signature, CLI et vérificateur web',
+      'Le tester comme un outil de sécurité : 235 fichiers Vitest et 17 specs Playwright sur Chromium, Firefox et WebKit',
+      "Raisonner en risques : séparer ce qui a réussi, ce qui a échoué et ce qu'on ne sait pas",
+    ],
+    client: [
+      'Mettre en place des quality gates mesurables dans votre CI',
+      'Rendre vos résultats de tests lisibles et vérifiables par un client ou un comité Go/NoGo',
+    ],
+    cta: 'Vos résultats de tests doivent convaincre un client ou un comité ?',
+    glossary: [
+      {
+        term: 'Preuve signée',
+        definition:
+          "Un fichier qui décrit le résultat, accompagné d'une signature numérique : si une ligne change, la signature ne correspond plus.",
+      },
+      {
+        term: 'Clé publique',
+        definition: "Ce qu'on transmet pour vérifier la signature. Elle ne permet pas de signer à votre place.",
+      },
+      {
+        term: 'Inconclusive',
+        definition: "« Non concluant » : l'outil n'a pas pu décider, et le dit au lieu de deviner.",
+      },
+      {
+        term: 'Quality gate',
+        definition: "Un contrôle automatique dans la chaîne de livraison : s'il échoue, la livraison s'arrête.",
+      },
+    ],
+  },
+  senbimo: {
+    audience:
+      'Au Sénégal : voyageurs et hôtes pour les séjours courts, propriétaires et locataires pour la location longue durée.',
+    before:
+      "« Envoyez-moi un acompte sur Wave » : c'est le premier pas des arnaques à la location. Et confier un bien en gestion, c'est un mandat, un bail, une caution et des loyers à suivre.",
+    after:
+      "SenBimo réunit tout dans un même produit : réservation sans compte, messagerie qui bloque les demandes d'argent, et un parcours de gestion locative du mandat jusqu'au bail signé en ligne.",
+    context:
+      'Mon produit le plus complet, en production sur senbimo.com. Ses baux se signent avec Ytosign, mon produit de signature électronique, appelé par API.',
+    steps: [
+      {
+        icon: 'home',
+        title: 'Le propriétaire confie son bien',
+        text: "Il remplit un formulaire, sans créer de compte. L'équipe étudie le dossier et visite le bien.",
+      },
+      {
+        icon: 'contract',
+        title: 'Il signe le mandat',
+        text: 'Avec un code à usage unique, après avoir lu le document en entier.',
+      },
+      {
+        icon: 'users',
+        title: 'Les candidats postulent',
+        text: 'Le bien est publié. Chaque candidature est notée, et le propriétaire choisit son locataire.',
+      },
+      {
+        icon: 'seal',
+        title: 'Le bail est signé en ligne',
+        text: 'Ytosign recueille les signatures ; SenBimo récupère le PDF scellé, vérifie son empreinte et marque le bail comme signé.',
+      },
+      {
+        icon: 'wallet',
+        title: 'Caution, loyers et reversements suivis',
+        text: "Chaque mouvement est inscrit dans un journal comptable qu'on ne peut ni modifier ni effacer.",
+      },
+    ],
+    decisions: [
+      {
+        choice: "Une messagerie qui bloque les demandes d'argent",
+        why: "SenBimo n'encaisse pas le séjour : la protection passe donc par le design. Les coordonnées sont masquées, et une demande d'acompte est refusée avec une explication.",
+      },
+      {
+        choice: 'Des statuts gardés par la base de données',
+        why: "Une réservation, un mandat ou un bail ne peut pas passer dans un état interdit, même à cause d'un bug ou d'un accès direct à la base.",
+      },
+      {
+        choice: 'Des réglages sans redéploiement',
+        why: 'Taux et fonctionnalités se changent depuis le back-office : rien ne se décide dans le code le jour du lancement.',
+      },
+    ],
+    recruiter: [
+      "Mener seul un produit réel, de l'idée à la production : produit, développement, QA et exploitation",
+      'Une pyramide de tests complète, jouée à chaque PR : 217 fichiers Vitest, 42 fichiers pgTAP, 20 parcours E2E',
+      'Traduire des règles métier locales en garde-fous : statuts, caution, baux',
+    ],
+    client: [
+      "Bâtir la stratégie de test d'un produit, de la base de données au parcours mobile",
+      'Automatiser des parcours Playwright fiables, au clavier et sur mobile',
+    ],
+    cta: 'Un produit à fiabiliser avant son lancement ?',
+    glossary: [
+      {
+        term: 'RLS',
+        definition: 'Une règle de la base de données qui refuse, ligne par ligne, tout accès non autorisé.',
+      },
+      {
+        term: 'pgTAP',
+        definition: 'Des tests automatisés écrits dans la base elle-même, pour vérifier ses règles.',
+      },
+      {
+        term: 'Journal en ajout seul',
+        definition: 'On peut y ajouter des lignes, jamais en modifier ni en effacer.',
+      },
+      {
+        term: 'Parcours E2E',
+        definition: "Un robot qui utilise le site comme un vrai visiteur, du début à la fin d'un scénario.",
+      },
+    ],
+  },
+  ytosign: {
+    audience:
+      'Les entreprises, les PME et les particuliers qui font signer des documents et veulent les garder sur leur propre serveur.',
+    before:
+      "Les services de signature en ligne imposent un compte, un abonnement et l'hébergement de vos documents chez un tiers.",
+    after:
+      "Ytosign s'installe chez vous en une image Docker. Le signataire reçoit un lien et un code par e-mail, signe sur son téléphone, et chacun reçoit un PDF scellé que tout le monde peut vérifier.",
+    context:
+      "SenBimo l'utilise pour faire signer ses baux, et kalmqa-lab le déploie et le supervise en production sur ytosign.com.",
+    steps: [
+      {
+        icon: 'upload',
+        title: "Préparer l'envoi",
+        text: 'Déposer le PDF et ajouter les destinataires : signataires, approbateurs ou copies, à la suite ou en parallèle.',
+      },
+      {
+        icon: 'fields',
+        title: 'Placer les champs',
+        text: 'Poser les zones de signature sur le document, à la souris ou au clavier.',
+      },
+      {
+        icon: 'mail',
+        title: 'Le signataire reçoit un lien',
+        text: 'Il ouvre son lien personnel et confirme son e-mail avec un code à 6 chiffres : valable 10 minutes, 5 essais au maximum.',
+      },
+      {
+        icon: 'phone',
+        title: 'Il signe sur son téléphone',
+        text: 'Il coche son consentement, puis dessine ou tape sa signature. Il peut aussi refuser, en donnant un motif.',
+      },
+      {
+        icon: 'seal',
+        title: 'Chacun reçoit le PDF scellé',
+        text: "Avec un certificat de preuve et un QR code. N'importe qui peut ensuite vérifier le document en ligne, sans qu'il soit stocké.",
+      },
+    ],
+    decisions: [
+      {
+        choice: 'Pas de compte pour les signataires',
+        why: 'Un lien personnel et un code reçu par e-mail suffisent : rien à installer, aucun mot de passe à retenir.',
+      },
+      {
+        choice: "Un journal d'audit chaîné",
+        why: "Chaque événement contient l'empreinte du précédent : une modification ou une suppression casse la chaîne, et la base refuse de les faire.",
+      },
+      {
+        choice: 'Un niveau juridique dit clairement',
+        why: 'Signature électronique simple avec dossier de preuve, jamais présentée comme « qualifiée ». Pour certains actes (immobiliers, familiaux, notariés), mieux vaut demander conseil à un juriste.',
+      },
+    ],
+    recruiter: [
+      'Concevoir un produit où la preuve compte : journal chaîné, sceau PKCS#7, modèle de menaces publié',
+      'Tester sur une vraie base : 32 fichiers Vitest, chacun dans sa base PostgreSQL jetable, et 10 specs Playwright sur Chrome et Pixel 7',
+      'Livrer proprement : une image Docker démarrée et vérifiée avant chaque publication',
+    ],
+    client: [
+      'Automatiser vos parcours critiques, sur ordinateur comme sur mobile',
+      'Garder votre API et sa documentation alignées grâce à des tests de contrat OpenAPI',
+    ],
+    cta: 'Un parcours critique à fiabiliser ?',
+    glossary: [
+      {
+        term: 'Auto-hébergé',
+        definition:
+          'Installé sur votre propre serveur plutôt que chez un prestataire : vos documents restent chez vous.',
+      },
+      {
+        term: 'Sceau PKCS#7',
+        definition: 'Une signature numérique posée sur le PDF final : si un seul octet change, elle ne correspond plus.',
+      },
+      {
+        term: 'Signature simple ou qualifiée',
+        definition:
+          "La simple s'appuie sur un dossier de preuve ; la qualifiée exige un prestataire de confiance qualifié.",
+      },
+      {
+        term: 'Code à usage unique',
+        definition: 'Un code envoyé par e-mail, valable une seule fois et pour peu de temps.',
+      },
+    ],
+  },
+  'contract-reader': {
+    audience:
+      'Les personnes qui doivent comprendre un contrat sans être juristes, et le présenter en comité.',
+    before: "Relire un contrat pour en extraire l'essentiel prend du temps et demande une expertise juridique.",
+    after:
+      'Contract Reader en tire une synthèse structurée en quelques secondes (parties, obligations, finances, risques, RGPD) et un rapport PDF prêt pour un comité.',
+    context:
+      "Mon prototype d'IA appliquée. Il montre ce que je sais construire autour d'un modèle de langage, et dit ce qui lui manque encore pour la production.",
+    steps: [
+      {
+        icon: 'upload',
+        title: 'Déposer le contrat',
+        text: 'Glisser-déposer un PDF, y compris depuis Safari et iOS.',
+      },
+      {
+        icon: 'text',
+        title: 'Extraire le texte',
+        text: 'Le serveur lit le PDF page par page ; un document sans texte exploitable est refusé.',
+      },
+      {
+        icon: 'sparkles',
+        title: "Analyser avec l'IA",
+        text: "GPT-4o-mini remplit un schéma de réponse strict, avec une consigne : ne jamais inventer, laisser vide si l'information manque.",
+      },
+      {
+        icon: 'search',
+        title: 'Lire la synthèse',
+        text: 'Résumé, parties, obligations de chacun, clauses financières, gouvernance, risques et informations manquantes.',
+      },
+      {
+        icon: 'report',
+        title: 'Télécharger le rapport',
+        text: "Un PDF généré côté serveur, avec un avertissement : ce n'est pas un conseil juridique.",
+      },
+    ],
+    decisions: [
+      {
+        choice: 'Un schéma de réponse strict',
+        why: "Le modèle remplit des champs définis au lieu d'écrire librement : ce qu'il ne trouve pas reste vide plutôt qu'inventé.",
+      },
+      {
+        choice: 'Les données sensibles masquées',
+        why: 'IBAN, adresses e-mail et numéros de téléphone sont remplacés par « ***MASQUÉ*** » dans la synthèse.',
+      },
+      {
+        choice: 'Aucune base de données',
+        why: "L'analyse est calculée à la demande et ne vit qu'en mémoire : rien n'est enregistré dans une base.",
+      },
+    ],
+    recruiter: [
+      'Intégrer un modèle de langage dans un produit : consignes, schéma de sortie, garde-fous',
+      'Livrer un front-end et un back-end : Next.js sur Vercel, FastAPI sur Render',
+      "Dire ce qui manque : ni tests automatisés ni CI aujourd'hui, et le plan pour y remédier",
+    ],
+    client: [
+      "Construire la stratégie de test d'une fonctionnalité d'IA : cas d'essai, résultats attendus, non-régression",
+      "Faire passer un prototype en production : tests d'API, parcours E2E, CI",
+    ],
+    cta: "Un prototype d'IA à fiabiliser ?",
+    glossary: [
+      {
+        term: 'Modèle de langage',
+        definition: "Une IA qui lit et rédige du texte ; ici, GPT-4o-mini d'OpenAI.",
+      },
+      {
+        term: 'Schéma de réponse',
+        definition: 'La liste des champs attendus et de leur format, que le modèle doit respecter.',
+      },
+      {
+        term: 'RGPD',
+        definition: 'Le règlement européen sur les données personnelles ; la synthèse lui consacre une rubrique.',
+      },
+    ],
+  },
+};

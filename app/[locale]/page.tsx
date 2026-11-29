@@ -6,6 +6,7 @@ import Hero from '@/components/portfolio/Hero';
 import Section from '@/components/portfolio/Section';
 import ProjectCard from '@/components/portfolio/ProjectCard';
 import TestsSection from '@/components/portfolio/TestsSection';
+import Ecosystem from '@/components/portfolio/Ecosystem';
 import ExpertiseSection from '@/components/portfolio/ExpertiseSection';
 import CareerSection from '@/components/portfolio/CareerSection';
 import RecommendationsSection from '@/components/portfolio/RecommendationsSection';
@@ -42,10 +43,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 locale={locale}
                 readLabel={home.projectsSection.readCaseStudy}
                 stackLabel={home.projectsSection.stackLabel}
+                audienceLabel={home.projectsSection.audienceLabel}
               />
             </li>
           ))}
         </ul>
+        <Ecosystem content={home.projectsSection.ecosystem} projects={projects} locale={locale} />
       </Section>
       <TestsSection content={home} projects={projects} locale={locale} />
       <ExpertiseSection content={home} />
