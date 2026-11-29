@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { getHome, getProject, isProjectSlug } from '@/content';
 import { projectSlugs } from '@/content/types';
 import { isLocale, locales } from '@/lib/i18n';
+import { localizedAlternates } from '@/lib/seo';
 import CaseStudy from '@/components/portfolio/CaseStudy';
 
 type Params = { locale: string; slug: string };
@@ -16,7 +17,13 @@ export function generateStaticParams(): Params[] {
 export function generateMetadata({ params }: { params: Params }): Metadata {
   if (!isLocale(params.locale) || !isProjectSlug(params.slug)) return {};
   const project = getProject(params.locale, params.slug);
-  return { title: `${project.name} · Bassirou Diop`, description: project.pitch };
+  const path = `/projects/${params.slug}`;
+  return {
+    title: `${project.name} · Bassirou Diop`,
+    description: project.pitch,
+    alternates: localizedAlternates(path, params.locale),
+    openGraph: { url: `/${params.locale}${path}`, title: project.name, description: project.pitch },
+  };
 }
 
 export default function ProjectPage({ params }: { params: Params }) {

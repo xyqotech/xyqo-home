@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation';
 import { Inter, JetBrains_Mono } from 'next/font/google';
 import { isLocale, locales } from '@/lib/i18n';
 import { getHome } from '@/content';
+import { SITE_URL } from '@/content/shared';
+import { localizedAlternates } from '@/lib/seo';
 import SiteHeader from '@/components/portfolio/SiteHeader';
 import SiteFooter from '@/components/portfolio/SiteFooter';
 
@@ -19,7 +21,21 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: { params: { locale: string } }): Metadata {
   if (!isLocale(params.locale)) return {};
   const home = getHome(params.locale);
-  return { title: home.meta.title, description: home.meta.description, icons: { icon: '/favicon.ico' } };
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: home.meta.title,
+    description: home.meta.description,
+    alternates: localizedAlternates('', params.locale),
+    openGraph: {
+      type: 'website',
+      siteName: 'Bassirou Diop · XYQO',
+      locale: params.locale === 'fr' ? 'fr_FR' : 'en_GB',
+      url: `/${params.locale}`,
+      title: home.meta.title,
+      description: home.meta.description,
+    },
+    icons: { icon: '/favicon.ico' },
+  };
 }
 
 export default function LocaleLayout({ children, params }: { children: ReactNode; params: { locale: string } }) {
