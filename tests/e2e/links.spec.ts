@@ -17,7 +17,7 @@ test('tous les liens internes répondent sans erreur', async ({ page, request },
     }
   }
   expect(internal.size).toBeGreaterThan(10);
-  for (const href of internal) {
+  for (const href of Array.from(internal)) {
     const response = await request.get(href);
     expect.soft(response.status(), href).toBeLessThan(400);
   }
