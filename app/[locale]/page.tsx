@@ -11,9 +11,9 @@ import CareerSection from '@/components/portfolio/CareerSection';
 import RecommendationsSection from '@/components/portfolio/RecommendationsSection';
 import ContactSection from '@/components/portfolio/ContactSection';
 
-export default function HomePage({ params }: { params: { locale: string } }) {
-  if (!isLocale(params.locale)) notFound();
-  const locale = params.locale;
+export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
   const home = getHome(locale);
   const projects = getProjects(locale);
   const jsonLd = {

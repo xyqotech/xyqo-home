@@ -33,9 +33,6 @@ const nextConfig = {
   env: {
     NEXT_PUBLIC_API_URL: apiUrl,
   },
-  eslint: {
-    dirs: ['app', 'components', 'content', 'lib', 'tests'],
-  },
   async headers() {
     const rules = [{ source: '/:path*', headers: securityHeaders }];
     if (isDev) {
