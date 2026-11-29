@@ -1,0 +1,56 @@
+import type { HomeContent } from '@/content/types';
+import { CONTACT_EMAIL, CV_FR_PATH, LINKEDIN_URL } from '@/content/shared';
+import Section from './Section';
+
+const linkClass =
+  'inline-flex rounded-md border border-console-line px-4 py-2 font-semibold hover:border-console-accent hover:text-console-accent';
+
+export default function ContactSection({ content }: { content: HomeContent }) {
+  const { contact } = content;
+  const email = (
+    <a href={`mailto:${CONTACT_EMAIL}`} className={linkClass}>
+      <span className="sr-only">{contact.emailLabel} : </span>
+      {CONTACT_EMAIL}
+    </a>
+  );
+  return (
+    <Section id="contact" title={contact.title} intro={contact.intro}>
+      <div className="grid gap-6 md:grid-cols-2">
+        <div id="contact-job" className="scroll-mt-24 rounded-xl border border-console-line bg-console-surface p-6">
+          <h3 className="text-xl font-semibold">{contact.job.title}</h3>
+          <p className="mt-3 text-console-muted">{contact.job.text}</p>
+          <ul className="mt-6 flex flex-wrap gap-3">
+            <li>
+              <a href={LINKEDIN_URL} className={linkClass}>
+                {contact.linkedin}
+              </a>
+            </li>
+            <li>
+              <a href={CV_FR_PATH} className={linkClass} download>
+                {contact.cv}
+              </a>
+            </li>
+            <li>{email}</li>
+          </ul>
+        </div>
+        <div id="contact-mission" className="scroll-mt-24 rounded-xl border border-console-line bg-console-surface p-6">
+          <h3 className="text-xl font-semibold">{contact.mission.title}</h3>
+          <p className="mt-3 text-console-muted">{contact.mission.text}</p>
+          <ul className="mt-3 list-inside list-disc space-y-1 text-console-muted">
+            {contact.mission.offers.map((offer) => (
+              <li key={offer}>{offer}</li>
+            ))}
+          </ul>
+          <ul className="mt-6 flex flex-wrap gap-3">
+            <li>{email}</li>
+            <li>
+              <a href={LINKEDIN_URL} className={linkClass}>
+                {contact.linkedin}
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </Section>
+  );
+}

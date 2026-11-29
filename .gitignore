@@ -12,5 +12,13 @@ out/
 # Logs/coverage
 *.log
 coverage/
-node_modules
+
+# Dépendances et restes locaux (branche b2bShop non déployée)
+node_modules/
+/apps/
 ..bfg-report/
+# Rapports de tests
+playwright-report/
+test-results/
+.lighthouseci/
+*.tsbuildinfo

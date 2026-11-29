@@ -1,0 +1,384 @@
+import type { Project, ProjectSlug } from './types';
+
+export const projectsEn: Record<ProjectSlug, Project> = {
+  qa360: {
+    slug: 'qa360',
+    name: 'QA360',
+    pitch: 'A test result you can hand to someone who does not trust you.',
+    badge: { label: 'MIT license · v3.0.0', tone: 'info' },
+    proof: 'Ed25519-signed test proofs that a third party can verify offline. Three verdicts: pass, fail, inconclusive.',
+    stack: ['TypeScript', 'Node.js 20+', 'Ed25519', 'Playwright', 'pnpm'],
+    period: 'Since October 2025',
+    role: 'Founder: design, development, testing and release',
+    repo: { visibility: 'private', license: 'MIT license' },
+    links: [],
+    problem:
+      '"42 passed" reads the same whether or not those 42 tests cover the same ground as yesterday: a suite that quietly loses a file stays green. And nobody outside the team can check what was actually tested.',
+    features: [
+      "qa360 run executes a pack's gates and signs an Ed25519 JSON proof: the verdict, the exact perimeter and what could not be decided.",
+      'qa360 run -- npx playwright test seals the list of tests your existing suite reported, not just their count.',
+      'qa360 verify checks the signature, schema and sealed perimeter offline, on a machine that has never seen the repository.',
+      'qa360 diff names the test that left between two attestations.',
+      'Three verdicts: inconclusive is never folded into a success or an accusation, and never exits 0.',
+      'qa360 audit crawls an application from its URL and verifies what it finds, in one gesture.',
+    ],
+    architecture: [
+      { label: 'Your CI' },
+      { label: 'qa360 run', detail: 'gates or existing suite' },
+      { label: 'JSON proof', detail: 'Ed25519-signed' },
+      { label: 'qa360 verify', detail: 'by a third party, offline' },
+    ],
+    architectureNote:
+      'Node.js CLI organised as a pnpm monorepo (cli, core, packages). The public key is all you need to verify a proof.',
+    quality: [
+      {
+        title: 'Tests',
+        items: [
+          '256 test files (Vitest), including 170 for the core and 43 for the CLI',
+          'Proof verification tested in Chromium, Firefox and WebKit, including file:// and non-secure contexts',
+          'CLI smoke test on every CI run: doctor, version and a signed proof badge',
+        ],
+      },
+      {
+        title: 'Security',
+        items: [
+          'Ed25519 signatures: the public key alone is enough to verify',
+          'Built-in secrets management: qa360 secrets add, list, doctor',
+          'Package verified by script before any release',
+        ],
+      },
+    ],
+    pipeline: {
+      title: 'CI pipeline (GitHub Actions)',
+      steps: [
+        { label: 'Install', detail: 'pnpm, frozen lockfile' },
+        { label: 'Build' },
+        { label: 'Type-check' },
+        { label: 'Tests + coverage', detail: 'Node version matrix' },
+        { label: 'CLI smoke test' },
+        { label: 'Verification', detail: '3 browsers' },
+        { label: 'Release', detail: 'verified package, then npm' },
+      ],
+    },
+    terminal: [
+      '$ qa360 run -- npx playwright test',
+      '🧪 Suite',
+      '   command: npx playwright test',
+      '   tool:    playwright 1.57.0 (package.json)',
+      '   sealed:  2 passed · 1 skipped · 0 failed — 3 tests sealed (playwright-json)',
+    ],
+    media: [],
+    nextSteps: [
+      'Re-enable linting in CI, paused while the ESLint configuration is fixed',
+      'Tag v3.0.0 and re-enable publishing to npm',
+      'Make the repository public',
+    ],
+  },
+  senbimo: {
+    slug: 'senbimo',
+    name: 'SenBimo',
+    pitch: 'A Senegalese housing platform: short-term rentals and long-term property management in one product.',
+    badge: { label: 'In production', tone: 'pass' },
+    proof: '214 Vitest files, 42 pgTAP files and about twenty Playwright E2E journeys, run on every PR.',
+    stack: ['Next.js 16', 'TypeScript', 'Supabase Postgres', 'Vercel', 'Playwright'],
+    period: 'Since August 2026',
+    role: 'Founder: product, development, QA and operations',
+    repo: { visibility: 'private', license: 'Proprietary license' },
+    links: [{ label: 'senbimo.com', href: 'https://senbimo.com' }],
+    problem:
+      'Booking a stay or handing over a property for management takes trust: protected contact details, traceable payments, signed documents. SenBimo brings travellers, hosts, owners and tenants into a single journey, from booking to lease.',
+    features: [
+      'Short-term rentals: search, quote, booking by code, check-in, reviews and disputes',
+      'Passwordless customer area, with a code sent by email',
+      'Host area: listings, photos and video, iCal calendar synced every 30 minutes',
+      'In-app messaging that masks contact details and blocks scam attempts',
+      'Property management: mandate, application, generated lease signed online through the Ytosign API, deposit, payouts',
+      'Back office: settings and flags without redeploying, monitoring cockpit, two-factor authentication for the team',
+    ],
+    architecture: [
+      { label: 'Browser' },
+      { label: 'Next.js 16', detail: 'Vercel, Paris' },
+      { label: 'API', detail: 'service role' },
+      { label: 'Postgres', detail: 'Supabase, RLS locked' },
+    ],
+    architectureNote:
+      'A monolith split into business modules. Only the API talks to the database; status changes go through SQL engines, and the events, ledger_entries and audit_log tables are append-only.',
+    quality: [
+      {
+        title: 'Tests',
+        items: [
+          '214 Vitest files, including 52 integration tests against a real database',
+          '42 pgTAP files: schema, transitions, immutability, RLS, scheduled jobs',
+          'About twenty Playwright E2E journeys, with and without JavaScript, on a 360 px mobile screen and by keyboard',
+          'A fake Ytosign service to test the e-signature integration',
+        ],
+      },
+      {
+        title: 'Observability',
+        items: [
+          '/api/health checks the configuration → PostgREST → settings chain',
+          'Hourly health check that alerts the team, with a pg_cron fallback',
+          'Event log and monitoring cockpit',
+        ],
+      },
+      {
+        title: 'Security',
+        items: [
+          'HSTS, X-Frame-Options DENY, strict CSP on leases and guarantee deeds',
+          'Rate limiting, captcha, two-factor authentication, one-time codes',
+          'Authenticated scheduled jobs, signed webhooks',
+        ],
+      },
+    ],
+    pipeline: {
+      title: 'CI pipeline (GitHub Actions, on every PR)',
+      steps: [
+        { label: 'Lint' },
+        { label: 'Typecheck' },
+        { label: 'Database reset', detail: 'pinned Supabase CLI' },
+        { label: 'pgTAP' },
+        { label: 'Vitest' },
+        { label: 'Build' },
+        { label: 'E2E', detail: 'on next start' },
+        { label: 'Deploy', detail: 'senbimo.com, from main' },
+      ],
+    },
+    media: [
+      {
+        src: '/projects/senbimo/video-poster.webp',
+        alt: 'Watch the SenBimo introduction video (30 s)',
+        caption: 'Introduction video (30 s), hosted on senbimo.com',
+        width: 1294,
+        height: 720,
+        href: 'https://senbimo.com/videos/senbimo-30s.mp4',
+      },
+      {
+        src: '/projects/senbimo/cockpit.png',
+        alt: 'SenBimo team cockpit: the list of actions to handle',
+        caption: 'Monitoring cockpit, captured by an E2E journey',
+        width: 1280,
+        height: 860,
+      },
+      {
+        src: '/projects/senbimo/annonce-photos.png',
+        alt: "SenBimo host area: managing a listing's photos",
+        caption: 'Host area, captured by an E2E journey',
+        width: 1280,
+        height: 805,
+      },
+    ],
+    nextSteps: ['Public launch, planned for December 2026', 'Add application error tracking on top of the health checks'],
+  },
+  ytosign: {
+    slug: 'ytosign',
+    name: 'Ytosign',
+    pitch: 'Self-hostable e-signature: signers need neither an account nor an app, just a link and a code sent by email.',
+    badge: { label: 'Apache-2.0 license', tone: 'info' },
+    proof: 'Multi-arch Docker image started and checked (/healthz) in CI before every release.',
+    stack: ['Next.js 16', 'PostgreSQL 18', 'Drizzle ORM', 'Docker', 'Playwright'],
+    period: 'Since October 2026',
+    role: 'Founder: design, development, testing and packaging',
+    repo: { visibility: 'private', license: 'Apache-2.0 license' },
+    links: [{ label: 'ytosign.com', href: 'https://ytosign.com' }],
+    problem:
+      'Online signature services require an account, a subscription and third-party hosting. Ytosign runs on your own server from a single Docker image and produces an evidence file anyone can verify. Target level: simple electronic signature with an evidence file.',
+    features: [
+      'Sequential or parallel signing workflows: signers, approvers, people in copy; reminders, cancellation, reasoned refusal',
+      'Field placement on the PDF, by mouse or keyboard, rotated pages included',
+      'Mobile-first signing: draw or type, one-time code valid for 10 minutes, 5 attempts',
+      'Append-only audit log, SHA-256 hash-chained and protected by PostgreSQL triggers',
+      'Evidence certificate with a QR code, PKCS#7 seal and public PDF verification',
+      'REST API described in OpenAPI 3.1, HMAC-signed webhooks, white label, FR and EN interface',
+    ],
+    architecture: [
+      { label: 'Signer', detail: 'link + code' },
+      { label: 'Next.js 16', detail: 'single Node process' },
+      { label: 'PostgreSQL 18' },
+      { label: 'Disk', detail: 'documents, seal' },
+    ],
+    architectureNote:
+      'A single Node process, one PostgreSQL database and files on disk. The business logic lives in src/server (signing ceremony, audit, PDF, API, webhooks); webhook delivery starts with the application.',
+    quality: [
+      {
+        title: 'Tests',
+        items: [
+          'Vitest against a real PostgreSQL (32 files), each in its own throwaway database',
+          'The API contract, the OpenAPI file and the API guide are checked by the tests',
+          '10 Playwright specs using the Page Object Model, on desktop Chrome and Pixel 7',
+        ],
+      },
+      {
+        title: 'Security',
+        items: [
+          'Threat model published in SECURITY.md, with a private disclosure process',
+          'scrypt password hashing, 256-bit tokens stored hashed, CSRF protection',
+          'Image runs as non-root, sensitive files in 0600, no CORS',
+        ],
+      },
+      {
+        title: 'Observability',
+        items: [
+          '/healthz returns 200 or 503 depending on configuration and database',
+          'External monitoring and alerting provided by kalmqa-lab',
+        ],
+      },
+    ],
+    pipeline: {
+      title: 'CI pipeline (GitHub Actions)',
+      steps: [
+        { label: 'Typecheck + ESLint' },
+        { label: 'Vitest', detail: 'PostgreSQL service' },
+        { label: 'Playwright' },
+        { label: 'Docker image', detail: 'amd64 and arm64' },
+        { label: 'Empty-start check', detail: '/healthz, non-root' },
+        { label: 'Release', detail: 'ghcr.io, by digest' },
+      ],
+    },
+    media: [
+      {
+        src: '/projects/ytosign/accueil.png',
+        alt: 'ytosign.com home page',
+        caption: 'ytosign.com, in production',
+        width: 1280,
+        height: 345,
+      },
+    ],
+    nextSteps: [
+      'Tag a first version (0.1.0 was released without a tag)',
+      'Add a code coverage threshold in CI',
+      'Make the repository public',
+    ],
+  },
+  'kalmqa-lab': {
+    slug: 'kalmqa-lab',
+    name: 'kalmqa-lab',
+    pitch: 'An infrastructure-as-code lab that deploys, monitors and backs up a real production application: Ytosign.',
+    badge: { label: 'IaC lab · public repository', tone: 'pass' },
+    proof: 'Fault injection: the alert fires in about 80 seconds, and every drill is documented step by step.',
+    stack: ['Terraform', 'GCP', 'Docker Compose', 'Prometheus', 'Grafana'],
+    period: 'Since November 2026',
+    role: 'Design, provisioning, monitoring and operations',
+    repo: { visibility: 'public', license: 'License not specified', url: 'https://github.com/xyqotech/kalmqa-lab' },
+    links: [
+      { label: 'Code on GitHub', href: 'https://github.com/xyqotech/kalmqa-lab' },
+      { label: 'ytosign.com, the monitored application', href: 'https://ytosign.com' },
+    ],
+    problem:
+      'Deploying an application is not enough: you need to know it is down before users do, and be able to restore it. kalmqa-lab makes all of that reproducible, and supports KalmQA, a free training on test automation and DevOps.',
+    features: [
+      'Terraform on GCP: VPC network, firewall limited to ports 80 and 443, SSH through IAP, static IP, e2-small VM in Belgium',
+      'Caddy with automatic HTTPS: only the proxy is exposed, Grafana and Prometheus go through an SSH tunnel',
+      '10 Prometheus rules: application down or slow, database down, saturated connections, disk, memory, late backup',
+      'Two Grafana dashboards provisioned as files; a PostgreSQL monitoring account with no access to the data',
+      'Nightly backup (database and documents) to a write-only bucket, 30-day retention, and a restore drill script',
+      'External Cloud Monitoring probe every 5 minutes, with email alerting',
+    ],
+    architecture: [
+      { label: 'Internet' },
+      { label: 'Caddy', detail: 'HTTPS' },
+      { label: 'Ytosign + PostgreSQL', detail: 'Docker Compose' },
+      { label: 'Prometheus', detail: 'Alertmanager, email' },
+      { label: 'Grafana', detail: 'SSH tunnel' },
+    ],
+    architectureNote:
+      "A single VM hosts the Compose stack. Ytosign's image is pinned by a sha- tag: deploying means changing that tag in a commit. Every tool version is pinned.",
+    quality: [
+      {
+        title: 'Validation by fault injection',
+        items: [
+          'Application stopped: the probe fails at 12 seconds, the alert fires at 79 seconds',
+          'Database stopped: /healthz turns 503, the alert fires at 80 seconds',
+          'Real signature in production: PDF fingerprint verified, 16 chained log events',
+        ],
+      },
+      {
+        title: 'Security',
+        items: [
+          'No secret in the repository: only .example files',
+          'Minimal open ports, SSH through IAP',
+          'Least privilege: the server can only write to the backup bucket',
+        ],
+      },
+    ],
+    pipeline: {
+      title: 'Deployment (manual today)',
+      steps: [
+        { label: 'Commit the sha- tag' },
+        { label: 'terraform apply' },
+        { label: 'docker compose up', detail: 'on the VM' },
+        { label: 'Check', detail: '/healthz and alerts' },
+      ],
+    },
+    media: [],
+    nextSteps: [
+      'Automate deployment in GitHub Actions (the workflows folder is still empty)',
+      'Add automated infrastructure checks: terraform validate and alert rule checks',
+    ],
+  },
+  'contract-reader': {
+    slug: 'contract-reader',
+    name: 'Contract Reader',
+    pitch:
+      'AI analysis of PDF contracts: parties, obligations, financials, risks and GDPR compliance, delivered as a "Board-Ready" report.',
+    badge: { label: 'Prototype · demo paused', tone: 'warn' },
+    proof: 'PDF contract → GPT-4o-mini analysis → server-generated PDF report.',
+    stack: ['Next.js 14', 'FastAPI', 'OpenAI', 'reportlab', 'Render'],
+    period: '2025',
+    role: 'Design and development, front end and back end',
+    repo: { visibility: 'private', license: 'Proprietary license' },
+    links: [],
+    problem:
+      'Reading a contract to extract what matters takes time and expertise. Contract Reader produces a structured summary in seconds, ready to present to a board.',
+    features: [
+      'Drag-and-drop upload, Safari and iOS compatible, with step-by-step progress',
+      'Text extraction (PyPDF2) and structured analysis by GPT-4o-mini against a dedicated schema',
+      'Summary: purpose, parties, obligations on both sides, financial clauses, risks, GDPR',
+      'Server-generated PDF report (reportlab), with an in-browser fallback (jsPDF)',
+      'No database: the analysis is computed on demand',
+    ],
+    architecture: [
+      { label: 'Browser' },
+      { label: 'Next.js 14', detail: 'Vercel' },
+      { label: 'FastAPI', detail: 'Render' },
+      { label: 'OpenAI', detail: 'gpt-4o-mini' },
+    ],
+    architectureNote:
+      'The front end sends the PDF to the API; the back end extracts the text, queries the model, then returns a JSON summary and the address of the PDF report.',
+    quality: [
+      {
+        title: 'What exists',
+        items: [
+          'Manual integration scripts against /health and the analysis endpoint',
+          'Git history purged of secrets (BFG) and a hardened .gitignore',
+          'API restricted to PDF files',
+        ],
+      },
+      {
+        title: 'What is missing',
+        items: ['No automated tests and no CI', 'The hosted back end is suspended today: the demo is paused'],
+      },
+    ],
+    pipeline: {
+      title: 'Delivery',
+      steps: [
+        { label: 'GitHub push' },
+        { label: 'Vercel', detail: 'front end' },
+        { label: 'Render', detail: 'back end, /health check' },
+      ],
+    },
+    media: [
+      {
+        src: '/projects/contract-reader/interface.png',
+        alt: 'Contract Reader interface with the "demo temporarily unavailable" banner',
+        caption: 'The upload interface, demo paused',
+        width: 1280,
+        height: 800,
+      },
+    ],
+    nextSteps: [
+      'Restart the back end and fix the sample contract',
+      'Add API tests and E2E journeys, then a CI',
+      'Remove the "demo paused" banner',
+    ],
+  },
+};

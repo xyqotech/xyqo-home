@@ -1,0 +1,393 @@
+import type { Project, ProjectSlug } from './types';
+
+export const projectsFr: Record<ProjectSlug, Project> = {
+  qa360: {
+    slug: 'qa360',
+    name: 'QA360',
+    pitch: "Un résultat de test qu'on peut remettre à quelqu'un qui ne vous fait pas confiance.",
+    badge: { label: 'Licence MIT · v3.0.0', tone: 'info' },
+    proof: 'Preuves de tests signées Ed25519, vérifiables hors ligne par un tiers. Trois verdicts : pass, fail, inconclusive.',
+    stack: ['TypeScript', 'Node.js 20+', 'Ed25519', 'Playwright', 'pnpm'],
+    period: 'Depuis octobre 2025',
+    role: 'Fondateur : conception, développement, tests et publication',
+    repo: { visibility: 'private', license: 'Licence MIT' },
+    links: [],
+    problem:
+      "« 42 passed » se lit de la même façon, que les 42 tests couvrent ou non le même périmètre qu'hier : une suite qui perd discrètement un fichier reste verte. Et personne en dehors de l'équipe ne peut vérifier ce qui a réellement été testé.",
+    features: [
+      "qa360 run exécute les contrôles (gates) d'un pack et signe une preuve JSON en Ed25519 : le verdict, le périmètre exact et ce qui n'a pas pu être décidé.",
+      'qa360 run -- npx playwright test scelle la liste des tests de votre suite existante, pas seulement leur nombre.',
+      "qa360 verify contrôle hors ligne la signature, le schéma et le périmètre scellé, sur une machine qui n'a jamais vu le dépôt.",
+      'qa360 diff nomme le test qui a disparu entre deux attestations.',
+      "Trois verdicts : inconclusive n'est jamais confondu avec un succès ni avec une accusation, et ne sort jamais en code 0.",
+      "qa360 audit explore une application à partir de son URL et vérifie ce qu'il y trouve, en un seul geste.",
+    ],
+    architecture: [
+      { label: 'Votre CI' },
+      { label: 'qa360 run', detail: 'gates ou suite existante' },
+      { label: 'Preuve JSON', detail: 'signée Ed25519' },
+      { label: 'qa360 verify', detail: 'par un tiers, hors ligne' },
+    ],
+    architectureNote:
+      'CLI Node.js organisé en monorepo pnpm (cli, core, packages). La clé publique suffit pour vérifier une preuve.',
+    quality: [
+      {
+        title: 'Tests',
+        items: [
+          '256 fichiers de tests (Vitest), dont 170 pour le cœur et 43 pour le CLI',
+          'Vérification des preuves testée dans Chromium, Firefox et WebKit, y compris en file:// et hors contexte sécurisé',
+          'Smoke test du CLI à chaque CI : doctor, version et badge de preuve signé',
+        ],
+      },
+      {
+        title: 'Sécurité',
+        items: [
+          'Signature Ed25519 : la seule clé publique suffit pour vérifier',
+          'Gestion des secrets intégrée : qa360 secrets add, list, doctor',
+          'Paquet vérifié par script avant toute publication',
+        ],
+      },
+    ],
+    pipeline: {
+      title: 'Pipeline CI (GitHub Actions)',
+      steps: [
+        { label: 'Install', detail: 'pnpm, lockfile figé' },
+        { label: 'Build' },
+        { label: 'Type-check' },
+        { label: 'Tests + couverture', detail: 'matrice de versions Node' },
+        { label: 'Smoke test CLI' },
+        { label: 'Vérification', detail: '3 navigateurs' },
+        { label: 'Publication', detail: 'paquet vérifié, puis npm' },
+      ],
+    },
+    terminal: [
+      '$ qa360 run -- npx playwright test',
+      '🧪 Suite',
+      '   command: npx playwright test',
+      '   tool:    playwright 1.57.0 (package.json)',
+      '   sealed:  2 passed · 1 skipped · 0 failed — 3 tests sealed (playwright-json)',
+    ],
+    media: [],
+    nextSteps: [
+      'Réactiver le lint en CI, mis en pause le temps de corriger la configuration ESLint',
+      'Poser le tag v3.0.0 et réactiver la publication sur npm',
+      'Ouvrir le dépôt au public',
+    ],
+  },
+  senbimo: {
+    slug: 'senbimo',
+    name: 'SenBimo',
+    pitch:
+      'Plateforme sénégalaise de logement : location courte durée et gestion locative longue durée, dans un même produit.',
+    badge: { label: 'En production', tone: 'pass' },
+    proof: '214 fichiers Vitest, 42 fichiers pgTAP et une vingtaine de parcours E2E Playwright, joués à chaque PR.',
+    stack: ['Next.js 16', 'TypeScript', 'Supabase Postgres', 'Vercel', 'Playwright'],
+    period: 'Depuis août 2026',
+    role: 'Fondateur : produit, développement, QA et exploitation',
+    repo: { visibility: 'private', license: 'Licence propriétaire' },
+    links: [{ label: 'senbimo.com', href: 'https://senbimo.com' }],
+    problem:
+      'Réserver un séjour ou confier un bien en gestion locative demande de la confiance : des coordonnées protégées, des paiements tracés, des documents signés. SenBimo réunit voyageurs, hôtes, propriétaires et locataires dans un même parcours, de la réservation au bail.',
+    features: [
+      'Réservation courte durée : recherche, devis, réservation par code, check-in, avis et litiges',
+      'Espace client sans mot de passe, par code reçu par e-mail',
+      'Espace hôte : annonces, photos et vidéo, calendrier iCal synchronisé toutes les 30 minutes',
+      "Messagerie interne qui masque les coordonnées et bloque les tentatives d'arnaque",
+      "Gestion locative : mandat, candidature, bail généré puis signé en ligne via l'API Ytosign, caution, reversements",
+      "Back-office : réglages et drapeaux sans redéploiement, cockpit de suivi, double authentification pour l'équipe",
+    ],
+    architecture: [
+      { label: 'Navigateur' },
+      { label: 'Next.js 16', detail: 'Vercel, Paris' },
+      { label: 'API', detail: 'service role' },
+      { label: 'Postgres', detail: 'Supabase, RLS fermé' },
+    ],
+    architectureNote:
+      "Monolithe découpé en modules métier. Seule l'API parle à la base ; les changements de statut passent par des moteurs SQL, et les journaux events, ledger_entries et audit_log sont en ajout seul.",
+    quality: [
+      {
+        title: 'Tests',
+        items: [
+          "214 fichiers Vitest, dont 52 tests d'intégration sur une vraie base",
+          '42 fichiers pgTAP : structure, transitions, immutabilité, RLS, tâches planifiées',
+          'Une vingtaine de parcours E2E Playwright, avec et sans JavaScript, sur mobile 360 px et au clavier',
+          "Un faux service Ytosign pour tester l'intégration de la signature",
+        ],
+      },
+      {
+        title: 'Observabilité',
+        items: [
+          '/api/health vérifie la chaîne configuration → PostgREST → réglages',
+          "Contrôle de santé horaire avec alerte à l'équipe, et secours par pg_cron",
+          "Journal d'événements et cockpit de surveillance",
+        ],
+      },
+      {
+        title: 'Sécurité',
+        items: [
+          'HSTS, X-Frame-Options DENY, CSP stricte sur les baux et actes de caution',
+          'Limitation de débit, captcha, double authentification, codes à usage unique',
+          'Tâches planifiées authentifiées, webhooks signés',
+        ],
+      },
+    ],
+    pipeline: {
+      title: 'Pipeline CI (GitHub Actions, à chaque PR)',
+      steps: [
+        { label: 'Lint' },
+        { label: 'Typecheck' },
+        { label: 'Base remise à zéro', detail: 'Supabase CLI épinglée' },
+        { label: 'pgTAP' },
+        { label: 'Vitest' },
+        { label: 'Build' },
+        { label: 'E2E', detail: 'sur next start' },
+        { label: 'Déploiement', detail: 'senbimo.com, depuis main' },
+      ],
+    },
+    media: [
+      {
+        src: '/projects/senbimo/video-poster.webp',
+        alt: 'Voir la vidéo de présentation SenBimo (30 s)',
+        caption: 'Vidéo de présentation (30 s), hébergée sur senbimo.com',
+        width: 1294,
+        height: 720,
+        href: 'https://senbimo.com/videos/senbimo-30s.mp4',
+      },
+      {
+        src: '/projects/senbimo/cockpit.png',
+        alt: "Cockpit de l'équipe SenBimo : la liste des actions à traiter",
+        caption: 'Cockpit de suivi, capturé par un parcours E2E',
+        width: 1280,
+        height: 860,
+      },
+      {
+        src: '/projects/senbimo/annonce-photos.png',
+        alt: "Espace hôte SenBimo : gestion des photos d'une annonce",
+        caption: 'Espace hôte, capturé par un parcours E2E',
+        width: 1280,
+        height: 805,
+      },
+    ],
+    nextSteps: [
+      'Lancement public, visé pour décembre 2026',
+      "Ajouter un suivi d'erreurs applicatif en plus des contrôles de santé",
+    ],
+  },
+  ytosign: {
+    slug: 'ytosign',
+    name: 'Ytosign',
+    pitch:
+      "Signature électronique auto-hébergeable : les signataires n'ont besoin ni de compte ni d'application, juste d'un lien et d'un code reçu par e-mail.",
+    badge: { label: 'Licence Apache-2.0', tone: 'info' },
+    proof: 'Image Docker multi-architecture démarrée et vérifiée (/healthz) en CI avant chaque publication.',
+    stack: ['Next.js 16', 'PostgreSQL 18', 'Drizzle ORM', 'Docker', 'Playwright'],
+    period: 'Depuis octobre 2026',
+    role: 'Fondateur : conception, développement, tests et packaging',
+    repo: { visibility: 'private', license: 'Licence Apache-2.0' },
+    links: [{ label: 'ytosign.com', href: 'https://ytosign.com' }],
+    problem:
+      "Les services de signature en ligne imposent un compte, un abonnement et un hébergement chez un tiers. Ytosign s'installe chez soi en une image Docker et produit un dossier de preuve que chacun peut vérifier. Niveau visé : signature électronique simple avec dossier de preuve.",
+    features: [
+      'Circuits de signature séquentiels ou parallèles : signataires, approbateurs, destinataires en copie ; relance, annulation, refus motivé',
+      'Placement des champs sur le PDF, à la souris ou au clavier, pages pivotées comprises',
+      'Signature pensée pour le mobile : dessin ou saisie, code à usage unique valable 10 minutes, 5 essais',
+      "Journal d'audit en ajout seul, chaîné en SHA-256 et protégé par des triggers PostgreSQL",
+      "Certificat de preuve avec QR code, sceau PKCS#7 et vérification publique d'un PDF",
+      'API REST décrite en OpenAPI 3.1, webhooks signés HMAC, marque blanche, interface FR et EN',
+    ],
+    architecture: [
+      { label: 'Signataire', detail: 'lien + code' },
+      { label: 'Next.js 16', detail: 'un seul processus Node' },
+      { label: 'PostgreSQL 18' },
+      { label: 'Disque', detail: 'documents, sceau' },
+    ],
+    architectureNote:
+      "Un seul processus Node, une base PostgreSQL et des fichiers sur disque. Le métier vit dans src/server (cérémonie de signature, audit, PDF, API, webhooks) ; la livraison des webhooks démarre avec l'application.",
+    quality: [
+      {
+        title: 'Tests',
+        items: [
+          'Vitest sur un vrai PostgreSQL (32 fichiers), chacun dans sa propre base jetable',
+          "Le contrat d'API, le fichier OpenAPI et le guide d'API sont vérifiés par les tests",
+          '10 specs Playwright en Page Object Model, sur Chrome desktop et Pixel 7',
+        ],
+      },
+      {
+        title: 'Sécurité',
+        items: [
+          'Modèle de menaces publié dans SECURITY.md, avec une procédure de divulgation privée',
+          'Mots de passe en scrypt, jetons de 256 bits stockés hachés, protection CSRF',
+          'Image exécutée sans droits root, fichiers sensibles en 0600, pas de CORS',
+        ],
+      },
+      {
+        title: 'Observabilité',
+        items: [
+          '/healthz répond 200 ou 503 selon la configuration et la base',
+          'Supervision externe et alertes assurées par kalmqa-lab',
+        ],
+      },
+    ],
+    pipeline: {
+      title: 'Pipeline CI (GitHub Actions)',
+      steps: [
+        { label: 'Typecheck + ESLint' },
+        { label: 'Vitest', detail: 'service PostgreSQL' },
+        { label: 'Playwright' },
+        { label: 'Image Docker', detail: 'amd64 et arm64' },
+        { label: 'Démarrage à vide', detail: '/healthz, non-root' },
+        { label: 'Publication', detail: 'ghcr.io, par digest' },
+      ],
+    },
+    media: [
+      {
+        src: '/projects/ytosign/accueil.png',
+        alt: "Page d'accueil de ytosign.com",
+        caption: 'ytosign.com, en production',
+        width: 1280,
+        height: 345,
+      },
+    ],
+    nextSteps: [
+      'Poser un premier tag de version (la 0.1.0 est publiée sans tag)',
+      'Ajouter un seuil de couverture de code en CI',
+      'Ouvrir le dépôt au public',
+    ],
+  },
+  'kalmqa-lab': {
+    slug: 'kalmqa-lab',
+    name: 'kalmqa-lab',
+    pitch:
+      "Laboratoire d'infrastructure as code qui déploie, supervise et sauvegarde une vraie application en production : Ytosign.",
+    badge: { label: 'Labo IaC · dépôt public', tone: 'pass' },
+    proof: "Panne provoquée : l'alerte part en 80 secondes environ, et chaque essai est documenté pas à pas.",
+    stack: ['Terraform', 'GCP', 'Docker Compose', 'Prometheus', 'Grafana'],
+    period: 'Depuis novembre 2026',
+    role: 'Conception, provisionnement, supervision et exploitation',
+    repo: { visibility: 'public', license: 'Licence non précisée', url: 'https://github.com/xyqotech/kalmqa-lab' },
+    links: [
+      { label: 'Code sur GitHub', href: 'https://github.com/xyqotech/kalmqa-lab' },
+      { label: "ytosign.com, l'application supervisée", href: 'https://ytosign.com' },
+    ],
+    problem:
+      "Déployer une application ne suffit pas : il faut savoir qu'elle tombe avant les utilisateurs, et pouvoir la restaurer. kalmqa-lab rend tout cela reproductible, et sert de support à KalmQA, une formation gratuite à l'automatisation des tests et au DevOps.",
+    features: [
+      'Terraform sur GCP : réseau VPC, pare-feu limité aux ports 80 et 443, SSH via IAP, IP fixe, VM e2-small en Belgique',
+      'Caddy en HTTPS automatique : seul le proxy est exposé, Grafana et Prometheus passent par un tunnel SSH',
+      '10 règles Prometheus : application injoignable ou lente, base injoignable, connexions saturées, disque, mémoire, sauvegarde en retard',
+      'Deux tableaux de bord Grafana provisionnés en fichiers ; un compte PostgreSQL de supervision sans accès aux données',
+      "Sauvegarde nocturne (base et documents) vers un bucket en écriture seule, rétention 30 jours, et script d'essai de restauration",
+      'Sonde externe Cloud Monitoring toutes les 5 minutes, avec alerte par e-mail',
+    ],
+    architecture: [
+      { label: 'Internet' },
+      { label: 'Caddy', detail: 'HTTPS' },
+      { label: 'Ytosign + PostgreSQL', detail: 'Docker Compose' },
+      { label: 'Prometheus', detail: 'Alertmanager, e-mail' },
+      { label: 'Grafana', detail: 'tunnel SSH' },
+    ],
+    architectureNote:
+      "Une seule VM héberge la pile Compose. L'image de Ytosign est épinglée par un tag sha- : déployer, c'est changer ce tag dans un commit. Toutes les versions d'outils sont épinglées.",
+    quality: [
+      {
+        title: 'Validation par pannes provoquées',
+        items: [
+          "Application arrêtée : la sonde échoue à 12 secondes, l'alerte part à 79 secondes",
+          "Base arrêtée : /healthz passe à 503, l'alerte part à 80 secondes",
+          'Signature réelle en production : empreinte du PDF vérifiée, 16 événements du journal chaînés',
+        ],
+      },
+      {
+        title: 'Sécurité',
+        items: [
+          'Aucun secret dans le dépôt : uniquement des fichiers .example',
+          'Ports réduits au minimum, SSH via IAP',
+          "Moindre privilège : le serveur ne peut qu'écrire dans le bucket de sauvegarde",
+        ],
+      },
+    ],
+    pipeline: {
+      title: "Déploiement (manuel aujourd'hui)",
+      steps: [
+        { label: 'Commit du tag sha-' },
+        { label: 'terraform apply' },
+        { label: 'docker compose up', detail: 'sur la VM' },
+        { label: 'Vérification', detail: '/healthz et alertes' },
+      ],
+    },
+    media: [],
+    nextSteps: [
+      'Automatiser le déploiement dans GitHub Actions (le dossier de workflows est encore vide)',
+      "Ajouter des contrôles automatiques de l'infrastructure : terraform validate et vérification des règles d'alerte",
+    ],
+  },
+  'contract-reader': {
+    slug: 'contract-reader',
+    name: 'Contract Reader',
+    pitch:
+      "Analyse de contrats PDF par l'IA : parties, obligations, finances, risques et conformité RGPD, restitués dans un rapport « Board-Ready ».",
+    badge: { label: 'Prototype · démo en pause', tone: 'warn' },
+    proof: 'Contrat PDF → analyse GPT-4o-mini → rapport PDF généré côté serveur.',
+    stack: ['Next.js 14', 'FastAPI', 'OpenAI', 'reportlab', 'Render'],
+    period: '2025',
+    role: 'Conception et développement, front-end et back-end',
+    repo: { visibility: 'private', license: 'Licence propriétaire' },
+    links: [],
+    problem:
+      "Relire un contrat pour en extraire l'essentiel prend du temps et demande de l'expertise. Contract Reader en produit une synthèse structurée en quelques secondes, prête à être présentée en comité.",
+    features: [
+      'Dépôt par glisser-déposer, compatible Safari et iOS, avec une progression par étapes',
+      'Extraction du texte (PyPDF2) et analyse structurée par GPT-4o-mini selon un schéma dédié',
+      'Synthèse : objet, parties, obligations des deux côtés, clauses financières, risques, RGPD',
+      'Rapport PDF généré côté serveur (reportlab), avec un repli dans le navigateur (jsPDF)',
+      "Pas de base de données : l'analyse est calculée à la demande",
+    ],
+    architecture: [
+      { label: 'Navigateur' },
+      { label: 'Next.js 14', detail: 'Vercel' },
+      { label: 'FastAPI', detail: 'Render' },
+      { label: 'OpenAI', detail: 'gpt-4o-mini' },
+    ],
+    architectureNote:
+      "Le front-end envoie le PDF à l'API ; le back-end en extrait le texte, interroge le modèle, puis renvoie une synthèse JSON et l'adresse du rapport PDF.",
+    quality: [
+      {
+        title: 'Ce qui existe',
+        items: [
+          "Scripts d'intégration manuels sur /health et sur l'analyse",
+          'Historique Git purgé des secrets (BFG) et .gitignore durci',
+          'API limitée aux fichiers PDF',
+        ],
+      },
+      {
+        title: 'Ce qui manque',
+        items: [
+          'Pas de tests automatisés ni de CI',
+          "Le back-end hébergé est suspendu aujourd'hui : la démo est en pause",
+        ],
+      },
+    ],
+    pipeline: {
+      title: 'Livraison',
+      steps: [
+        { label: 'Push GitHub' },
+        { label: 'Vercel', detail: 'front-end' },
+        { label: 'Render', detail: 'back-end, contrôle /health' },
+      ],
+    },
+    media: [
+      {
+        src: '/projects/contract-reader/interface.png',
+        alt: 'Interface de Contract Reader avec le bandeau « démo momentanément indisponible »',
+        caption: "L'interface de dépôt, démo en pause",
+        width: 1280,
+        height: 800,
+      },
+    ],
+    nextSteps: [
+      "Relancer le back-end et corriger le contrat d'exemple",
+      "Ajouter des tests d'API et des parcours E2E, puis une CI",
+      'Retirer le bandeau « démo en pause »',
+    ],
+  },
+};

@@ -1,0 +1,66 @@
+import { test, expect } from '@playwright/test';
+import { projectsFr } from '../../content/projects.fr';
+import { projectsEn } from '../../content/projects.en';
+import { projectSlugs } from '../../content/types';
+import { emptyStrings, shape } from './helpers';
+
+const PRIVATE = ['qa360', 'senbimo', 'ytosign', 'contract-reader'] as const;
+const both = [projectsFr, projectsEn];
+
+test('FR et EN décrivent les projets avec la même structure', () => {
+  expect(shape(projectsEn)).toEqual(shape(projectsFr));
+});
+
+test('aucun texte vide', () => {
+  for (const projects of both) expect(emptyStrings(projects)).toEqual([]);
+});
+
+test('ordre canonique et slugs cohérents', () => {
+  for (const projects of both) {
+    expect(Object.keys(projects)).toEqual([...projectSlugs]);
+    for (const slug of projectSlugs) expect(projects[slug].slug).toBe(slug);
+  }
+});
+
+test('même visibilité de dépôt dans les deux langues', () => {
+  for (const slug of projectSlugs) {
+    expect(projectsEn[slug].repo.visibility).toBe(projectsFr[slug].repo.visibility);
+    expect(projectsEn[slug].repo.url).toBe(projectsFr[slug].repo.url);
+  }
+});
+
+test('dépôts privés : ni lien GitHub, ni « open source »', () => {
+  for (const projects of both) {
+    for (const slug of PRIVATE) {
+      const project = projects[slug];
+      expect(project.repo.visibility).toBe('private');
+      expect(project.repo.url).toBeUndefined();
+      expect(project.links.map((l) => l.href).join(' ')).not.toContain('github.com');
+      expect(JSON.stringify(project).toLowerCase()).not.toMatch(/open[ -]?source/);
+    }
+  }
+});
+
+test('kalmqa-lab est public et pointe vers son dépôt', () => {
+  for (const projects of both) {
+    const lab = projects['kalmqa-lab'];
+    expect(lab.repo.visibility).toBe('public');
+    expect(lab.repo.url).toBe('https://github.com/xyqotech/kalmqa-lab');
+  }
+});
+
+test('Contract Reader : aucun lien de démo tant que le back-end est suspendu', () => {
+  for (const projects of both) {
+    const reader = projects['contract-reader'];
+    expect(reader.links).toEqual([]);
+    expect(reader.badge.tone).toBe('warn');
+  }
+});
+
+test('aucun numéro de téléphone ni e-mail personnel', () => {
+  for (const projects of both) {
+    const json = JSON.stringify(projects);
+    expect(json).not.toMatch(/\+33/);
+    expect(json).not.toMatch(/@gmail\./);
+  }
+});
