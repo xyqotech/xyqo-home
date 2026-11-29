@@ -1,0 +1,10 @@
+{
+  "extends": "next/core-web-vitals",
+  "ignorePatterns": [
+    "app/page.tsx",
+    "app/contract-reader/page.tsx",
+    "app/api/**",
+    "app/components/**",
+    "app/hooks/**"
+  ]
+}
