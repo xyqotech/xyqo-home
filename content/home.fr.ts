@@ -1,0 +1,226 @@
+import type { HomeContent } from './types';
+
+export const homeFr: HomeContent = {
+  locale: 'fr',
+  meta: {
+    title: 'Bassirou Diop — Lead & Coach QA, SDET QA Architect',
+    description:
+      "Portfolio de Bassirou Diop : qualité et fiabilité à l'échelle, automatisation des tests, CI/CD et observabilité. Cinq réalisations détaillées : QA360, SenBimo, Ytosign, kalmqa-lab et Contract Reader.",
+  },
+  nav: {
+    projects: 'Réalisations',
+    expertise: 'Expertise',
+    career: 'Parcours',
+    contact: 'Contact',
+    menuLabel: 'Navigation principale',
+    languageLabel: 'Langue',
+    skipToContent: 'Aller au contenu',
+  },
+  hero: {
+    name: 'Bassirou Diop',
+    title:
+      'Lead & Coach QA | SDET QA Architect | Reliability & Quality at Scale | DevOps Automation · CI/CD · Observability',
+    promise:
+      'Je prends la responsabilité des résultats de qualité et de fiabilité, pas seulement des activités de test.',
+    terminalLine: '~/xyqo $ ls produits/ → qa360 senbimo ytosign kalmqa-lab contract-reader',
+    metrics: [
+      { value: '10+', label: "ans d'assurance qualité", source: 'CV 2026' },
+      { value: '−40 %', label: 'de régressions post-déploiement', source: 'France Télévisions (CV)' },
+      { value: '1 000+', label: 'tests E2E Cypress', source: 'Leetchi (LinkedIn)' },
+      { value: '−45 %', label: 'de MTTR', source: 'Kering (LinkedIn)' },
+    ],
+    metricsSourceLabel: 'Source :',
+    ctaJob: 'Un poste ?',
+    ctaMission: 'Une mission ?',
+  },
+  projectsSection: {
+    title: 'Réalisations',
+    intro:
+      "Cinq produits conçus, construits et exploités de bout en bout. Chaque étude de cas détaille l'architecture, les tests, la CI et ce qui reste à faire.",
+    readCaseStudy: "Lire l'étude de cas",
+    stackLabel: 'Technologies',
+  },
+  expertise: {
+    title: "Ce que j'apporte",
+    intro: 'Quatre piliers, une même exigence : une qualité mesurable, de la conception à la production.',
+    pillars: [
+      {
+        title: 'Stratégie et gouvernance qualité',
+        items: [
+          'Stratégie de test shift-left et shift-right',
+          'Quality gates mesurables en CI/CD',
+          'Comités Go/NoGo et suivi post-déploiement',
+          'KPI qualité (Xray, Jira) et reporting',
+        ],
+      },
+      {
+        title: 'Automatisation SDET',
+        items: [
+          'Playwright, Cypress, Selenium, WebdriverIO',
+          'API : Postman, Karate, contrats OpenAPI',
+          'Performance : k6 et Grafana',
+          'Données de test : génération, masquage, bases SQL et NoSQL',
+        ],
+      },
+      {
+        title: 'DevOps et CI/CD',
+        items: [
+          'GitHub Actions, GitLab CI, Jenkins, Azure DevOps',
+          'Images Docker multi-architecture vérifiées avant publication',
+          'Terraform sur GCP',
+          'Secrets hors du code (Vault, variables chiffrées)',
+        ],
+      },
+      {
+        title: 'Observabilité et fiabilité',
+        items: [
+          'Grafana, Prometheus, Alertmanager',
+          'Kibana, Dynatrace',
+          "Analyse d'incidents et RCA",
+          "Pannes provoquées pour valider l'alerte",
+        ],
+      },
+    ],
+    coach: {
+      title: 'Coach QA',
+      items: [
+        '4 squads formées et coachées aux bonnes pratiques BDD (Sonepar)',
+        'Équipe Believe montée en compétence sur Playwright en deux mois',
+        "KalmQA : formation gratuite à l'automatisation des tests et au DevOps",
+      ],
+    },
+  },
+  career: {
+    title: 'Parcours',
+    entries: [
+      {
+        period: "2025 — aujourd'hui",
+        role: 'Fondateur',
+        org: 'XYQO · QA360',
+        summary:
+          'Mission Believe (oct. 2025 – janv. 2026) : stack Playwright montée de zéro. Conception et exploitation de mes produits : QA360, SenBimo, Ytosign, kalmqa-lab.',
+      },
+      {
+        period: 'oct. 2021 — nov. 2025',
+        role: 'Senior QA Consultant (freelance)',
+        org: 'France Télévisions · Leetchi',
+        summary:
+          "France TV, QA Lead : gouvernance qualité d'une plateforme OTT multicanale, suites Cypress et Playwright en CI/CD, −40 % de régressions post-déploiement. Leetchi, Senior QA Automation : framework Cypress de plus de 1 000 tests E2E, stack k6 et Grafana, latence P95 divisée par 3 sous charge.",
+      },
+      {
+        period: 'oct. 2020 — oct. 2022',
+        role: 'QA Lead & Coach',
+        org: 'Publicis Sapient · Sonepar',
+        summary:
+          "WebdriverIO, Cypress et Karate pour les équipes back-end et data ; 4 squads coachées ; tableaux de bord KPI (Xray, Jira) de plus de 300 indicateurs ; −30 % d'incidents clients.",
+      },
+      {
+        period: 'oct. 2018 — juin 2020',
+        role: 'Lead QA Middleware',
+        org: 'Kering',
+        summary:
+          'Automatisation de la passerelle Galassia (Selenium et Cucumber) sur un trafic Kafka de 150 millions de messages par jour ; monitoring Kibana et Grafana ; MTTR −45 % ; aucune régression critique sur 12 mois de migration.',
+      },
+      {
+        period: 'juil. 2017 — sept. 2018',
+        role: 'Analyste QA, support production',
+        org: 'Chronopost',
+        summary:
+          "Tests E2E et régressions Selenium sur la plateforme douane et export ; backlog d'anomalies réduit de 40 %.",
+      },
+      {
+        period: 'avr. 2016 — juil. 2017',
+        role: 'Lead QA, coordinateur QA et UAT',
+        org: 'Orange',
+        summary:
+          'Programme Delivery Entreprise (offres convergentes) : stratégie de test, campagnes UAT, coordination QA dans un cadre SAFe.',
+      },
+    ],
+    earlierTitle: 'Expériences précédentes (2009 – 2016)',
+    earlier: [
+      {
+        period: 'janv. 2015 — mars 2016',
+        role: 'Testeur QA',
+        org: 'Enedis',
+        summary: 'Prise de rendez-vous et optimisation des tournées des techniciens.',
+      },
+      {
+        period: 'oct. 2012 — déc. 2014',
+        role: 'Analyste QA transversal',
+        org: 'Orange',
+        summary: 'Tests E2E des flux de commande et de facturation.',
+      },
+      {
+        period: 'mars 2011 — juil. 2012',
+        role: 'Ingénieur études et développement',
+        org: 'Renault',
+        summary: 'Application RS3 Minute de maintenance et de rendez-vous véhicules.',
+      },
+      {
+        period: 'déc. 2009 — févr. 2011',
+        role: 'Ingénieur développement web',
+        org: 'Crédit Agricole SA',
+        summary: 'Refonte des portails pleinchamp.com et winealley.com.',
+      },
+    ],
+    education: {
+      title: 'Formation',
+      items: [
+        "Master Architecte logiciel, développeur d'applications · ETNA (filière alternance d'EPITECH), 2008–2010",
+        'Licence professionnelle Systèmes informatiques et logiciels · Université de Toulouse, 2007–2008',
+      ],
+    },
+    certifications: { title: 'Certifications', items: ['ITIL', 'Scrum', 'Selenium'] },
+  },
+  recommendations: {
+    title: 'Recommandations',
+    intro: "Extraits de recommandations LinkedIn, dans leur langue d'origine.",
+    seeAll: 'Voir toutes les recommandations sur LinkedIn',
+  },
+  contact: {
+    title: 'Contact',
+    intro: 'Deux façons de travailler ensemble.',
+    job: {
+      title: 'Un poste ?',
+      text: "Ouvert aux rôles de QA Lead, SDET / QA Architect et Reliability Engineer, en France et à l'international.",
+    },
+    mission: {
+      title: 'Une mission ?',
+      text: 'Pour une mission de conseil ou de mise en place :',
+      offers: [
+        'Audit qualité et stratégie de test',
+        'Automatisation des tests (Playwright, Cypress, k6)',
+        'CI/CD, quality gates et observabilité',
+      ],
+    },
+    linkedin: 'Profil LinkedIn',
+    cv: 'CV (PDF)',
+    emailLabel: 'E-mail',
+  },
+  caseStudy: {
+    back: '← Toutes les réalisations',
+    role: 'Rôle',
+    period: 'Période',
+    links: 'Liens',
+    codeOnRequest: 'code présenté sur demande',
+    media: 'Aperçu',
+    problem: 'Le problème',
+    built: "Ce que j'ai construit",
+    architecture: 'Architecture',
+    stack: 'Technologies',
+    quality: 'Qualité et fiabilité',
+    terminalCaption: 'Sortie réelle de la commande',
+    nextSteps: 'Prochaines étapes',
+    measuredOn: 'Chiffres mesurés le 29/11/2026',
+    projectNav: 'Autres réalisations',
+    previous: 'Réalisation précédente',
+    next: 'Réalisation suivante',
+    ctaTitle: 'Un projet similaire ?',
+    ctaText: 'Parlons de votre contexte : un poste ou une mission.',
+    ctaButton: 'Me contacter',
+  },
+  footer: {
+    tagline: 'Qualité et fiabilité, de la conception à la production.',
+    rights: 'Tous droits réservés.',
+  },
+};
