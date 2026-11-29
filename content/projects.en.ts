@@ -143,7 +143,30 @@ export const projectsEn: Record<ProjectSlug, Project> = {
         { label: 'Deploy', detail: 'senbimo.com, from main' },
       ],
     },
-    media: [],
+    media: [
+      {
+        src: '/projects/senbimo/video-poster.webp',
+        alt: 'SenBimo video poster',
+        caption: 'Introduction video (30 s), hosted on senbimo.com',
+        width: 1294,
+        height: 720,
+        href: 'https://senbimo.com/videos/senbimo-30s.mp4',
+      },
+      {
+        src: '/projects/senbimo/cockpit.png',
+        alt: 'SenBimo team cockpit: the list of actions to handle',
+        caption: 'Monitoring cockpit, captured by an E2E journey',
+        width: 1280,
+        height: 860,
+      },
+      {
+        src: '/projects/senbimo/annonce-photos.png',
+        alt: "SenBimo host area: managing a listing's photos",
+        caption: 'Host area, captured by an E2E journey',
+        width: 1280,
+        height: 2510,
+      },
+    ],
     nextSteps: ['Public launch, planned for December 2026', 'Add application error tracking on top of the health checks'],
   },
   ytosign: {
@@ -211,7 +234,15 @@ export const projectsEn: Record<ProjectSlug, Project> = {
         { label: 'Release', detail: 'ghcr.io, by digest' },
       ],
     },
-    media: [],
+    media: [
+      {
+        src: '/projects/ytosign/accueil.png',
+        alt: 'ytosign.com home page',
+        caption: 'ytosign.com, in production',
+        width: 1280,
+        height: 800,
+      },
+    ],
     nextSteps: [
       'Tag a first version (0.1.0 was released without a tag)',
       'Add a code coverage threshold in CI',
@@ -335,7 +366,15 @@ export const projectsEn: Record<ProjectSlug, Project> = {
         { label: 'Render', detail: 'back end, /health check' },
       ],
     },
-    media: [],
+    media: [
+      {
+        src: '/projects/contract-reader/interface.png',
+        alt: 'Contract Reader interface with the "demo temporarily unavailable" banner',
+        caption: 'The upload interface, demo paused',
+        width: 1280,
+        height: 800,
+      },
+    ],
     nextSteps: [
       'Restart the back end and fix the sample contract',
       'Add API tests and E2E journeys, then a CI',

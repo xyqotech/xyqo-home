@@ -144,7 +144,30 @@ export const projectsFr: Record<ProjectSlug, Project> = {
         { label: 'Déploiement', detail: 'senbimo.com, depuis main' },
       ],
     },
-    media: [],
+    media: [
+      {
+        src: '/projects/senbimo/video-poster.webp',
+        alt: 'Image de présentation de la vidéo SenBimo',
+        caption: 'Vidéo de présentation (30 s), hébergée sur senbimo.com',
+        width: 1294,
+        height: 720,
+        href: 'https://senbimo.com/videos/senbimo-30s.mp4',
+      },
+      {
+        src: '/projects/senbimo/cockpit.png',
+        alt: "Cockpit de l'équipe SenBimo : la liste des actions à traiter",
+        caption: 'Cockpit de suivi, capturé par un parcours E2E',
+        width: 1280,
+        height: 860,
+      },
+      {
+        src: '/projects/senbimo/annonce-photos.png',
+        alt: "Espace hôte SenBimo : gestion des photos d'une annonce",
+        caption: 'Espace hôte, capturé par un parcours E2E',
+        width: 1280,
+        height: 2510,
+      },
+    ],
     nextSteps: [
       'Lancement public, visé pour décembre 2026',
       "Ajouter un suivi d'erreurs applicatif en plus des contrôles de santé",
@@ -216,7 +239,15 @@ export const projectsFr: Record<ProjectSlug, Project> = {
         { label: 'Publication', detail: 'ghcr.io, par digest' },
       ],
     },
-    media: [],
+    media: [
+      {
+        src: '/projects/ytosign/accueil.png',
+        alt: "Page d'accueil de ytosign.com",
+        caption: 'ytosign.com, en production',
+        width: 1280,
+        height: 800,
+      },
+    ],
     nextSteps: [
       'Poser un premier tag de version (la 0.1.0 est publiée sans tag)',
       'Ajouter un seuil de couverture de code en CI',
@@ -344,7 +375,15 @@ export const projectsFr: Record<ProjectSlug, Project> = {
         { label: 'Render', detail: 'back-end, contrôle /health' },
       ],
     },
-    media: [],
+    media: [
+      {
+        src: '/projects/contract-reader/interface.png',
+        alt: 'Interface de Contract Reader avec le bandeau « démo momentanément indisponible »',
+        caption: "L'interface de dépôt, démo en pause",
+        width: 1280,
+        height: 800,
+      },
+    ],
     nextSteps: [
       "Relancer le back-end et corriger le contrat d'exemple",
       "Ajouter des tests d'API et des parcours E2E, puis une CI",
