@@ -17,6 +17,17 @@ test.describe('redirection de la racine selon Accept-Language', () => {
       expect(pathOf(response.headers()['location'])).toBe(expected);
     });
   }
+
+  test('la query string (UTM) est conservée à la redirection', async ({ request }) => {
+    const response = await request.get('/?utm_source=linkedin', {
+      maxRedirects: 0,
+      headers: { 'Accept-Language': 'en' },
+    });
+    expect(response.status()).toBe(307);
+    const url = new URL(response.headers()['location'] ?? '', 'http://localhost');
+    expect(url.pathname).toBe('/en');
+    expect(url.search).toBe('?utm_source=linkedin');
+  });
 });
 
 test('/fr et /en répondent, avec la bonne langue de document', async ({ page }) => {

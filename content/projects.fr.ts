@@ -147,7 +147,7 @@ export const projectsFr: Record<ProjectSlug, Project> = {
     media: [
       {
         src: '/projects/senbimo/video-poster.webp',
-        alt: 'Image de présentation de la vidéo SenBimo',
+        alt: 'Voir la vidéo de présentation SenBimo (30 s)',
         caption: 'Vidéo de présentation (30 s), hébergée sur senbimo.com',
         width: 1294,
         height: 720,
@@ -245,7 +245,7 @@ export const projectsFr: Record<ProjectSlug, Project> = {
         alt: "Page d'accueil de ytosign.com",
         caption: 'ytosign.com, en production',
         width: 1280,
-        height: 800,
+        height: 345,
       },
     ],
     nextSteps: [

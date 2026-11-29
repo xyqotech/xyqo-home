@@ -15,7 +15,7 @@ coverage/
 
 # Dépendances et restes locaux (branche b2bShop non déployée)
 node_modules/
-apps/
+/apps/
 ..bfg-report/
 # Rapports de tests
 playwright-report/

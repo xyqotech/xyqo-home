@@ -146,7 +146,7 @@ export const projectsEn: Record<ProjectSlug, Project> = {
     media: [
       {
         src: '/projects/senbimo/video-poster.webp',
-        alt: 'SenBimo video poster',
+        alt: 'Watch the SenBimo introduction video (30 s)',
         caption: 'Introduction video (30 s), hosted on senbimo.com',
         width: 1294,
         height: 720,
@@ -240,7 +240,7 @@ export const projectsEn: Record<ProjectSlug, Project> = {
         alt: 'ytosign.com home page',
         caption: 'ytosign.com, in production',
         width: 1280,
-        height: 800,
+        height: 345,
       },
     ],
     nextSteps: [

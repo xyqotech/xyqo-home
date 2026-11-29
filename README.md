@@ -2,7 +2,7 @@
 
 Lead & Coach QA | SDET QA Architect | Reliability & Quality at Scale | DevOps Automation · CI/CD · Observability
 
-Site en ligne : https://www.xyqo.ai (FR) · https://www.xyqo.ai/en (EN)
+Site en ligne : https://www.xyqo.ai/fr (FR) · https://www.xyqo.ai/en (EN)
 
 ## Ce que contient le site
 
