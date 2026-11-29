@@ -5,6 +5,7 @@ import type { HomeContent, Project } from '@/content/types';
 import StatusBadge from './StatusBadge';
 import Pipeline from './Pipeline';
 import Terminal from './Terminal';
+import CodeExcerpt from './CodeExcerpt';
 import MediaGallery from './MediaGallery';
 
 function CaseSection({ id, title, children }: { id: string; title: string; children: ReactNode }) {
@@ -119,6 +120,12 @@ export default function CaseStudy({
             </div>
           ))}
         </div>
+        {project.excerpt ? (
+          <>
+            <h3 className="mt-8 font-semibold">{labels.excerpt}</h3>
+            <CodeExcerpt excerpt={project.excerpt} />
+          </>
+        ) : null}
         <h3 className="mt-8 font-semibold">{project.pipeline.title}</h3>
         <Pipeline steps={project.pipeline.steps} />
       </CaseSection>

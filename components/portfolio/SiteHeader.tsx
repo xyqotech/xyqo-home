@@ -7,6 +7,7 @@ export default function SiteHeader({ locale, content }: { locale: Locale; conten
   const { nav } = content;
   const links = [
     { href: `/${locale}#projects`, label: nav.projects },
+    { href: `/${locale}#tests`, label: nav.tests },
     { href: `/${locale}#expertise`, label: nav.expertise },
     { href: `/${locale}#career`, label: nav.career },
     { href: `/${locale}#contact`, label: nav.contact },

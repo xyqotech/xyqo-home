@@ -1,4 +1,5 @@
 import type { HomeContent } from './types';
+import { excerptCode } from './test-excerpts';
 
 export const homeFr: HomeContent = {
   locale: 'fr',
@@ -9,6 +10,7 @@ export const homeFr: HomeContent = {
   },
   nav: {
     projects: 'Réalisations',
+    tests: 'Tests',
     expertise: 'Expertise',
     career: 'Parcours',
     contact: 'Contact',
@@ -39,6 +41,39 @@ export const homeFr: HomeContent = {
       "Cinq produits conçus, construits et exploités de bout en bout. Chaque étude de cas détaille l'architecture, les tests, la CI et ce qui reste à faire.",
     readCaseStudy: "Lire l'étude de cas",
     stackLabel: 'Technologies',
+  },
+  testing: {
+    title: 'Tests automatisés',
+    intro:
+      "Ce que testent réellement mes produits, recompté dans leurs dépôts. Chaque ligne mène au bloc qualité de l'étude de cas, et ce qui manque est dit tel quel.",
+    caption: 'Chiffres mesurés le 29/11/2026 dans le dépôt de chaque produit',
+    tableLabel: 'Matrice des tests par produit',
+    columns: {
+      product: 'Produit',
+      unit: 'Unitaires et intégration',
+      e2e: 'E2E Playwright',
+      focus: 'Contrôles ciblés',
+      ci: 'Garde-fou en CI',
+    },
+    none: 'Aucun',
+    qualityLink: " : bloc qualité de l'étude de cas",
+    site: {
+      name: 'xyqo.ai (ce site)',
+      coverage: {
+        unit: '5 specs de contenu : FR et EN identiques, aucune donnée personnelle, chiffres de cette matrice recoupés',
+        e2e: '9 specs, sur ordinateur et sur Pixel 7',
+        focus: 'axe WCAG 2.2 AA sur chaque page, en-têtes de sécurité et CSP, SEO, liens internes',
+        ci: 'À chaque PR : lint, types, tests et Lighthouse CI (performance ≥ 90, le reste ≥ 95)',
+      },
+      title: 'Ce site est testé, et ses tests sont publics',
+      text: "Les dépôts de mes produits sont privés. Celui de ce site ne l'est pas : vous pouvez lire ses tests et ses runs de CI. Chaque page passe axe dans les deux langues, sur ordinateur et sur mobile.",
+      excerpt: {
+        ...excerptCode.site,
+        caption: 'Extrait : axe sur chaque page, dans chaque langue, sur ordinateur et sur Pixel 7.',
+      },
+      repoLabel: 'Lire les tests sur GitHub',
+      ciLabel: 'Voir les runs de CI',
+    },
   },
   expertise: {
     title: "Ce que j'apporte",
@@ -210,6 +245,7 @@ export const homeFr: HomeContent = {
     stack: 'Technologies',
     quality: 'Qualité et fiabilité',
     terminalCaption: 'Sortie réelle de la commande',
+    excerpt: 'Extrait de test',
     nextSteps: 'Prochaines étapes',
     measuredOn: 'Chiffres mesurés le 29/11/2026',
     projectNav: 'Autres réalisations',
