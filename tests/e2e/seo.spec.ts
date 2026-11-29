@@ -25,6 +25,9 @@ test("étude de cas EN : canonical et hreflang vers l'équivalent FR", async ({ 
     'https://www.xyqo.ai/fr/projects/qa360',
   );
   await expect(page).toHaveTitle(/QA360/);
+  await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', 'en_GB');
+  await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute('content', 'Bassirou Diop · XYQO');
+  expect(await page.locator('meta[property="og:image"]').getAttribute('content')).toBeTruthy();
 });
 
 test("l'image de partage est une PNG", async ({ request }) => {

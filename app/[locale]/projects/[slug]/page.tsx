@@ -22,7 +22,14 @@ export function generateMetadata({ params }: { params: Params }): Metadata {
     title: `${project.name} · Bassirou Diop`,
     description: project.pitch,
     alternates: localizedAlternates(path, params.locale),
-    openGraph: { url: `/${params.locale}${path}`, title: project.name, description: project.pitch },
+    openGraph: {
+      type: 'website',
+      siteName: 'Bassirou Diop · XYQO',
+      locale: params.locale === 'fr' ? 'fr_FR' : 'en_GB',
+      url: `/${params.locale}${path}`,
+      title: project.name,
+      description: project.pitch,
+    },
   };
 }
 
