@@ -54,11 +54,27 @@ export interface Media {
   href?: string;
 }
 
+/** Une ligne de la matrice des tests : ce qui est réellement testé, couche par couche. */
+export interface TestCoverage {
+  unit: string;
+  e2e: string;
+  focus: string;
+  ci: string;
+}
+
+/** Extrait d'un vrai fichier de test, recopié tel quel (seule l'indentation commune est retirée). */
+export interface CodeExcerpt {
+  file: string;
+  code: string;
+  caption: string;
+}
+
 export interface HomeContent {
   locale: Locale;
   meta: { title: string; description: string };
   nav: {
     projects: string;
+    tests: string;
     expertise: string;
     career: string;
     contact: string;
@@ -77,7 +93,27 @@ export interface HomeContent {
     ctaMission: string;
   };
   projectsSection: { title: string; intro: string; readCaseStudy: string; stackLabel: string };
-  expertise: { title: string; intro: string; pillars: Group[]; coach: Group };
+  testing: {
+    title: string;
+    intro: string;
+    caption: string;
+    tableLabel: string;
+    columns: { product: string } & TestCoverage;
+    /** Début des cases sans test (« Aucun », « Aucune : … »), affichées en retrait. */
+    none: string;
+    /** Complément lu par les lecteurs d'écran après le nom du produit. */
+    qualityLink: string;
+    site: {
+      name: string;
+      coverage: TestCoverage;
+      title: string;
+      text: string;
+      excerpt: CodeExcerpt;
+      repoLabel: string;
+      ciLabel: string;
+    };
+  };
+  expertise:{ title: string; intro: string; pillars: Group[]; coach: Group };
   career: {
     title: string;
     entries: TimelineEntry[];
@@ -109,6 +145,7 @@ export interface HomeContent {
     stack: string;
     quality: string;
     terminalCaption: string;
+    excerpt: string;
     nextSteps: string;
     measuredOn: string;
     projectNav: string;
@@ -137,6 +174,10 @@ export interface Project {
   architecture: PipelineStep[];
   architectureNote: string;
   quality: Group[];
+  /** Sa ligne dans la matrice des tests de l'accueil ; chaque chiffre doit figurer dans proof ou quality. */
+  tests: TestCoverage;
+  /** Extrait d'un vrai test, absent pour les produits sans tests automatisés. */
+  excerpt?: CodeExcerpt;
   pipeline: { title: string; steps: PipelineStep[] };
   terminal?: string[];
   media: Media[];

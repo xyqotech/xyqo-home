@@ -5,6 +5,7 @@ import { isLocale } from '@/lib/i18n';
 import Hero from '@/components/portfolio/Hero';
 import Section from '@/components/portfolio/Section';
 import ProjectCard from '@/components/portfolio/ProjectCard';
+import TestsSection from '@/components/portfolio/TestsSection';
 import ExpertiseSection from '@/components/portfolio/ExpertiseSection';
 import CareerSection from '@/components/portfolio/CareerSection';
 import RecommendationsSection from '@/components/portfolio/RecommendationsSection';
@@ -46,6 +47,7 @@ export default function HomePage({ params }: { params: { locale: string } }) {
           ))}
         </ul>
       </Section>
+      <TestsSection content={home} projects={projects} locale={locale} />
       <ExpertiseSection content={home} />
       <CareerSection content={home} />
       <RecommendationsSection content={home} locale={locale} />

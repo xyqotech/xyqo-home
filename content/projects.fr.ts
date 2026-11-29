@@ -1,4 +1,5 @@
 import type { Project, ProjectSlug } from './types';
+import { excerptCode } from './test-excerpts';
 
 export const projectsFr: Record<ProjectSlug, Project> = {
   qa360: {
@@ -34,8 +35,8 @@ export const projectsFr: Record<ProjectSlug, Project> = {
       {
         title: 'Tests',
         items: [
-          '256 fichiers de tests (Vitest), dont 170 pour le cœur et 43 pour le CLI',
-          'Vérification des preuves testée dans Chromium, Firefox et WebKit, y compris en file:// et hors contexte sécurisé',
+          '235 fichiers Vitest, dont 170 pour le cœur et 43 pour le CLI',
+          '17 specs Playwright : vérification des preuves dans Chromium, Firefox et WebKit, y compris en file:// et hors contexte sécurisé',
           'Smoke test du CLI à chaque CI : doctor, version et badge de preuve signé',
         ],
       },
@@ -48,6 +49,13 @@ export const projectsFr: Record<ProjectSlug, Project> = {
         ],
       },
     ],
+    tests: {
+      unit: '235 fichiers Vitest, dont 170 pour le cœur et 43 pour le CLI',
+      e2e: '17 specs, dans Chromium, Firefox et WebKit',
+      focus: 'Zéro requête réseau, CSP, XSS, parcours au clavier, file:// et contexte non sécurisé',
+      ci: 'Matrice de versions Node, couverture, smoke test du CLI',
+    },
+    excerpt: { ...excerptCode.qa360, caption: 'Extrait : aucune signature ni clé ne doit sortir dans une requête. Le piège réseau est une fixture Playwright maison, active sur chaque test.' },
     pipeline: {
       title: 'Pipeline CI (GitHub Actions)',
       steps: [
@@ -80,7 +88,7 @@ export const projectsFr: Record<ProjectSlug, Project> = {
     pitch:
       'Plateforme sénégalaise de logement : location courte durée et gestion locative longue durée, dans un même produit.',
     badge: { label: 'En production', tone: 'pass' },
-    proof: '214 fichiers Vitest, 42 fichiers pgTAP et une vingtaine de parcours E2E Playwright, joués à chaque PR.',
+    proof: '217 fichiers Vitest, 42 fichiers pgTAP et 20 parcours E2E Playwright, joués à chaque PR.',
     stack: ['Next.js 16', 'TypeScript', 'Supabase Postgres', 'Vercel', 'Playwright'],
     period: 'Depuis août 2026',
     role: 'Fondateur : produit, développement, QA et exploitation',
@@ -108,9 +116,9 @@ export const projectsFr: Record<ProjectSlug, Project> = {
       {
         title: 'Tests',
         items: [
-          "214 fichiers Vitest, dont 52 tests d'intégration sur une vraie base",
+          "217 fichiers Vitest, dont 52 tests d'intégration sur une vraie base",
           '42 fichiers pgTAP : structure, transitions, immutabilité, RLS, tâches planifiées',
-          'Une vingtaine de parcours E2E Playwright, avec et sans JavaScript, sur mobile 360 px et au clavier',
+          '20 parcours E2E Playwright, avec et sans JavaScript, sur mobile 360 px et au clavier',
           "Un faux service Ytosign pour tester l'intégration de la signature",
         ],
       },
@@ -131,6 +139,13 @@ export const projectsFr: Record<ProjectSlug, Project> = {
         ],
       },
     ],
+    tests: {
+      unit: "217 fichiers Vitest, dont 52 d'intégration sur une vraie base, et 42 fichiers pgTAP",
+      e2e: '20 parcours, avec et sans JavaScript, sur mobile 360 px et au clavier',
+      focus: 'Structure, transitions, immutabilité et RLS vérifiées en SQL (pgTAP), faux service Ytosign, captures de preuve',
+      ci: 'À chaque PR : stack Supabase, migrations et seed rejoués, E2E sur next start',
+    },
+    excerpt: { ...excerptCode.senbimo, caption: "Extrait d'un parcours : au clavier, « Tab » mène au bouton Rechercher, et « Entrée » lance la recherche sans recharger la page." },
     pipeline: {
       title: 'Pipeline CI (GitHub Actions, à chaque PR)',
       steps: [
@@ -228,6 +243,13 @@ export const projectsFr: Record<ProjectSlug, Project> = {
         ],
       },
     ],
+    tests: {
+      unit: '32 fichiers Vitest sur un vrai PostgreSQL, une base jetable par fichier',
+      e2e: '10 specs en Page Object Model, sur Chrome desktop et Pixel 7',
+      focus: "Contrat d'API et OpenAPI, webhooks, PDF scellé vérifié de bout en bout",
+      ci: 'Image Docker démarrée et vérifiée (/healthz, non root) avant publication',
+    },
+    excerpt: { ...excerptCode.ytosign, caption: "Extrait : signataire, puis approbateur, puis copie, jusqu'au PDF scellé et vérifié, sans que l'e-mail du signataire n'apparaisse. Page Objects et fixtures dédiées." },
     pipeline: {
       title: 'Pipeline CI (GitHub Actions)',
       steps: [
@@ -306,6 +328,12 @@ export const projectsFr: Record<ProjectSlug, Project> = {
         ],
       },
     ],
+    tests: {
+      unit: 'Aucun',
+      e2e: 'Aucun',
+      focus: "Pannes provoquées à la main : l'alerte part en 79 à 80 secondes",
+      ci: 'Aucune : déploiement manuel',
+    },
     pipeline: {
       title: "Déploiement (manuel aujourd'hui)",
       steps: [
@@ -367,6 +395,12 @@ export const projectsFr: Record<ProjectSlug, Project> = {
         ],
       },
     ],
+    tests: {
+      unit: 'Aucun',
+      e2e: 'Aucun',
+      focus: 'Scripts de vérification lancés à la main',
+      ci: 'Aucune',
+    },
     pipeline: {
       title: 'Livraison',
       steps: [

@@ -1,4 +1,5 @@
 import type { HomeContent } from './types';
+import { excerptCode } from './test-excerpts';
 
 export const homeEn: HomeContent = {
   locale: 'en',
@@ -9,6 +10,7 @@ export const homeEn: HomeContent = {
   },
   nav: {
     projects: 'Projects',
+    tests: 'Tests',
     expertise: 'Expertise',
     career: 'Career',
     contact: 'Contact',
@@ -38,6 +40,39 @@ export const homeEn: HomeContent = {
       'Five products designed, built and run end to end. Each case study covers the architecture, the tests, the CI and what is left to do.',
     readCaseStudy: 'Read the case study',
     stackLabel: 'Technologies',
+  },
+  testing: {
+    title: 'Test automation',
+    intro:
+      "What my products actually test, recounted in their repositories. Each row leads to the case study's quality section, and what is missing is stated as such.",
+    caption: "Figures measured on 2026-11-29 in each product's repository",
+    tableLabel: 'Test matrix by product',
+    columns: {
+      product: 'Product',
+      unit: 'Unit and integration',
+      e2e: 'Playwright E2E',
+      focus: 'Targeted checks',
+      ci: 'CI gate',
+    },
+    none: 'None',
+    qualityLink: ': case study quality section',
+    site: {
+      name: 'xyqo.ai (this site)',
+      coverage: {
+        unit: "5 content specs: identical FR and EN, no personal data, this matrix's figures cross-checked",
+        e2e: '9 specs, on desktop and Pixel 7',
+        focus: 'axe WCAG 2.2 AA on every page, security headers and CSP, SEO, internal links',
+        ci: 'On every PR: lint, types, tests and Lighthouse CI (performance ≥ 90, the rest ≥ 95)',
+      },
+      title: 'This site is tested, and its tests are public',
+      text: "My products' repositories are private. This site's is not: you can read its tests and its CI runs. Every page passes axe in both languages, on desktop and on mobile.",
+      excerpt: {
+        ...excerptCode.site,
+        caption: 'Excerpt: axe on every page, in every language, on desktop and Pixel 7.',
+      },
+      repoLabel: 'Read the tests on GitHub',
+      ciLabel: 'See the CI runs',
+    },
   },
   expertise: {
     title: 'What I bring',
@@ -208,6 +243,7 @@ export const homeEn: HomeContent = {
     stack: 'Technologies',
     quality: 'Quality and reliability',
     terminalCaption: 'Actual command output',
+    excerpt: 'Test excerpt',
     nextSteps: 'Next steps',
     measuredOn: 'Figures measured on 2026-11-29',
     projectNav: 'Other projects',

@@ -1,4 +1,5 @@
 import type { Project, ProjectSlug } from './types';
+import { excerptCode } from './test-excerpts';
 
 export const projectsEn: Record<ProjectSlug, Project> = {
   qa360: {
@@ -34,8 +35,8 @@ export const projectsEn: Record<ProjectSlug, Project> = {
       {
         title: 'Tests',
         items: [
-          '256 test files (Vitest), including 170 for the core and 43 for the CLI',
-          'Proof verification tested in Chromium, Firefox and WebKit, including file:// and non-secure contexts',
+          '235 Vitest files, including 170 for the core and 43 for the CLI',
+          '17 Playwright specs: proof verification in Chromium, Firefox and WebKit, including file:// and non-secure contexts',
           'CLI smoke test on every CI run: doctor, version and a signed proof badge',
         ],
       },
@@ -48,6 +49,13 @@ export const projectsEn: Record<ProjectSlug, Project> = {
         ],
       },
     ],
+    tests: {
+      unit: '235 Vitest files, including 170 for the core and 43 for the CLI',
+      e2e: '17 specs, in Chromium, Firefox and WebKit',
+      focus: 'Zero network requests, CSP, XSS, keyboard-only flow, file:// and non-secure context',
+      ci: 'Node version matrix, coverage, CLI smoke test',
+    },
+    excerpt: { ...excerptCode.qa360, caption: 'Excerpt: no sealed signature or key may leave in a request. The network trap is a custom Playwright fixture, active on every test.' },
     pipeline: {
       title: 'CI pipeline (GitHub Actions)',
       steps: [
@@ -79,7 +87,7 @@ export const projectsEn: Record<ProjectSlug, Project> = {
     name: 'SenBimo',
     pitch: 'A Senegalese housing platform: short-term rentals and long-term property management in one product.',
     badge: { label: 'In production', tone: 'pass' },
-    proof: '214 Vitest files, 42 pgTAP files and about twenty Playwright E2E journeys, run on every PR.',
+    proof: '217 Vitest files, 42 pgTAP files and 20 Playwright E2E journeys, run on every PR.',
     stack: ['Next.js 16', 'TypeScript', 'Supabase Postgres', 'Vercel', 'Playwright'],
     period: 'Since August 2026',
     role: 'Founder: product, development, QA and operations',
@@ -107,9 +115,9 @@ export const projectsEn: Record<ProjectSlug, Project> = {
       {
         title: 'Tests',
         items: [
-          '214 Vitest files, including 52 integration tests against a real database',
+          '217 Vitest files, including 52 integration tests against a real database',
           '42 pgTAP files: schema, transitions, immutability, RLS, scheduled jobs',
-          'About twenty Playwright E2E journeys, with and without JavaScript, on a 360 px mobile screen and by keyboard',
+          '20 Playwright E2E journeys, with and without JavaScript, on a 360 px mobile screen and by keyboard',
           'A fake Ytosign service to test the e-signature integration',
         ],
       },
@@ -130,6 +138,13 @@ export const projectsEn: Record<ProjectSlug, Project> = {
         ],
       },
     ],
+    tests: {
+      unit: '217 Vitest files, including 52 integration tests against a real database, and 42 pgTAP files',
+      e2e: '20 journeys, with and without JavaScript, on a 360 px mobile screen and by keyboard',
+      focus: 'Schema, transitions, immutability and RLS checked in SQL (pgTAP), fake Ytosign service, proof screenshots',
+      ci: 'On every PR: Supabase stack, migrations and seed replayed, E2E against next start',
+    },
+    excerpt: { ...excerptCode.senbimo, caption: 'Excerpt from a journey: by keyboard, Tab reaches the Search button and Enter runs the search without reloading the page.' },
     pipeline: {
       title: 'CI pipeline (GitHub Actions, on every PR)',
       steps: [
@@ -223,6 +238,13 @@ export const projectsEn: Record<ProjectSlug, Project> = {
         ],
       },
     ],
+    tests: {
+      unit: '32 Vitest files against a real PostgreSQL, one throwaway database per file',
+      e2e: '10 Page Object Model specs, on desktop Chrome and Pixel 7',
+      focus: 'API contract and OpenAPI, webhooks, sealed PDF verified end to end',
+      ci: 'Docker image started and checked (/healthz, non-root) before release',
+    },
+    excerpt: { ...excerptCode.ytosign, caption: "Excerpt: signer, then approver, then copy, up to a sealed and verified PDF, without the signer's email showing. Dedicated Page Objects and fixtures." },
     pipeline: {
       title: 'CI pipeline (GitHub Actions)',
       steps: [
@@ -300,6 +322,12 @@ export const projectsEn: Record<ProjectSlug, Project> = {
         ],
       },
     ],
+    tests: {
+      unit: 'None',
+      e2e: 'None',
+      focus: 'Faults injected by hand: the alert fires in 79 to 80 seconds',
+      ci: 'None: manual deployment',
+    },
     pipeline: {
       title: 'Deployment (manual today)',
       steps: [
@@ -358,6 +386,12 @@ export const projectsEn: Record<ProjectSlug, Project> = {
         items: ['No automated tests and no CI', 'The hosted back end is suspended today: the demo is paused'],
       },
     ],
+    tests: {
+      unit: 'None',
+      e2e: 'None',
+      focus: 'Verification scripts run by hand',
+      ci: 'None',
+    },
     pipeline: {
       title: 'Delivery',
       steps: [

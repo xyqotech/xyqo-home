@@ -29,7 +29,10 @@ for (const locale of locales) {
         expect(hrefs).not.toContain('/contract-reader');
       }
       if (project.terminal) {
-        await expect(page.locator('#quality pre')).toContainText(project.terminal[0]);
+        // Le bloc qualité peut aussi contenir un extrait de test : on vise le terminal par sa légende.
+        await expect(page.getByRole('figure', { name: labels.terminalCaption }).locator('pre')).toContainText(
+          project.terminal[0],
+        );
       }
     });
   }
