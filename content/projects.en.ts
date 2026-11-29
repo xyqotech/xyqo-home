@@ -164,7 +164,7 @@ export const projectsEn: Record<ProjectSlug, Project> = {
         alt: "SenBimo host area: managing a listing's photos",
         caption: 'Host area, captured by an E2E journey',
         width: 1280,
-        height: 2510,
+        height: 805,
       },
     ],
     nextSteps: ['Public launch, planned for December 2026', 'Add application error tracking on top of the health checks'],

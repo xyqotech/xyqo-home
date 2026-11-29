@@ -165,7 +165,7 @@ export const projectsFr: Record<ProjectSlug, Project> = {
         alt: "Espace hôte SenBimo : gestion des photos d'une annonce",
         caption: 'Espace hôte, capturé par un parcours E2E',
         width: 1280,
-        height: 2510,
+        height: 805,
       },
     ],
     nextSteps: [
