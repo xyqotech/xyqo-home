@@ -76,3 +76,15 @@ test("JSON-LD Person présent sur l'accueil", async ({ page }) => {
   expect(data.name).toBe('Bassirou Diop');
   expect(data.sameAs).toContain('https://www.linkedin.com/in/diopbassirou/');
 });
+
+for (const locale of locales) {
+  test(`menu des sections visible et utilisable (${locale})`, async ({ page }) => {
+    const { nav } = getHome(locale);
+    await page.goto(`/${locale}`);
+    const menu = page.getByRole('navigation', { name: nav.menuLabel });
+    await expect(menu).toBeVisible();
+    await menu.getByRole('link', { name: nav.career }).click();
+    await expect(page).toHaveURL(/#career$/);
+    await expect(page.locator('#career-title')).toBeInViewport();
+  });
+}

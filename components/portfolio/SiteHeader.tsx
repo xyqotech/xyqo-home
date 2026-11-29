@@ -13,16 +13,16 @@ export default function SiteHeader({ locale, content }: { locale: Locale; conten
   ];
   return (
     <header className="sticky top-0 z-20 border-b border-console-line bg-console-bg/90 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3">
         <Link href={`/${locale}`} className="flex items-center gap-2 font-semibold">
           <span aria-hidden="true" className="inline-block h-3 w-3 rounded-sm bg-console-accent" />
           Bassirou Diop <span className="text-console-muted">· XYQO</span>
         </Link>
-        <nav aria-label={nav.menuLabel} className="hidden md:block">
-          <ul className="flex gap-6 text-sm text-console-muted">
+        <nav aria-label={nav.menuLabel} className="order-last w-full md:order-none md:w-auto">
+          <ul className="flex gap-5 overflow-x-auto text-sm text-console-muted md:gap-6">
             {links.map((link) => (
               <li key={link.href}>
-                <a href={link.href} className="hover:text-console-text">
+                <a href={link.href} className="whitespace-nowrap hover:text-console-text">
                   {link.label}
                 </a>
               </li>

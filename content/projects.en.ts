@@ -325,7 +325,7 @@ export const projectsEn: Record<ProjectSlug, Project> = {
     stack: ['Next.js 14', 'FastAPI', 'OpenAI', 'reportlab', 'Render'],
     period: '2025',
     role: 'Design and development, front end and back end',
-    repo: { visibility: 'private', license: 'Proprietary license' },
+    repo: { visibility: 'private', license: "Private back end, front end in this site's public repository" },
     links: [],
     problem:
       'Reading a contract to extract what matters takes time and expertise. Contract Reader produces a structured summary in seconds, ready to present to a board.',

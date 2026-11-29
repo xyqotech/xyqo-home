@@ -64,3 +64,8 @@ test('aucun numéro de téléphone ni e-mail personnel', () => {
     expect(json).not.toMatch(/@gmail\./);
   }
 });
+
+test('Contract Reader précise que seul son back-end est privé', () => {
+  expect(projectsFr['contract-reader'].repo.license).toMatch(/back-end privé/i);
+  expect(projectsEn['contract-reader'].repo.license).toMatch(/private back end/i);
+});
