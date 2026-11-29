@@ -16,7 +16,7 @@ export default function LanguageSwitch({ current, label }: { current: Locale; la
             {locale === current ? (
               <span
                 aria-current="true"
-                aria-label={names[locale]}
+                aria-label={`${locale.toUpperCase()} – ${names[locale]}`}
                 className="block rounded bg-console-surface px-2 py-1 text-console-accent"
               >
                 {locale.toUpperCase()}
@@ -26,7 +26,7 @@ export default function LanguageSwitch({ current, label }: { current: Locale; la
                 href={switchLocalePath(pathname, locale)}
                 hrefLang={locale}
                 lang={locale}
-                aria-label={names[locale]}
+                aria-label={`${locale.toUpperCase()} – ${names[locale]}`}
                 className="block rounded px-2 py-1 text-console-muted hover:text-console-text"
               >
                 {locale.toUpperCase()}
