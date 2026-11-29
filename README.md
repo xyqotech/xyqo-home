@@ -12,7 +12,7 @@ Site en ligne : https://www.xyqo.ai/fr (FR) · https://www.xyqo.ai/en (EN)
 
 ## Stack
 
-Next.js 14 (App Router, génération statique), TypeScript, Tailwind CSS. Les contenus sont des objets TypeScript typés (`content/`) : une version anglaise incomplète casse le typecheck.
+Next.js 16 (App Router, génération statique), TypeScript, Tailwind CSS. Les contenus sont des objets TypeScript typés (`content/`) : une version anglaise incomplète casse le typecheck.
 
 ## Qualité
 

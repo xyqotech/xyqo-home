@@ -356,7 +356,7 @@ export const projectsFr: Record<ProjectSlug, Project> = {
       "Analyse de contrats PDF par l'IA : parties, obligations, finances, risques et conformité RGPD, restitués dans un rapport « Board-Ready ».",
     badge: { label: 'Prototype · démo en pause', tone: 'warn' },
     proof: 'Contrat PDF → analyse GPT-4o-mini → rapport PDF généré côté serveur.',
-    stack: ['Next.js 14', 'FastAPI', 'OpenAI', 'reportlab', 'Render'],
+    stack: ['Next.js 16', 'FastAPI', 'OpenAI', 'reportlab', 'Render'],
     period: '2025',
     role: 'Conception et développement, front-end et back-end',
     repo: { visibility: 'private', license: 'Back-end privé, front-end dans le dépôt public de ce site' },
@@ -372,7 +372,7 @@ export const projectsFr: Record<ProjectSlug, Project> = {
     ],
     architecture: [
       { label: 'Navigateur' },
-      { label: 'Next.js 14', detail: 'Vercel' },
+      { label: 'Next.js 16', detail: 'Vercel' },
       { label: 'FastAPI', detail: 'Render' },
       { label: 'OpenAI', detail: 'gpt-4o-mini' },
     ],

@@ -10,8 +10,9 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-export default function OpenGraphImage({ params }: { params: { locale: string } }) {
-  const home = getHome(isLocale(params.locale) ? params.locale : 'fr');
+export default async function OpenGraphImage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const home = getHome(isLocale(locale) ? locale : 'fr');
   return new ImageResponse(
     (
       <div

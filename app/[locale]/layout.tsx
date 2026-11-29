@@ -18,19 +18,22 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-export function generateMetadata({ params }: { params: { locale: string } }): Metadata {
-  if (!isLocale(params.locale)) return {};
-  const home = getHome(params.locale);
+type LocaleParams = Promise<{ locale: string }>;
+
+export async function generateMetadata({ params }: { params: LocaleParams }): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  const home = getHome(locale);
   return {
     metadataBase: new URL(SITE_URL),
     title: home.meta.title,
     description: home.meta.description,
-    alternates: localizedAlternates('', params.locale),
+    alternates: localizedAlternates('', locale),
     openGraph: {
       type: 'website',
       siteName: 'Bassirou Diop · XYQO',
-      locale: params.locale === 'fr' ? 'fr_FR' : 'en_GB',
-      url: `/${params.locale}`,
+      locale: locale === 'fr' ? 'fr_FR' : 'en_GB',
+      url: `/${locale}`,
       title: home.meta.title,
       description: home.meta.description,
     },
@@ -38,9 +41,9 @@ export function generateMetadata({ params }: { params: { locale: string } }): Me
   };
 }
 
-export default function LocaleLayout({ children, params }: { children: ReactNode; params: { locale: string } }) {
-  if (!isLocale(params.locale)) notFound();
-  const locale = params.locale;
+export default async function LocaleLayout({ children, params }: { children: ReactNode; params: LocaleParams }) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
   const home = getHome(locale);
   return (
     <html lang={locale} className={code.variable}>
