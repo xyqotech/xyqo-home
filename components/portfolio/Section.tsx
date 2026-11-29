@@ -12,7 +12,7 @@ export default function Section({
   children: ReactNode;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="mx-auto max-w-6xl scroll-mt-20 px-4 py-16">
+    <section id={id} aria-labelledby={`${id}-title`} className="mx-auto max-w-6xl scroll-mt-28 px-4 py-16 md:scroll-mt-20">
       <h2 id={`${id}-title`} className="text-3xl font-semibold tracking-tight">
         {title}
       </h2>

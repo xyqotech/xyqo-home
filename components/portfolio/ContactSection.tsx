@@ -16,7 +16,7 @@ export default function ContactSection({ content }: { content: HomeContent }) {
   return (
     <Section id="contact" title={contact.title} intro={contact.intro}>
       <div className="grid gap-6 md:grid-cols-2">
-        <div id="contact-job" className="scroll-mt-24 rounded-xl border border-console-line bg-console-surface p-6">
+        <div id="contact-job" className="scroll-mt-32 rounded-xl md:scroll-mt-24 border border-console-line bg-console-surface p-6">
           <h3 className="text-xl font-semibold">{contact.job.title}</h3>
           <p className="mt-3 text-console-muted">{contact.job.text}</p>
           <ul className="mt-6 flex flex-wrap gap-3">
@@ -33,7 +33,7 @@ export default function ContactSection({ content }: { content: HomeContent }) {
             <li>{email}</li>
           </ul>
         </div>
-        <div id="contact-mission" className="scroll-mt-24 rounded-xl border border-console-line bg-console-surface p-6">
+        <div id="contact-mission" className="scroll-mt-32 rounded-xl md:scroll-mt-24 border border-console-line bg-console-surface p-6">
           <h3 className="text-xl font-semibold">{contact.mission.title}</h3>
           <p className="mt-3 text-console-muted">{contact.mission.text}</p>
           <ul className="mt-3 list-inside list-disc space-y-1 text-console-muted">

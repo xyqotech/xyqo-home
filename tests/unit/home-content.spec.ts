@@ -44,3 +44,9 @@ test('4 recommandations datées en ISO, en FR ou en EN', () => {
     expect(['fr', 'en']).toContain(r.lang);
   }
 });
+
+test("chaque chiffre de l'en-tête est daté (année ou période dans la source)", () => {
+  for (const home of [homeFr, homeEn]) {
+    for (const metric of home.hero.metrics) expect(metric.source).toMatch(/\b20\d{2}\b/);
+  }
+});
