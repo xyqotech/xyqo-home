@@ -1,13 +1,55 @@
 import { notFound } from 'next/navigation';
-import { getHome } from '@/content';
+import { getHome, getProjects } from '@/content';
+import { GITHUB_ORG_URL, LINKEDIN_URL, SITE_URL } from '@/content/shared';
 import { isLocale } from '@/lib/i18n';
+import Hero from '@/components/portfolio/Hero';
+import Section from '@/components/portfolio/Section';
+import ProjectCard from '@/components/portfolio/ProjectCard';
+import ExpertiseSection from '@/components/portfolio/ExpertiseSection';
+import CareerSection from '@/components/portfolio/CareerSection';
+import RecommendationsSection from '@/components/portfolio/RecommendationsSection';
+import ContactSection from '@/components/portfolio/ContactSection';
 
 export default function HomePage({ params }: { params: { locale: string } }) {
   if (!isLocale(params.locale)) notFound();
-  const home = getHome(params.locale);
+  const locale = params.locale;
+  const home = getHome(locale);
+  const projects = getProjects(locale);
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: home.hero.name,
+    jobTitle: home.hero.title,
+    url: `${SITE_URL}/${locale}`,
+    sameAs: [LINKEDIN_URL, GITHUB_ORG_URL],
+    worksFor: { '@type': 'Organization', name: 'XYQO', url: SITE_URL },
+    knowsLanguage: ['fr', 'en'],
+  };
   return (
-    <section className="mx-auto max-w-6xl px-4 py-20">
-      <h1 className="text-4xl font-semibold">{home.hero.name}</h1>
-    </section>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
+      />
+      <Hero content={home} />
+      <Section id="projects" title={home.projectsSection.title} intro={home.projectsSection.intro}>
+        <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {projects.map((project) => (
+            <li key={project.slug}>
+              <ProjectCard
+                project={project}
+                locale={locale}
+                readLabel={home.projectsSection.readCaseStudy}
+                stackLabel={home.projectsSection.stackLabel}
+              />
+            </li>
+          ))}
+        </ul>
+      </Section>
+      <ExpertiseSection content={home} />
+      <CareerSection content={home} />
+      <RecommendationsSection content={home} locale={locale} />
+      <ContactSection content={home} />
+    </>
   );
 }
