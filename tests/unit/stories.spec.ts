@@ -5,13 +5,12 @@ import { homeFr } from '../../content/home.fr';
 import { homeEn } from '../../content/home.en';
 import { projectSlugs, storyIcons, type Project } from '../../content/types';
 
-const WITH_STORY = ['qa360', 'senbimo', 'ytosign', 'contract-reader'] as const;
+const WITH_STORY = projectSlugs;
 const both = [projectsFr, projectsEn];
 
-test('chaque réalisation a sa lecture rapide, sauf kalmqa-lab dont la refonte est en cours', () => {
+test('chaque réalisation a sa lecture rapide', () => {
   for (const projects of both) {
     for (const slug of WITH_STORY) expect(projects[slug].story, slug).toBeDefined();
-    expect(projects['kalmqa-lab'].story).toBeUndefined();
   }
 });
 

@@ -1,6 +1,11 @@
 import {
+  Activity,
   BadgeCheck,
+  BellRing,
   CalendarCheck,
+  Cloud,
+  DatabaseBackup,
+  Workflow,
   Download,
   FilePenLine,
   FileText,
@@ -44,6 +49,11 @@ const icons: Record<StoryIconName, LucideIcon> = {
   sparkles: Sparkles,
   report: FileText,
   users: Users,
+  cloud: Cloud,
+  pipeline: Workflow,
+  monitor: Activity,
+  alert: BellRing,
+  backup: DatabaseBackup,
 };
 
 /** Pictogramme décoratif : le titre de l'étape porte le sens. */

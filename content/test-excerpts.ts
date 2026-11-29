@@ -2,6 +2,7 @@
  * Extraits recopiés tels quels de vrais fichiers de test, relevés le 29/11/2026.
  * Seule l'indentation commune est retirée, et « // … » marque une coupure.
  * Les dépôts de QA360, SenBimo et Ytosign sont privés : ces lignes sont tout ce qui en est publié.
+ * Celui de kalmqa-lab est public : le fichier complet se lit sur GitHub.
  */
 export const excerptCode = {
   qa360: {
@@ -64,6 +65,30 @@ export const excerptCode = {
       '  await verify.check({ name: "signed.pdf", mimeType: "application/pdf", buffer: sealed });',
       '  await expect(verify.result()).toContainText("Document authentique et intact");',
       '  await expect(verify.result()).not.toContainText(moussa.email);',
+      '});',
+    ].join('\n'),
+  },
+  kalmqa: {
+    file: 'tests/scenarios/3-panne-de-la-base.spec.ts',
+    code: [
+      'await test.step("arrêter la base", async () => {',
+      '  compose("stop", "db");',
+      '});',
+      '',
+      'await test.step("Ytosign ne se dit plus en bonne santé", async () => {',
+      '  // /login, lui, resterait à 200 : c\'est pour cela que la sonde visite /healthz.',
+      '  await expect.poll(() => sante(request), { timeout: 60_000, message: "/healthz répond encore 200, base arrêtée" }).not.toBe(200);',
+      '});',
+      '',
+      'await test.step("la sonde le voit", async () => {',
+      '  await expect.poll(() => valeur(SONDE), { timeout: 90_000 }).toBe(0);',
+      '});',
+      '',
+      'await test.step("l\'alerte se prépare", async () => {',
+      '  // La règle attend une minute avant de sonner : elle passe d\'abord par « pending ».',
+      '  await expect',
+      '    .poll(async () => (await alertes()).filter((a) => a.nom === "YtosignInjoignable").map((a) => a.etat), { timeout: 90_000 })',
+      '    .toEqual([expect.stringMatching(/^(pending|firing)$/)]);',
       '});',
     ].join('\n'),
   },

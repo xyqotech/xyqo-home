@@ -1,8 +1,7 @@
 import type { ProjectSlug, ProjectStory } from './types';
 
 /**
- * Lecture rapide de chaque réalisation. Chaque fait vient du dépôt du produit (README, docs, code) ;
- * kalmqa-lab n'en a pas encore : sa refonte est en cours.
+ * Lecture rapide de chaque réalisation. Chaque fait vient du dépôt du produit (README, docs, code).
  */
 export const storiesFr: Partial<Record<ProjectSlug, ProjectStory>> = {
   qa360: {
@@ -242,6 +241,95 @@ export const storiesFr: Partial<Record<ProjectSlug, ProjectStory>> = {
       {
         term: 'Code à usage unique',
         definition: 'Un code envoyé par e-mail, valable une seule fois et pour peu de temps.',
+      },
+    ],
+  },
+  'kalmqa-lab': {
+    audience:
+      'Les équipes qui veulent voir une mise en production réaliste, et les apprenants de KalmQA, ma formation gratuite au DevOps et aux tests.',
+    before:
+      "Une application déployée à la main tombe sans prévenir : personne ne sait si l'alerte partira le jour de la panne, ni si les sauvegardes se restaurent.",
+    after:
+      "kalmqa-lab décrit le serveur en code, supervise Ytosign, le sauvegarde chaque nuit et, à chaque modification, démarre toute la pile en CI pour y provoquer une vraie panne.",
+    context:
+      "C'est l'infrastructure de Ytosign en production, que SenBimo appelle pour faire signer ses baux. Son dépôt est public : tout ce qui est décrit ici se vérifie sur GitHub.",
+    steps: [
+      {
+        icon: 'cloud',
+        title: 'Le serveur est décrit en code',
+        text: "Terraform crée sur Google Cloud le réseau, le pare-feu, l'adresse fixe, la machine et le bucket des sauvegardes. Rien n'est cliqué à la main.",
+      },
+      {
+        icon: 'pipeline',
+        title: 'Chaque modification est éprouvée',
+        text: 'La CI relit les fichiers, puis démarre toute la pile et y joue trois scénarios, dont une panne de la base provoquée.',
+      },
+      {
+        icon: 'diff',
+        title: "Déployer, c'est un commit",
+        text: "On change l'étiquette de l'image de Ytosign dans un commit relu, puis on met à jour le serveur.",
+      },
+      {
+        icon: 'monitor',
+        title: 'La supervision veille',
+        text: 'Prometheus relève les mesures toutes les 15 secondes : santé du site, base, disque, mémoire, sauvegardes.',
+      },
+      {
+        icon: 'alert',
+        title: "L'alerte part par e-mail",
+        text: "Un e-mail quand un problème se déclare, un second quand tout revient. Google visite aussi le site de l'extérieur, au cas où le serveur tomberait entièrement.",
+      },
+      {
+        icon: 'backup',
+        title: 'Chaque nuit, une sauvegarde',
+        text: "La base et les documents partent hors du serveur et y restent 30 jours. Une restauration s'essaie dans une base jetable.",
+      },
+    ],
+    decisions: [
+      {
+        choice: "L'application reste dans son propre dépôt",
+        why: "Comme en entreprise, l'infrastructure n'utilise que l'image publiée par la CI de Ytosign : la même en local, en CI et en production.",
+      },
+      {
+        choice: "Surveiller ce dont l'utilisateur a besoin",
+        why: 'La sonde visite /healthz, qui vérifie aussi la base : pendant une panne de la base, la page de connexion répondait encore normalement.',
+      },
+      {
+        choice: 'Deux regards sur la production',
+        why: "La supervision du serveur voit ce qui se passe dedans ; une visite extérieure prévient s'il tombe entièrement, car un serveur ne peut pas signaler sa propre panne.",
+      },
+      {
+        choice: 'Des sauvegardes que le serveur ne peut pas effacer',
+        why: 'Le serveur a un seul droit, déposer : même compromis, il ne peut ni relire ni supprimer ses sauvegardes.',
+      },
+    ],
+    recruiter: [
+      'Mettre une application en production de bout en bout : Terraform, HTTPS, supervision, alertes, sauvegardes',
+      "Tester l'infrastructure elle-même : la pile démarrée en CI et éprouvée par des scénarios Playwright, panne comprise",
+      'Exploiter avec rigueur : versions épinglées, aucun secret commité, incidents consignés dans un journal public',
+    ],
+    client: [
+      'Mettre en place la supervision et les alertes de votre application, et les valider par des pannes provoquées',
+      'Construire une CI qui éprouve votre pile complète avant chaque mise en production',
+    ],
+    cta: 'Une mise en production à fiabiliser ?',
+    glossary: [
+      {
+        term: 'Infrastructure as code',
+        definition:
+          "Le serveur, son réseau et ses droits décrits dans des fichiers relus et versionnés, au lieu d'être cliqués dans une console.",
+      },
+      {
+        term: 'Terraform',
+        definition: "L'outil qui lit ces fichiers et crée ou met à jour les ressources chez le fournisseur de cloud.",
+      },
+      {
+        term: 'Sonde',
+        definition: "Un programme qui visite régulièrement le site comme un utilisateur, et note s'il répond.",
+      },
+      {
+        term: 'Alertmanager',
+        definition: "Le service qui transforme une alerte en e-mail, et prévient aussi quand elle se referme.",
       },
     ],
   },
