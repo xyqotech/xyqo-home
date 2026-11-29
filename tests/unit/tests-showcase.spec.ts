@@ -8,7 +8,7 @@ import { projectsEn } from '../../content/projects.en';
 import { projectSlugs, type CodeExcerpt } from '../../content/types';
 
 const homes = [homeFr, homeEn];
-const UNTESTED = ['kalmqa-lab', 'contract-reader'] as const;
+const UNTESTED = ['contract-reader'] as const;
 const TESTED = projectSlugs.filter((slug) => !(UNTESTED as readonly string[]).includes(slug));
 
 /** Nombres d'au moins deux chiffres : « 7 » de Pixel 7 n'est pas un chiffre de couverture. */

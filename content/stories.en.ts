@@ -238,6 +238,94 @@ export const storiesEn: Partial<Record<ProjectSlug, ProjectStory>> = {
       },
     ],
   },
+  'kalmqa-lab': {
+    audience:
+      'Teams who want to see a realistic production setup, and learners of KalmQA, my free training on DevOps and testing.',
+    before:
+      'An application deployed by hand goes down without warning: nobody knows whether the alert will fire on the day of the outage, or whether the backups can be restored.',
+    after:
+      'kalmqa-lab describes the server as code, monitors Ytosign, backs it up every night and, on every change, starts the whole stack in CI to inject a real outage.',
+    context:
+      "It is the infrastructure behind Ytosign in production, which SenBimo calls to get its leases signed. Its repository is public: everything described here can be checked on GitHub.",
+    steps: [
+      {
+        icon: 'cloud',
+        title: 'The server is described as code',
+        text: 'Terraform creates the network, firewall, static address, machine and backup bucket on Google Cloud. Nothing is clicked by hand.',
+      },
+      {
+        icon: 'pipeline',
+        title: 'Every change is put to the test',
+        text: 'CI reads the files, then starts the whole stack and runs three scenarios against it, including an injected database outage.',
+      },
+      {
+        icon: 'diff',
+        title: 'Deploying is a commit',
+        text: "Change the tag of Ytosign's image in a reviewed commit, then update the server.",
+      },
+      {
+        icon: 'monitor',
+        title: 'Monitoring keeps watch',
+        text: 'Prometheus collects metrics every 15 seconds: site health, database, disk, memory, backups.',
+      },
+      {
+        icon: 'alert',
+        title: 'The alert goes out by email',
+        text: 'One email when a problem starts, another when everything is back. Google also visits the site from outside, in case the whole server goes down.',
+      },
+      {
+        icon: 'backup',
+        title: 'A backup every night',
+        text: 'The database and documents leave the server and are kept for 30 days. A restore can be tried in a throwaway database.',
+      },
+    ],
+    decisions: [
+      {
+        choice: 'The application stays in its own repository',
+        why: "As in a company, the infrastructure only uses the image published by Ytosign's CI: the same locally, in CI and in production.",
+      },
+      {
+        choice: 'Monitor what users actually need',
+        why: 'The probe visits /healthz, which also checks the database: during a database outage, the login page still answered normally.',
+      },
+      {
+        choice: 'Two views of production',
+        why: 'Server monitoring sees what happens inside; an outside visit warns if it goes down entirely, because a server cannot report its own outage.',
+      },
+      {
+        choice: 'Backups the server cannot erase',
+        why: 'The server has a single right, dropping files off: even compromised, it can neither read nor delete its backups.',
+      },
+    ],
+    recruiter: [
+      'Take an application to production end to end: Terraform, HTTPS, monitoring, alerts, backups',
+      'Test the infrastructure itself: the stack started in CI and put to the test by Playwright scenarios, outage included',
+      'Operate with rigour: pinned versions, no committed secret, incidents recorded in a public log',
+    ],
+    client: [
+      'Set up monitoring and alerting for your application, and validate them with injected outages',
+      'Build a CI that puts your whole stack to the test before every release',
+    ],
+    cta: 'A release process to make reliable?',
+    glossary: [
+      {
+        term: 'Infrastructure as code',
+        definition: 'The server, its network and its permissions described in reviewed, versioned files, instead of being clicked in a console.',
+      },
+      {
+        term: 'Terraform',
+        definition: "The tool that reads those files and creates or updates the resources at the cloud provider.",
+      },
+      {
+        term: 'Probe',
+        definition: 'A program that regularly visits the site like a user, and records whether it answers.',
+      },
+      {
+        term: 'Alertmanager',
+        definition: 'The service that turns an alert into an email, and also tells you when it resolves.',
+      },
+    ],
+  },
   'contract-reader': {
     audience: 'People who need to understand a contract without being lawyers, and present it to a board.',
     before: 'Reading a contract to extract what matters takes time and legal expertise.',

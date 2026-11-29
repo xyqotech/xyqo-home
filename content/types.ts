@@ -91,6 +91,11 @@ export const storyIcons = [
   'sparkles',
   'report',
   'users',
+  'cloud',
+  'pipeline',
+  'monitor',
+  'alert',
+  'backup',
 ] as const;
 export type StoryIcon = (typeof storyIcons)[number];
 
@@ -266,7 +271,7 @@ export interface Project {
   /** Extrait d'un vrai test, absent pour les produits sans tests automatisés. */
   excerpt?: CodeExcerpt;
   pipeline: { title: string; steps: PipelineStep[] };
-  /** Lecture rapide ; absente de kalmqa-lab tant que sa refonte n'est pas livrée. */
+  /** Lecture rapide, avant la partie technique de l'étude de cas. */
   story?: ProjectStory;
   terminal?: string[];
   media: Media[];
