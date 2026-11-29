@@ -1,20 +1,8 @@
-import type { Metadata } from "next";
-import { ReactNode } from "react";
-import "./globals.css";
-import "./styles/themes.css";
+import type { ReactNode } from 'react';
+import './globals.css';
 
-export const metadata: Metadata = {
-  title: 'Xyqo.ai',
-  description: 'Automation made simple.',
-  icons: {
-    icon: '/favicon.ico',
-  },
-};
-
+// Racine « transparente » (schéma next-intl) : /[locale], /contract-reader et not-found
+// posent chacun leur propre <html>.
 export default function RootLayout({ children }: { children: ReactNode }) {
-  return (
-    <html lang="fr">
-      <body>{children}</body>
-    </html>
-  );
+  return children;
 }
