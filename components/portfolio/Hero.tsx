@@ -8,8 +8,17 @@ export default function Hero({ content }: { content: HomeContent }) {
       <h1 id="hero-title" className="mt-4 text-4xl font-semibold tracking-tight md:text-5xl">
         {hero.name}
       </h1>
-      <p className="mt-3 text-console-muted">{hero.title}</p>
+      <p className="mt-3 text-lg text-console-muted">{hero.title}</p>
       <p className="mt-8 max-w-3xl text-2xl leading-snug md:text-3xl">{hero.promise}</p>
+      {/* L'expert d'abord ; l'orchestration d'IA vient en dernier, avec sa date. */}
+      <ul className="mt-6 flex flex-wrap gap-2 text-sm">
+        {hero.traits.map((trait) => (
+          <li key={trait.label} className="rounded-full border border-console-line bg-console-surface px-3 py-1">
+            <span className="font-semibold">{trait.label}</span>
+            <span className="text-console-muted"> · {trait.detail}</span>
+          </li>
+        ))}
+      </ul>
       <dl className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4">
         {hero.metrics.map((metric) => (
           <div key={metric.label} className="rounded-lg border border-console-line bg-console-surface p-4">

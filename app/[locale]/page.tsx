@@ -3,6 +3,7 @@ import { getHome, getProjects } from '@/content';
 import { GITHUB_ORG_URL, LINKEDIN_URL, SITE_URL } from '@/content/shared';
 import { isLocale } from '@/lib/i18n';
 import Hero from '@/components/portfolio/Hero';
+import ArchitectureFlow from '@/components/portfolio/ArchitectureFlow';
 import Section from '@/components/portfolio/Section';
 import ProjectCard from '@/components/portfolio/ProjectCard';
 import TestsSection from '@/components/portfolio/TestsSection';
@@ -34,6 +35,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
       <Hero content={home} />
+      <Section id="method" title={home.method.title} intro={home.method.intro}>
+        {/* Même largeur que dans les études de cas : au-delà, le schéma grossit sans rien gagner en lisibilité. */}
+        <div className="max-w-4xl">
+          <ArchitectureFlow flow={home.method.flow} labels={home.method.labels} showExchanges={false} />
+        </div>
+      </Section>
       <Section id="projects" title={home.projectsSection.title} intro={home.projectsSection.intro}>
         <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {projects.map((project) => (

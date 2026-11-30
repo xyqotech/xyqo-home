@@ -170,11 +170,15 @@ export interface HomeContent {
     title: string;
     promise: string;
     terminalLine: string;
+    /** Repères sous le positionnement, dans l'ordre : l'expert d'abord, l'IA en dernier. */
+    traits: { label: string; detail: string }[];
     metrics: Metric[];
     metricsSourceLabel: string;
     ctaJob: string;
     ctaMission: string;
   };
+  /** La méthode, animée juste sous l'en-tête : le même moteur que les schémas d'architecture. */
+  method: { title: string; intro: string; labels: FlowLabels; flow: ArchitectureFlow };
   projectsSection: {
     title: string;
     intro: string;
@@ -294,6 +298,8 @@ export interface FlowEdge {
   /** Pointe à l'arrivée (par défaut) et, au besoin, au départ. */
   end?: boolean;
   start?: boolean;
+  /** En pointillé : un retour ou une boucle, pas le chemin principal. */
+  dashed?: boolean;
 }
 
 export interface FlowStepLayout {

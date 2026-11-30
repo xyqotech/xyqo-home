@@ -1,7 +1,9 @@
 import { test, expect } from '@playwright/test';
 import { projectsFr } from '../../content/projects.fr';
 import { projectsEn } from '../../content/projects.en';
-import { flowLayouts } from '../../content/flow-layouts';
+import { flowLayouts, methodLayout } from '../../content/flow-layouts';
+import { homeFr } from '../../content/home.fr';
+import { homeEn } from '../../content/home.en';
 import { projectSlugs, type ArchitectureFlow, type Project } from '../../content/types';
 
 const both = [projectsFr, projectsEn];
@@ -90,5 +92,56 @@ test("chaque nombre d'un schéma (deux chiffres ou plus) figure déjà dans la f
       const numbers = prose(projects[slug].flow!).match(/\d{2,}/g) ?? [];
       for (const n of numbers) expect(rest(projects[slug]), `${slug} : ${n}`).toContain(n);
     }
+  }
+});
+
+test("la méthode de l'accueil : même géométrie en FR et en EN, textes alignés, tout dans le cadre", () => {
+  for (const home of [homeFr, homeEn]) {
+    const { layout, text } = home.method.flow;
+    expect(layout).toBe(methodLayout);
+    const ids = layout.boxes.map((box) => box.id);
+    expect(Object.keys(text.nodes).sort()).toEqual([...ids].sort());
+    expect(text.scenarios.length).toBe(layout.scenarios.length);
+    layout.scenarios.forEach((scenario, s) => {
+      const scenarioText = text.scenarios[s];
+      expect(scenarioText.steps.length, scenario.id).toBe(scenario.steps.length);
+      expect(scenarioText.steps[0].token, scenario.id).toBeTruthy();
+      let highest = 0;
+      scenario.steps.forEach((step) => {
+        for (const id of [step.at, ...(step.also ?? [])]) expect(ids).toContain(id);
+        highest = Math.max(highest, step.state ?? 0);
+        for (const [x, y] of step.via) {
+          expect(x).toBeGreaterThanOrEqual(0);
+          expect(x).toBeLessThanOrEqual(680);
+          expect(y).toBeGreaterThanOrEqual(0);
+          expect(y).toBeLessThanOrEqual(layout.height);
+        }
+      });
+      expect(scenarioText.states.length, scenario.id).toBe(highest + 1);
+      for (const step of scenarioText.steps) if (step.token) expect(step.token.length).toBeLessThanOrEqual(12);
+    });
+    for (const box of layout.boxes) {
+      const node = text.nodes[box.id];
+      expect(node.title.length * 8.2, node.title).toBeLessThanOrEqual(box.w - 12);
+      expect(node.subtitle.length * 6.4, node.subtitle).toBeLessThanOrEqual(box.w - 12);
+    }
+  }
+});
+
+test("chaque nombre de la méthode figure déjà ailleurs sur le site : en-tête, parcours ou fiches", () => {
+  for (const [home, projects] of [
+    [homeFr, projectsFr],
+    [homeEn, projectsEn],
+  ] as const) {
+    const rest = JSON.stringify({ ...home, method: undefined }) + JSON.stringify(projects);
+    const numbers = JSON.stringify(home.method.flow.text).match(/\d{2,}/g) ?? [];
+    for (const n of numbers) expect(rest, n).toContain(n);
+  }
+});
+
+test("l'en-tête met l'expert d'abord : l'orchestration d'IA est le dernier repère, avec sa date", () => {
+  for (const home of [homeFr, homeEn]) {
+    expect(home.hero.traits).toHaveLength(4);
+    expect(home.hero.traits.at(-1)!.detail).toMatch(/2023/);
   }
 });

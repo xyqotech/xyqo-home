@@ -1,12 +1,13 @@
 import type { HomeContent } from './types';
 import { excerptCode } from './test-excerpts';
+import { methodLayout } from './flow-layouts';
 
 export const homeEn: HomeContent = {
   locale: 'en',
   meta: {
-    title: 'Bassirou Diop — Lead & Coach QA, SDET QA Architect',
+    title: 'Bassirou Diop — Lead QA, SDET, QA Architect',
     description:
-      "Bassirou Diop's portfolio: reliability and quality at scale, test automation, CI/CD and observability. Five detailed projects: QA360, SenBimo, Ytosign, kalmqa-lab and Contract Reader.",
+      'With or without AI, I guarantee what goes into production, and I prove it. Lead QA, SDET and QA Architect with a DevOps mindset: my method, my tests and five detailed projects (QA360, SenBimo, Ytosign, kalmqa-lab, Contract Reader).',
   },
   nav: {
     projects: 'Projects',
@@ -20,10 +21,15 @@ export const homeEn: HomeContent = {
   },
   hero: {
     name: 'Bassirou Diop',
-    title:
-      'Lead & Coach QA | SDET QA Architect | Reliability & Quality at Scale | DevOps Automation · CI/CD · Observability',
-    promise: 'I take ownership of quality and reliability outcomes, not just testing activities.',
+    title: 'Lead QA · SDET · QA Architect',
+    promise: 'With or without AI, I guarantee what goes into production, and I prove it.',
     terminalLine: '~/xyqo $ ls products/ → qa360 senbimo ytosign kalmqa-lab contract-reader',
+    traits: [
+      { label: 'DevOps mindset', detail: 'CI/CD, monitoring' },
+      { label: 'Former developer', detail: '2009–2012' },
+      { label: 'Business-centric', detail: 'measured results' },
+      { label: 'AI orchestrator', detail: 'since January 2023' },
+    ],
     metrics: [
       { value: '10+', label: 'years in quality assurance', source: 'Résumé, November 2026' },
       { value: '−40%', label: 'post-release regressions', source: 'France Télévisions, 2023–2025 (résumé)' },
@@ -33,6 +39,155 @@ export const homeEn: HomeContent = {
     metricsSourceLabel: 'Source:',
     ctaJob: 'Hiring?',
     ctaMission: 'Consulting?',
+  },
+  method: {
+    title: 'My method: Proof First',
+    intro:
+      'Six steps, always the same, from business need to proof. The second journey shows what happens when an AI agent gets it wrong.',
+    labels: {
+      scenarios: 'Journeys',
+      states: "The item's states",
+      current: 'current',
+      region: 'Method diagram, scrollable on small screens',
+      play: 'Play',
+      pause: 'Pause',
+      previous: 'Previous',
+      next: 'Next',
+      steps: 'Steps',
+      step: 'step',
+      of: 'of',
+      detail: 'Detail',
+      block: 'Step of the method',
+      receives: 'Receives',
+      sends: 'Sends',
+      tested: 'The proof',
+      from: 'from',
+      to: 'to',
+      none: 'nothing',
+      colon: ': ',
+      note: 'Grey: the business · cyan: my QA, SDET and DevOps core · green: AI and proof. Select a step to see its proof.',
+      textVersion: 'Read the method as text',
+      blocks: 'The steps',
+    },
+    flow: {
+      layout: methodLayout,
+      text: {
+        summary:
+          'The Proof First method in six steps: frame, specify, orchestrate, guard, observe, prove, then the loop starts again.',
+        nodes: {
+          cadrer: {
+            title: '1 · Frame',
+            subtitle: 'Need, criteria',
+            role: 'Start from the business need and set the acceptance criteria with it.',
+            tested: 'Go/No-Go committees; quality dashboards covering 300+ metrics at Sonepar.',
+          },
+          specifier: {
+            title: '2 · Specify',
+            subtitle: 'Tests first',
+            role: 'Turn those criteria into tests written before the code: they become the contract. As an SDET and former developer, I write them as code.',
+            tested: '1,000+ Cypress E2E tests at Leetchi; 20 Playwright journeys on SenBimo.',
+          },
+          orchestrer: {
+            title: '3 · Orchestrate',
+            subtitle: 'AI agents',
+            role: 'Since January 2023, I have orchestrated AI agents: each gets a task, a scope and instructions.',
+            tested: 'Claude Code, GPT, Gemini, n8n, Windsurf, Cursor.',
+          },
+          garder: {
+            title: '4 · Guard',
+            subtitle: 'Quality gates',
+            role: "CI quality gates stop whatever isn't ready, whether the code comes from a person or an AI.",
+            tested:
+              'Tests in CI for QA360, SenBimo, Ytosign, kalmqa-lab and this site; accessibility and performance checked in CI on this site.',
+          },
+          observer: {
+            title: '5 · Observe',
+            subtitle: 'In production',
+            role: 'Monitor production to see problems before customers do, and find the cause rather than the symptom.',
+            tested: '−45% MTTR at Kering; Prometheus and Alertmanager in kalmqa-lab.',
+          },
+          prouver: {
+            title: '6 · Prove',
+            subtitle: 'Proof, impact',
+            role: 'Seal the result in a proof a third party can verify, and measure the business impact.',
+            tested: 'QA360: Ed25519-signed proofs; −40% post-release regressions at France Télévisions.',
+          },
+        },
+        scenarios: [
+          {
+            title: 'The code passes',
+            states: ['Need', 'Specified', 'Produced', 'Validated', 'In production', 'Proven'],
+            steps: [
+              {
+                token: 'Need',
+                text: 'A business need comes in. I set the acceptance criteria with the business.',
+                detail: 'Go/No-Go committees, quality KPIs.',
+              },
+              {
+                token: 'Tests',
+                text: 'Those criteria become tests, written before the code: they are the contract.',
+                detail: 'Tests are code, written as such.',
+              },
+              {
+                token: 'Code',
+                text: 'I orchestrate AI agents: each gets a task, a scope and instructions. They produce the code.',
+                detail: 'Since January 2023.',
+              },
+              {
+                text: "Quality gates run the contract's tests: nothing gets through without them, human or AI.",
+                detail: 'Tests, accessibility, security, performance.',
+              },
+              {
+                token: 'Release',
+                text: 'In production, monitoring watches before customers do.',
+                detail: '−45% MTTR at Kering.',
+              },
+              {
+                token: 'Proof',
+                text: 'The result is sealed in a verifiable proof, and the business impact is measured.',
+                detail: 'QA360; −40% regressions at France Télévisions.',
+              },
+              {
+                token: 'Measure',
+                text: 'What we measure feeds the next need: the loop starts again.',
+                detail: 'Continuous improvement, backed by numbers.',
+              },
+            ],
+          },
+          {
+            title: 'An agent gets it wrong',
+            states: ['Delivered', 'Blocked', 'Fixed', 'Validated', 'Proven'],
+            steps: [
+              {
+                token: 'Code',
+                text: 'An AI agent delivers code that looks right.',
+                detail: "Looking right isn't enough.",
+              },
+              {
+                token: 'Blocked',
+                text: 'A contract test fails: the quality gate blocks it. Nothing goes to production.',
+                detail: 'That is exactly what tests written first are for.',
+              },
+              {
+                token: 'Gap',
+                text: 'I send the agent back to the gap, with the failing test as its instruction.',
+                detail: 'The test says exactly what is missing.',
+              },
+              {
+                token: 'Code',
+                text: 'The new version passes every gate.',
+                detail: 'Same gates, no shortcut.',
+              },
+              {
+                token: 'Proof',
+                text: 'The proof keeps the record: what was tested, and the verdict.',
+                detail: 'A third party can verify it offline.',
+              },
+            ],
+          },
+        ],
+      },
+    },
   },
   projectsSection: {
     title: 'Projects',

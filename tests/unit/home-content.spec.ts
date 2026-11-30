@@ -4,8 +4,8 @@ import { homeEn } from '../../content/home.en';
 import { recommendations } from '../../content/shared';
 import { emptyStrings, shape } from './helpers';
 
-const TITLE =
-  'Lead & Coach QA | SDET QA Architect | Reliability & Quality at Scale | DevOps Automation · CI/CD · Observability';
+// Le titre choisi le 30/11/2026 : l'expert d'abord ; l'IA vient dans les repères, avec sa date.
+const TITLE = 'Lead QA · SDET · QA Architect';
 
 test('FR et EN ont exactement la même structure', () => {
   expect(shape(homeEn)).toEqual(shape(homeFr));

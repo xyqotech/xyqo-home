@@ -63,6 +63,49 @@ for (const locale of locales) {
     );
   });
 
+  test(`${locale} · accueil : positionnement, repères et méthode animée`, async ({ page }) => {
+    const home = getHome(locale);
+    const { method } = home;
+    await page.goto(`/${locale}`);
+    const hero = page.locator('section[aria-labelledby="hero-title"]');
+    await expect(hero).toContainText(home.hero.promise);
+    for (const trait of home.hero.traits) await expect(hero).toContainText(trait.label);
+
+    const section = page.locator('#method');
+    await expect(section.getByRole('heading', { level: 2 })).toHaveText(method.title);
+    const scenarios = section.getByRole('group', { name: method.labels.scenarios }).getByRole('button');
+    await expect(scenarios).toHaveCount(method.flow.text.scenarios.length);
+    await section.getByRole('button', { name: method.labels.pause, exact: true }).click();
+
+    // Le parcours où un agent se trompe : la quality gate bloque, puis l'agent est renvoyé sur l'écart.
+    const last = method.flow.text.scenarios.length - 1;
+    const scenario = method.flow.text.scenarios[last];
+    await scenarios.nth(last).click();
+    await expect(section.getByText(scenario.steps[0].text, { exact: true })).toBeVisible();
+    await section.getByRole('button', { name: method.labels.next, exact: true }).click();
+    await expect(section.getByText(scenario.steps[1].text, { exact: true })).toBeVisible();
+
+    // Une étape choisie : ce que j'y fais et sa preuve ; pas d'échanges pour une méthode.
+    const box = method.flow.layout.boxes[3];
+    const node = method.flow.text.nodes[box.id];
+    await section.getByRole('button', { name: `${node.title} ${node.subtitle}`, exact: true }).click();
+    await expect(section.getByText(node.role, { exact: true })).toBeVisible();
+    await expect(section.getByText(node.tested, { exact: true })).toBeVisible();
+    await expect(section.getByText(method.labels.receives)).toHaveCount(0);
+  });
+
+  test(`${locale} · accueil : la méthode avance seule une fois à l'écran`, async ({ page }) => {
+    const { method } = getHome(locale);
+    await page.goto(`/${locale}`);
+    await page.locator('#method').scrollIntoViewIfNeeded();
+    const steps = page.locator('#method').getByRole('group', { name: method.labels.steps });
+    await expect(steps.getByRole('button', { name: `${method.labels.step} 2`, exact: true })).toHaveAttribute(
+      'aria-current',
+      'step',
+      { timeout: 10_000 },
+    );
+  });
+
   test.describe('mouvement réduit', () => {
     test.use({ reducedMotion: 'reduce' });
 
