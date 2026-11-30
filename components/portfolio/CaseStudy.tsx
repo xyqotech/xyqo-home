@@ -3,6 +3,7 @@ import type { Locale } from '@/lib/i18n';
 import type { HomeContent, Project } from '@/content/types';
 import StatusBadge from './StatusBadge';
 import Pipeline from './Pipeline';
+import ArchitectureFlow from './ArchitectureFlow';
 import Terminal from './Terminal';
 import CodeExcerpt from './CodeExcerpt';
 import MediaGallery from './MediaGallery';
@@ -101,7 +102,11 @@ export default function CaseStudy({
       </CaseSection>
 
       <CaseSection id="architecture" title={labels.architecture}>
-        <Pipeline steps={project.architecture} />
+        {project.flow ? (
+          <ArchitectureFlow flow={project.flow} labels={labels.flow} />
+        ) : (
+          <Pipeline steps={project.architecture} />
+        )}
         <p className="mt-4 leading-relaxed text-console-muted">{project.architectureNote}</p>
         <h3 className="mt-6 font-semibold">{labels.stack}</h3>
         <ul className="mt-3 flex flex-wrap gap-2">

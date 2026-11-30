@@ -51,7 +51,8 @@ test("aucune adresse web ni e-mail dans les récits : les liens restent dans l'e
 });
 
 test("chaque nombre d'un récit (deux chiffres ou plus) figure déjà dans la fiche du produit", () => {
-  const rest = (project: Project) => JSON.stringify({ ...project, story: undefined });
+  // La fiche sans son récit ni son schéma : un nombre ne peut pas se justifier par un autre texte de vulgarisation.
+  const rest = (project: Project) => JSON.stringify({ ...project, story: undefined, flow: undefined });
   // Le texte qu'on lit, descriptions des captures comprises ; pas leurs dimensions en pixels.
   const prose = (story: ProjectStory) =>
     JSON.stringify({

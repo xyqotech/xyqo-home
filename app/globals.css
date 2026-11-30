@@ -2,6 +2,16 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Barre de temps du schéma d'architecture animé : une étape se remplit de gauche à droite. */
+@keyframes flow-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 /* Animations personnalisées pour les delays */
 @layer utilities {
   .animation-delay-200 {
