@@ -99,10 +99,25 @@ export const storyIcons = [
 ] as const;
 export type StoryIcon = (typeof storyIcons)[number];
 
+/**
+ * Capture réelle d'un écran, prise sur une instance locale et jetable, avec des données fictives.
+ * La même image sert aux deux langues ; seul le texte alternatif est traduit.
+ */
+export interface StoryShot {
+  /** Sous public/, ex. /projects/ytosign/etapes/champs.webp */
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  /** « public » : une vraie page publique (ex. une exécution GitHub Actions), et non une instance de démonstration. */
+  source?: 'public';
+}
+
 export interface StoryStep {
   icon: StoryIcon;
   title: string;
   text: string;
+  shot?: StoryShot;
 }
 
 /** Un choix de conception et ce qu'il garantit, tel que documenté dans le dépôt. */
@@ -224,6 +239,10 @@ export interface HomeContent {
     context: string;
     howItWorks: string;
     step: string;
+    /** Légende des captures d'étape : réelles, mais sur des données fictives. */
+    shotNote: string;
+    /** Légende des captures d'une vraie page publique (shot.source = « public »). */
+    shotNotePublic: string;
     decisions: string;
     demonstrates: string;
     forRecruiter: string;

@@ -306,6 +306,8 @@ export const projectsFr: Record<ProjectSlug, Project> = {
       "10 règles d'alerte sur des mesures relevées toutes les 15 secondes : site injoignable ou lent, base injoignable ou saturée, disque, mémoire, sauvegarde en retard",
       "Alertmanager envoie un e-mail quand une alerte se déclenche, et un second quand elle se referme ; Google visite aussi le site de l'extérieur toutes les 5 minutes",
       "Sauvegarde nocturne de la base et des documents vers un bucket où le serveur peut déposer, sans relire ni effacer ; rétention 30 jours et script d'essai de restauration",
+      "Déploiement par un script ordonné : aperçu, sauvegarde, mise à jour, contrôle de la supervision, puis tests de fumée depuis l'extérieur",
+      "Le même script lancé depuis GitHub, par un bouton puis une approbation : GitHub entre sur le serveur sans clé stockée, par une identité fédérée limitée à ce dépôt, à main et à l'environnement de production",
     ],
     architecture: [
       { label: 'Internet' },
@@ -315,7 +317,7 @@ export const projectsFr: Record<ProjectSlug, Project> = {
       { label: 'Bucket', detail: 'sauvegarde nocturne' },
     ],
     architectureNote:
-      "Une seule VM héberge la pile Compose. Comme en entreprise, le dépôt ne contient que l'infrastructure : l'application arrive par son image publiée, épinglée par un tag sha-, et déployer, c'est changer ce tag dans un commit. Toutes les versions d'outils sont épinglées.",
+      "Une seule VM héberge la pile Compose. Comme en entreprise, le dépôt ne contient que l'infrastructure : l'application arrive par son image publiée, épinglée par un tag sha-. Déployer, c'est changer ce tag dans un commit, puis lancer le workflow « Déployer » et l'approuver. Toutes les versions d'outils sont épinglées.",
     quality: [
       {
         title: 'Tests de la pile, en CI',
@@ -323,6 +325,7 @@ export const projectsFr: Record<ProjectSlug, Project> = {
           '3 scénarios Playwright (7 tests) joués à chaque push sur la pile démarrée : santé, API, supervision',
           "Un document envoyé par l'API est signé, scellé, et sa preuve se relit",
           "La base arrêtée pour de bon : /healthz, la sonde et l'alerte doivent le voir, puis tout revient sans redémarrer Ytosign",
+          'Les tests de fumée du déploiement, rejoués sur la même pile : ils sont eux-mêmes éprouvés à chaque push',
         ],
       },
       {
@@ -339,6 +342,14 @@ export const projectsFr: Record<ProjectSlug, Project> = {
           "Application arrêtée : la sonde échoue à 12 secondes, l'alerte part à 79 secondes",
           'Signature réelle : empreinte du PDF vérifiée, 16 événements du journal chaînés',
           "Sauvegarde nocturne réussie, restauration essayée dans une base jetable, e-mails d'alerte d'essai reçus",
+          'Déploiement depuis GitHub : une simulation, puis un vrai déploiement, fumée et supervision vérifiées',
+        ],
+      },
+      {
+        title: 'Répété sur une pile jetable',
+        items: [
+          'Le script de déploiement, avant son premier passage en production',
+          "Le retour à la version d'avant, entre trois versions de Ytosign et dans les deux sens : données intactes",
         ],
       },
       {
@@ -347,6 +358,7 @@ export const projectsFr: Record<ProjectSlug, Project> = {
           'Aucun secret dans le dépôt : uniquement des fichiers .example',
           'Depuis Internet, seuls les ports 80 et 443 répondent',
           'Moindre privilège : le serveur ne peut que déposer ses sauvegardes, le compte de supervision ne lit pas les données',
+          "Déploiement sans clé stockée : GitHub n'entre que depuis main et l'environnement de production, après approbation",
         ],
       },
     ],
@@ -354,7 +366,7 @@ export const projectsFr: Record<ProjectSlug, Project> = {
       unit: 'Aucun : des contrôles statiques à la place (Terraform, ShellCheck, promtool, Compose)',
       e2e: '3 scénarios (7 tests) sur la pile démarrée en CI',
       focus: "Panne de la base provoquée : application, sonde et alerte doivent la voir ; signature par l'API de bout en bout",
-      ci: 'À chaque push : contrôles statiques, puis pile démarrée et éprouvée',
+      ci: 'À chaque push : contrôles statiques, puis pile démarrée et éprouvée ; déploiement sur bouton et approbation',
     },
     excerpt: {
       ...excerptCode.kalmqa,
@@ -362,19 +374,19 @@ export const projectsFr: Record<ProjectSlug, Project> = {
         "Extrait du scénario de panne : en CI, la base est arrêtée pour de bon, et chaque maillon doit le voir, de l'application jusqu'à l'alerte.",
     },
     pipeline: {
-      title: 'Pipeline CI (GitHub Actions, à chaque push), puis déploiement manuel',
+      title: 'Pipeline CI (GitHub Actions, à chaque push), puis déploiement sur approbation',
       steps: [
         { label: 'Contrôles statiques', detail: 'Terraform, ShellCheck, promtool' },
         { label: 'Pile démarrée', detail: 'image publiée de Ytosign' },
-        { label: 'Scénarios Playwright', detail: 'dont une panne de la base' },
-        { label: 'Commit du tag sha-' },
-        { label: 'Déploiement', detail: 'manuel, sur la VM' },
-        { label: 'Vérification', detail: '/healthz et supervision' },
+        { label: 'Scénarios Playwright', detail: 'dont une panne de la base, puis la fumée' },
+        { label: 'Workflow « Déployer »', detail: 'un bouton, puis une approbation' },
+        { label: 'Déploiement ordonné', detail: 'sauvegarde, aperçu, mise à jour' },
+        { label: 'Vérification', detail: 'supervision et tests de fumée' },
       ],
     },
     media: [],
     nextSteps: [
-      'Automatiser le déploiement : la mise à jour du serveur déclenchée depuis GitHub',
+      "Un premier changement de version de Ytosign par le script : le vrai essai, en production, de la recréation d'un conteneur",
       "Ajouter le journal d'accès du proxy, et une analyse de sécurité de l'image et des dépendances en CI",
       'Répéter une restauration complète à blanc, sur un serveur neuf',
     ],

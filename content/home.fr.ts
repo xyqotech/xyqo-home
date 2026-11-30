@@ -258,6 +258,8 @@ export const homeFr: HomeContent = {
     context: 'Fil rouge :',
     howItWorks: 'Comment ça marche',
     step: 'Étape',
+    shotNote: 'Capture réelle, données fictives. Cliquer pour agrandir.',
+    shotNotePublic: "Capture réelle d'une page publique. Cliquer pour agrandir.",
     decisions: 'Mes choix, et pourquoi',
     demonstrates: 'Ce que ça démontre',
     forRecruiter: 'Pour un recruteur',

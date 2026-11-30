@@ -33,6 +33,18 @@ for (const locale of locales) {
       for (const [index, step] of story.steps.entries()) {
         await expect(steps.nth(index).getByRole('heading', { level: 3 })).toHaveText(step.title);
         await expect(steps.nth(index).locator('svg')).toHaveAttribute('aria-hidden', 'true');
+        // Une capture réelle sous l'étape quand elle existe : décrite, légendée, et qui s'ouvre en grand.
+        const figure = steps.nth(index).locator('figure');
+        if (!step.shot) {
+          await expect(figure).toHaveCount(0);
+          continue;
+        }
+        const image = figure.getByRole('img', { name: step.shot.alt, exact: true });
+        await expect(image).toBeVisible();
+        await expect(figure.getByRole('link')).toHaveAttribute('href', step.shot.src);
+        await expect(figure.locator('figcaption')).toHaveText(
+          step.shot.source === 'public' ? labels.shotNotePublic : labels.shotNote,
+        );
       }
 
       await expect(page.locator('#decisions li')).toHaveCount(story.decisions.length);
