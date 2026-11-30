@@ -1,4 +1,5 @@
 import type { ProjectSlug, ProjectStory } from './types';
+import { shots } from './story-shots';
 
 /**
  * Lecture rapide de chaque réalisation. Chaque fait vient du dépôt du produit (README, docs, code).
@@ -23,6 +24,10 @@ export const storiesFr: Partial<Record<ProjectSlug, ProjectStory>> = {
         icon: 'terminal',
         title: 'Lancer les tests sous scellé',
         text: 'qa360 run -- npx playwright test exécute votre suite habituelle et enregistre la liste exacte des tests, pas seulement leur nombre.',
+        shot: {
+          ...shots.qa360.terminal,
+          alt: 'Sortie réelle de qa360 run -- npx playwright test sur un projet de démonstration : trois tests passent, un est ignoré, puis la preuve est signée avec Ed25519 et scelle les quatre tests.',
+        },
       },
       {
         icon: 'seal',
@@ -33,11 +38,19 @@ export const storiesFr: Partial<Record<ProjectSlug, ProjectStory>> = {
         icon: 'share',
         title: 'La transmettre',
         text: "Le fichier et la clé publique, ou une page HTML autonome pour un destinataire qui n'a pas QA360.",
+        shot: {
+          ...shots.qa360.pageAutonome,
+          alt: "La page HTML autonome, ouverte hors ligne avec la clé publique : verdict PASS, la preuve est intacte et la clé qui l'a signée est corroborée.",
+        },
       },
       {
         icon: 'verify',
         title: 'Le destinataire vérifie',
         text: "Hors ligne, sur une machine qui n'a jamais vu le projet : si un seul octet a changé, la vérification échoue.",
+        shot: {
+          ...shots.qa360.preuveAlteree,
+          alt: 'La même preuve avec un seul caractère modifié : verdict FAIL, la signature ne concorde plus.',
+        },
       },
     ],
     decisions: [
@@ -98,26 +111,46 @@ export const storiesFr: Partial<Record<ProjectSlug, ProjectStory>> = {
         icon: 'home',
         title: 'Le propriétaire confie son bien',
         text: "Il remplit un formulaire, sans créer de compte. L'équipe étudie le dossier et visite le bien.",
+        shot: {
+          ...shots.senbimo.confier,
+          alt: 'Le formulaire public « Confiez-nous votre bien », rempli par une propriétaire fictive, Awa Diallo, pour un F3 à Mermoz : aucun compte à créer.',
+        },
       },
       {
         icon: 'contract',
         title: 'Il signe le mandat',
         text: 'Avec un code à usage unique, après avoir lu le document en entier.',
+        shot: {
+          ...shots.senbimo.mandat,
+          alt: "Dans l'espace propriétaire, la fin du mandat puis l'encadré de signature : le code à usage unique saisi, le consentement coché, le bouton « Signer mon mandat ».",
+        },
       },
       {
         icon: 'users',
         title: 'Les candidats postulent',
         text: 'Le bien est publié. Chaque candidature est notée, et le propriétaire choisit son locataire.',
+        shot: {
+          ...shots.senbimo.candidats,
+          alt: "Côté propriétaire, trois candidatures notées avec leurs pièces ; Awa Diallo s'apprête à retenir Moussa Sarr, et l'écran prévient que les autres dossiers seront refusés.",
+        },
       },
       {
         icon: 'seal',
         title: 'Le bail est signé en ligne',
         text: 'Ytosign recueille les signatures ; SenBimo récupère le PDF scellé, vérifie son empreinte et marque le bail comme signé.',
+        shot: {
+          ...shots.senbimo.bail,
+          alt: 'Côté propriétaire, le candidat retenu et le bail à la signature en ligne, une signature sur deux recueillie. Sur cette instance locale, Ytosign est remplacé par sa doublure de test.',
+        },
       },
       {
         icon: 'wallet',
         title: 'Caution, loyers et reversements suivis',
         text: "Chaque mouvement est inscrit dans un journal comptable qu'on ne peut ni modifier ni effacer.",
+        shot: {
+          ...shots.senbimo.loyers,
+          alt: "L'espace du locataire : loyer, dépôt de garantie versé en partie avec l'échéancier du reste, période du bail, puis ses loyers, le premier payé avec sa quittance.",
+        },
       },
     ],
     decisions: [
@@ -177,26 +210,46 @@ export const storiesFr: Partial<Record<ProjectSlug, ProjectStory>> = {
         icon: 'upload',
         title: "Préparer l'envoi",
         text: 'Déposer le PDF et ajouter les destinataires : signataires, approbateurs ou copies, à la suite ou en parallèle.',
+        shot: {
+          ...shots.ytosign.envoi,
+          alt: "Les destinataires d'un envoi fictif : Moussa Sarr signe en premier, Fatou Diop approuve ensuite, le service comptable reçoit une copie à la fin.",
+        },
       },
       {
         icon: 'fields',
         title: 'Placer les champs',
         text: 'Poser les zones de signature sur le document, à la souris ou au clavier.',
+        shot: {
+          ...shots.ytosign.champs,
+          alt: 'Une case de signature posée pour Moussa Sarr sous la mention « Le client », à la dernière page du contrat.',
+        },
       },
       {
         icon: 'mail',
         title: 'Le signataire reçoit un lien',
         text: 'Il ouvre son lien personnel et confirme son e-mail avec un code à 6 chiffres : valable 10 minutes, 5 essais au maximum.',
+        shot: {
+          ...shots.ytosign.lien,
+          alt: 'Sur téléphone, la page ouverte depuis le lien personnel : qui envoie le document, son message, puis le contrat à lire.',
+        },
       },
       {
         icon: 'phone',
         title: 'Il signe sur son téléphone',
         text: 'Il coche son consentement, puis dessine ou tape sa signature. Il peut aussi refuser, en donnant un motif.',
+        shot: {
+          ...shots.ytosign.signature,
+          alt: 'Sur téléphone : le code reçu par e-mail saisi, la signature dessinée, le consentement coché, juste avant de signer.',
+        },
       },
       {
         icon: 'seal',
         title: 'Chacun reçoit le PDF scellé',
         text: "Avec un certificat de preuve et un QR code. N'importe qui peut ensuite vérifier le document en ligne, sans qu'il soit stocké.",
+        shot: {
+          ...shots.ytosign.verification,
+          alt: "La page de vérification de Ytosign : document authentique et intact, avec son empreinte, la date du scellement et ce qu'a fait chaque participant.",
+        },
       },
     ],
     decisions: [
@@ -250,7 +303,7 @@ export const storiesFr: Partial<Record<ProjectSlug, ProjectStory>> = {
     before:
       "Une application déployée à la main tombe sans prévenir : personne ne sait si l'alerte partira le jour de la panne, ni si les sauvegardes se restaurent.",
     after:
-      "kalmqa-lab décrit le serveur en code, supervise Ytosign, le sauvegarde chaque nuit et, à chaque modification, démarre toute la pile en CI pour y provoquer une vraie panne.",
+      "kalmqa-lab décrit le serveur en code, supervise Ytosign, le sauvegarde chaque nuit et, à chaque modification, démarre toute la pile en CI pour y provoquer une vraie panne. Le déploiement part d'un bouton dans GitHub, après approbation, et se termine par des tests de fumée.",
     context:
       "C'est l'infrastructure de Ytosign en production, que SenBimo appelle pour faire signer ses baux. Son dépôt est public : tout ce qui est décrit ici se vérifie sur GitHub.",
     steps: [
@@ -263,21 +316,37 @@ export const storiesFr: Partial<Record<ProjectSlug, ProjectStory>> = {
         icon: 'pipeline',
         title: 'Chaque modification est éprouvée',
         text: 'La CI relit les fichiers, puis démarre toute la pile et y joue trois scénarios, dont une panne de la base provoquée.',
+        shot: {
+          ...shots['kalmqa-lab'].ciPile,
+          alt: 'Une exécution de la CI sur GitHub Actions : la pile démarrée, les scénarios joués, puis les tests de fumée, chaque étape validée.',
+        },
       },
       {
         icon: 'diff',
-        title: "Déployer, c'est un commit",
-        text: "On change l'étiquette de l'image de Ytosign dans un commit relu, puis on met à jour le serveur.",
+        title: 'Déployer : un bouton, une approbation',
+        text: "On change l'étiquette de l'image de Ytosign dans un commit relu, puis on lance le déploiement depuis GitHub. Une fois approuvé, un script sauvegarde, met à jour et lance les tests de fumée. Revenir à la version d'avant reste une décision, jamais un automatisme.",
+        shot: {
+          ...shots['kalmqa-lab'].deploiement,
+          alt: "Un déploiement lancé à la main depuis GitHub, sur main, réussi après l'approbation de l'environnement de production.",
+        },
       },
       {
         icon: 'monitor',
         title: 'La supervision veille',
         text: 'Prometheus relève les mesures toutes les 15 secondes : santé du site, base, disque, mémoire, sauvegardes.',
+        shot: {
+          ...shots['kalmqa-lab'].supervision,
+          alt: "Le tableau de bord Grafana « Ytosign — disponibilité » d'une pile locale, quelques minutes après son démarrage : site en ligne, disponibilité complète, temps de réponse de quelques millisecondes.",
+        },
       },
       {
         icon: 'alert',
         title: "L'alerte part par e-mail",
         text: "Un e-mail quand un problème se déclare, un second quand tout revient. Google visite aussi le site de l'extérieur, au cas où le serveur tomberait entièrement.",
+        shot: {
+          ...shots['kalmqa-lab'].alerte,
+          alt: "Alertmanager pendant une panne de la base provoquée sur une pile locale : une seule alerte, PostgresInjoignable, de gravité critique. Celle de Ytosign, conséquence de la même panne, est mise en sourdine. En production, l'alerte part par e-mail.",
+        },
       },
       {
         icon: 'backup',
@@ -295,8 +364,8 @@ export const storiesFr: Partial<Record<ProjectSlug, ProjectStory>> = {
         why: 'La sonde visite /healthz, qui vérifie aussi la base : pendant une panne de la base, la page de connexion répondait encore normalement.',
       },
       {
-        choice: 'Deux regards sur la production',
-        why: "La supervision du serveur voit ce qui se passe dedans ; une visite extérieure prévient s'il tombe entièrement, car un serveur ne peut pas signaler sa propre panne.",
+        choice: 'Un déploiement qui attend un humain',
+        why: "Il part d'un bouton puis d'une approbation, jamais à chaque fusion. GitHub entre sur le serveur sans clé stockée, et le retour en arrière ne touche jamais à la base.",
       },
       {
         choice: 'Des sauvegardes que le serveur ne peut pas effacer',
@@ -304,13 +373,14 @@ export const storiesFr: Partial<Record<ProjectSlug, ProjectStory>> = {
       },
     ],
     recruiter: [
-      'Mettre une application en production de bout en bout : Terraform, HTTPS, supervision, alertes, sauvegardes',
+      'Mettre une application en production de bout en bout : Terraform, HTTPS, déploiement sur approbation, supervision, alertes, sauvegardes',
       "Tester l'infrastructure elle-même : la pile démarrée en CI et éprouvée par des scénarios Playwright, panne comprise",
       'Exploiter avec rigueur : versions épinglées, aucun secret commité, incidents consignés dans un journal public',
     ],
     client: [
       'Mettre en place la supervision et les alertes de votre application, et les valider par des pannes provoquées',
       'Construire une CI qui éprouve votre pile complète avant chaque mise en production',
+      "Automatiser vos déploiements : aperçu, approbation, tests de fumée, et retour à la version d'avant répété",
     ],
     cta: 'Une mise en production à fiabiliser ?',
     glossary: [
@@ -330,6 +400,11 @@ export const storiesFr: Partial<Record<ProjectSlug, ProjectStory>> = {
       {
         term: 'Alertmanager',
         definition: "Le service qui transforme une alerte en e-mail, et prévient aussi quand elle se referme.",
+      },
+      {
+        term: 'Tests de fumée',
+        definition:
+          "Quelques vérifications rapides, en lecture seule, juste après une mise en production : le site répond-il, l'essentiel fonctionne-t-il ?",
       },
     ],
   },

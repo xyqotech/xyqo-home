@@ -256,6 +256,8 @@ export const homeEn: HomeContent = {
     context: 'Common thread:',
     howItWorks: 'How it works',
     step: 'Step',
+    shotNote: 'Real screenshot, fictional data. Click to enlarge.',
+    shotNotePublic: 'Real screenshot of a public page. Click to enlarge.',
     decisions: 'My choices, and why',
     demonstrates: 'What it shows',
     forRecruiter: 'For a recruiter',

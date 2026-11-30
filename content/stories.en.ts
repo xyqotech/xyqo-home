@@ -1,4 +1,5 @@
 import type { ProjectSlug, ProjectStory } from './types';
+import { shots } from './story-shots';
 
 /** English version of stories.fr.ts: same facts, same structure. */
 export const storiesEn: Partial<Record<ProjectSlug, ProjectStory>> = {
@@ -20,6 +21,10 @@ export const storiesEn: Partial<Record<ProjectSlug, ProjectStory>> = {
         icon: 'terminal',
         title: 'Run the tests under seal',
         text: 'qa360 run -- npx playwright test runs your usual suite and records the exact list of tests, not just how many there were.',
+        shot: {
+          ...shots.qa360.terminal,
+          alt: 'Real output of qa360 run -- npx playwright test on a demo project: three tests pass, one is skipped, then the proof is signed with Ed25519 and seals all four tests.',
+        },
       },
       {
         icon: 'seal',
@@ -30,11 +35,19 @@ export const storiesEn: Partial<Record<ProjectSlug, ProjectStory>> = {
         icon: 'share',
         title: 'Hand it over',
         text: 'The file and the public key, or a self-contained HTML page for a recipient who does not have QA360.',
+        shot: {
+          ...shots.qa360.pageAutonome,
+          alt: 'The self-contained HTML page, opened offline with the public key: PASS verdict, the proof is intact and the key that signed it is corroborated (page in French).',
+        },
       },
       {
         icon: 'verify',
         title: 'The recipient verifies',
         text: 'Offline, on a machine that has never seen the project: if a single byte changed, verification fails.',
+        shot: {
+          ...shots.qa360.preuveAlteree,
+          alt: 'The same proof with a single character changed: FAIL verdict, the signature no longer matches (page in French).',
+        },
       },
     ],
     decisions: [
@@ -94,26 +107,46 @@ export const storiesEn: Partial<Record<ProjectSlug, ProjectStory>> = {
         icon: 'home',
         title: 'The owner entrusts the property',
         text: 'They fill in a form without creating an account. The team reviews the file and visits the property.',
+        shot: {
+          ...shots.senbimo.confier,
+          alt: 'The public “Entrust us with your property” form, filled in by a fictional owner, Awa Diallo, for a three-room flat in Mermoz: no account to create (interface in French).',
+        },
       },
       {
         icon: 'contract',
         title: 'They sign the mandate',
         text: 'With a one-time code, after reading the whole document.',
+        shot: {
+          ...shots.senbimo.mandat,
+          alt: 'In the owner space, the end of the mandate and then the signing box: the one-time code entered, the consent box ticked, the “Sign my mandate” button (interface in French).',
+        },
       },
       {
         icon: 'users',
         title: 'Candidates apply',
         text: 'The property is published. Each application is scored, and the owner picks the tenant.',
+        shot: {
+          ...shots.senbimo.candidats,
+          alt: "On the owner's side, three scored applications with their documents; Awa Diallo is about to pick Moussa Sarr, and the screen warns that the other applications will be declined (interface in French).",
+        },
       },
       {
         icon: 'seal',
         title: 'The lease is signed online',
         text: 'Ytosign collects the signatures; SenBimo downloads the sealed PDF, checks its fingerprint and marks the lease as signed.',
+        shot: {
+          ...shots.senbimo.bail,
+          alt: "On the owner's side, the chosen applicant and the lease out for online signing, one signature out of two collected. On this local instance, Ytosign is replaced by its test double (interface in French).",
+        },
       },
       {
         icon: 'wallet',
         title: 'Deposit, rents and payouts tracked',
         text: 'Every movement goes into an accounting journal that can be neither edited nor erased.',
+        shot: {
+          ...shots.senbimo.loyers,
+          alt: "The tenant's space: rent, a deposit partly paid with the schedule for the rest, the lease period, then the rents, the first one paid with its receipt (interface in French).",
+        },
       },
     ],
     decisions: [
@@ -173,26 +206,46 @@ export const storiesEn: Partial<Record<ProjectSlug, ProjectStory>> = {
         icon: 'upload',
         title: 'Prepare the request',
         text: 'Upload the PDF and add the recipients: signers, approvers or people in copy, one after another or in parallel.',
+        shot: {
+          ...shots.ytosign.envoi,
+          alt: 'The recipients of a fictional request: Moussa Sarr signs first, Fatou Diop approves next, the accounting team gets a copy at the end (interface in French).',
+        },
       },
       {
         icon: 'fields',
         title: 'Place the fields',
         text: 'Put the signature boxes on the document, with the mouse or the keyboard.',
+        shot: {
+          ...shots.ytosign.champs,
+          alt: 'A signature box placed for Moussa Sarr under the “client” line, on the last page of the contract (interface in French).',
+        },
       },
       {
         icon: 'mail',
         title: 'The signer gets a link',
         text: 'They open their personal link and confirm their email with a 6-digit code: valid for 10 minutes, 5 attempts at most.',
+        shot: {
+          ...shots.ytosign.lien,
+          alt: 'On a phone, the page opened from the personal link: who sends the document, their message, then the contract to read (interface in French).',
+        },
       },
       {
         icon: 'phone',
         title: 'They sign on their phone',
         text: 'They tick the consent box, then draw or type their signature. They can also decline, giving a reason.',
+        shot: {
+          ...shots.ytosign.signature,
+          alt: 'On a phone: the code received by email entered, the signature drawn, the consent box ticked, just before signing (interface in French).',
+        },
       },
       {
         icon: 'seal',
         title: 'Everyone gets the sealed PDF',
         text: 'With an evidence certificate and a QR code. Anyone can then verify the document online, without it being stored.',
+        shot: {
+          ...shots.ytosign.verification,
+          alt: "Ytosign's verification page: authentic and intact document, with its fingerprint, the sealing date and what each participant did (interface in French).",
+        },
       },
     ],
     decisions: [
@@ -244,7 +297,7 @@ export const storiesEn: Partial<Record<ProjectSlug, ProjectStory>> = {
     before:
       'An application deployed by hand goes down without warning: nobody knows whether the alert will fire on the day of the outage, or whether the backups can be restored.',
     after:
-      'kalmqa-lab describes the server as code, monitors Ytosign, backs it up every night and, on every change, starts the whole stack in CI to inject a real outage.',
+      'kalmqa-lab describes the server as code, monitors Ytosign, backs it up every night and, on every change, starts the whole stack in CI to inject a real outage. Deployment starts from a button in GitHub, after approval, and ends with smoke tests.',
     context:
       "It is the infrastructure behind Ytosign in production, which SenBimo calls to get its leases signed. Its repository is public: everything described here can be checked on GitHub.",
     steps: [
@@ -257,21 +310,37 @@ export const storiesEn: Partial<Record<ProjectSlug, ProjectStory>> = {
         icon: 'pipeline',
         title: 'Every change is put to the test',
         text: 'CI reads the files, then starts the whole stack and runs three scenarios against it, including an injected database outage.',
+        shot: {
+          ...shots['kalmqa-lab'].ciPile,
+          alt: 'A CI run on GitHub Actions: the stack started, the scenarios played, then the smoke tests, every step passed (step names in French).',
+        },
       },
       {
         icon: 'diff',
-        title: 'Deploying is a commit',
-        text: "Change the tag of Ytosign's image in a reviewed commit, then update the server.",
+        title: 'Deploying: a button, an approval',
+        text: "Change the tag of Ytosign's image in a reviewed commit, then launch the deployment from GitHub. Once approved, a script backs up, updates and runs the smoke tests. Rolling back stays a decision, never an automatism.",
+        shot: {
+          ...shots['kalmqa-lab'].deploiement,
+          alt: 'A deployment launched by hand from GitHub, on main, successful after the production environment was approved.',
+        },
       },
       {
         icon: 'monitor',
         title: 'Monitoring keeps watch',
         text: 'Prometheus collects metrics every 15 seconds: site health, database, disk, memory, backups.',
+        shot: {
+          ...shots['kalmqa-lab'].supervision,
+          alt: 'The Grafana “Ytosign — availability” dashboard of a local stack, a few minutes after it started: site up, full availability, response times of a few milliseconds (panel titles in French).',
+        },
       },
       {
         icon: 'alert',
         title: 'The alert goes out by email',
         text: 'One email when a problem starts, another when everything is back. Google also visits the site from outside, in case the whole server goes down.',
+        shot: {
+          ...shots['kalmqa-lab'].alerte,
+          alt: "Alertmanager during a database outage injected on a local stack: a single alert, PostgresInjoignable, critical. Ytosign's own alert, a consequence of the same outage, is muted. In production, the alert goes out by email.",
+        },
       },
       {
         icon: 'backup',
@@ -289,8 +358,8 @@ export const storiesEn: Partial<Record<ProjectSlug, ProjectStory>> = {
         why: 'The probe visits /healthz, which also checks the database: during a database outage, the login page still answered normally.',
       },
       {
-        choice: 'Two views of production',
-        why: 'Server monitoring sees what happens inside; an outside visit warns if it goes down entirely, because a server cannot report its own outage.',
+        choice: 'A deployment that waits for a human',
+        why: 'It starts from a button then an approval, never on every merge. GitHub reaches the server with no stored key, and rolling back never touches the database.',
       },
       {
         choice: 'Backups the server cannot erase',
@@ -298,13 +367,14 @@ export const storiesEn: Partial<Record<ProjectSlug, ProjectStory>> = {
       },
     ],
     recruiter: [
-      'Take an application to production end to end: Terraform, HTTPS, monitoring, alerts, backups',
+      'Take an application to production end to end: Terraform, HTTPS, deployment on approval, monitoring, alerts, backups',
       'Test the infrastructure itself: the stack started in CI and put to the test by Playwright scenarios, outage included',
       'Operate with rigour: pinned versions, no committed secret, incidents recorded in a public log',
     ],
     client: [
       'Set up monitoring and alerting for your application, and validate them with injected outages',
       'Build a CI that puts your whole stack to the test before every release',
+      'Automate your deployments: preview, approval, smoke tests, and a rehearsed rollback',
     ],
     cta: 'A release process to make reliable?',
     glossary: [
@@ -323,6 +393,11 @@ export const storiesEn: Partial<Record<ProjectSlug, ProjectStory>> = {
       {
         term: 'Alertmanager',
         definition: 'The service that turns an alert into an email, and also tells you when it resolves.',
+      },
+      {
+        term: 'Smoke tests',
+        definition:
+          'A few quick, read-only checks right after a release: does the site answer, does the essential still work?',
       },
     ],
   },

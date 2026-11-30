@@ -1,9 +1,11 @@
+import { existsSync, readFileSync } from 'node:fs';
+import path from 'node:path';
 import { test, expect } from '@playwright/test';
 import { projectsFr } from '../../content/projects.fr';
 import { projectsEn } from '../../content/projects.en';
 import { homeFr } from '../../content/home.fr';
 import { homeEn } from '../../content/home.en';
-import { projectSlugs, storyIcons, type Project } from '../../content/types';
+import { projectSlugs, storyIcons, type Project, type ProjectStory } from '../../content/types';
 
 const WITH_STORY = projectSlugs;
 const both = [projectsFr, projectsEn];
@@ -50,10 +52,56 @@ test("aucune adresse web ni e-mail dans les récits : les liens restent dans l'e
 
 test("chaque nombre d'un récit (deux chiffres ou plus) figure déjà dans la fiche du produit", () => {
   const rest = (project: Project) => JSON.stringify({ ...project, story: undefined });
+  // Le texte qu'on lit, descriptions des captures comprises ; pas leurs dimensions en pixels.
+  const prose = (story: ProjectStory) =>
+    JSON.stringify({
+      ...story,
+      steps: story.steps.map((step) => ({ title: step.title, text: step.text, alt: step.shot?.alt })),
+    });
   for (const projects of both) {
     for (const slug of WITH_STORY) {
-      const numbers = JSON.stringify(projects[slug].story).match(/\d{2,}/g) ?? [];
+      const numbers = prose(projects[slug].story!).match(/\d{2,}/g) ?? [];
       for (const n of numbers) expect(rest(projects[slug]), `${slug} : ${n}`).toContain(n);
+    }
+  }
+});
+
+/** Largeur et hauteur d'un WebP, lues dans son en-tête (VP8, VP8L ou VP8X). */
+function webpSize(file: string): { width: number; height: number } {
+  const b = readFileSync(file);
+  expect(b.toString('ascii', 0, 4) + b.toString('ascii', 8, 12), file).toBe('RIFFWEBP');
+  const chunk = b.toString('ascii', 12, 16);
+  if (chunk === 'VP8X') return { width: 1 + b.readUIntLE(24, 3), height: 1 + b.readUIntLE(27, 3) };
+  if (chunk === 'VP8L') {
+    const bits = b.readUInt32LE(21);
+    return { width: (bits & 0x3fff) + 1, height: ((bits >> 14) & 0x3fff) + 1 };
+  }
+  return { width: b.readUInt16LE(26) & 0x3fff, height: b.readUInt16LE(28) & 0x3fff };
+}
+
+test('chaque capture existe, en WebP, aux dimensions déclarées', () => {
+  for (const projects of both) {
+    for (const slug of WITH_STORY) {
+      for (const { shot } of projects[slug].story!.steps) {
+        if (!shot) continue;
+        expect(shot.src, slug).toMatch(new RegExp(`^/projects/${slug}/etapes/[a-z-]+\\.webp$`));
+        const file = path.join(process.cwd(), 'public', shot.src);
+        expect(existsSync(file), shot.src).toBe(true);
+        expect(webpSize(file), shot.src).toEqual({ width: shot.width, height: shot.height });
+      }
+    }
+  }
+});
+
+test('mêmes captures aux mêmes étapes en FR et en EN, avec une description traduite', () => {
+  for (const slug of WITH_STORY) {
+    const fr = projectsFr[slug].story!.steps;
+    const en = projectsEn[slug].story!.steps;
+    expect(en.map((s) => s.shot?.src), slug).toEqual(fr.map((s) => s.shot?.src));
+    for (const [i, step] of fr.entries()) {
+      if (!step.shot) continue;
+      expect(step.shot.alt.length, `${slug} : ${step.title}`).toBeGreaterThan(30);
+      expect(en[i].shot!.alt, `${slug} : ${step.title}`).not.toBe(step.shot.alt);
     }
   }
 });

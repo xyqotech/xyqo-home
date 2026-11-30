@@ -301,6 +301,8 @@ export const projectsEn: Record<ProjectSlug, Project> = {
       '10 alert rules on metrics collected every 15 seconds: site down or slow, database down or saturated, disk, memory, late backup',
       'Alertmanager sends an email when an alert fires, and another when it resolves; Google also visits the site from outside every 5 minutes',
       'Nightly backup of the database and documents to a bucket where the server can write but neither read nor delete; 30-day retention and a restore drill script',
+      'Deployment through an ordered script: preview, backup, update, monitoring check, then smoke tests from outside',
+      'The same script launched from GitHub, with a button then an approval: GitHub reaches the server with no stored key, through a federated identity limited to this repository, main and the production environment',
     ],
     architecture: [
       { label: 'Internet' },
@@ -310,7 +312,7 @@ export const projectsEn: Record<ProjectSlug, Project> = {
       { label: 'Bucket', detail: 'nightly backup' },
     ],
     architectureNote:
-      "A single VM hosts the Compose stack. As in a company, the repository only holds the infrastructure: the application comes in as its published image, pinned by a sha- tag, and deploying means changing that tag in a commit. Every tool version is pinned.",
+      "A single VM hosts the Compose stack. As in a company, the repository only holds the infrastructure: the application comes in as its published image, pinned by a sha- tag. Deploying means changing that tag in a commit, then launching the “Deploy” workflow and approving it. Every tool version is pinned.",
     quality: [
       {
         title: 'Stack tests, in CI',
@@ -318,6 +320,7 @@ export const projectsEn: Record<ProjectSlug, Project> = {
           '3 Playwright scenarios (7 tests) run on every push against the started stack: health, API, monitoring',
           'A document sent through the API is signed, sealed, and its proof reads back',
           'The database stopped for real: /healthz, the probe and the alert must all see it, then everything recovers without restarting Ytosign',
+          'The deployment smoke tests, replayed on the same stack: they are themselves put to the test on every push',
         ],
       },
       {
@@ -334,6 +337,14 @@ export const projectsEn: Record<ProjectSlug, Project> = {
           'Application stopped: the probe fails at 12 seconds, the alert fires at 79 seconds',
           'Real signature: PDF fingerprint verified, 16 chained log events',
           'Nightly backup succeeded, restore tried in a throwaway database, test alert emails received',
+          'Deployment from GitHub: a dry run, then a real deployment, smoke tests and monitoring checked',
+        ],
+      },
+      {
+        title: 'Rehearsed on a throwaway stack',
+        items: [
+          'The deployment script, before its first run in production',
+          'Rolling back to the previous version, across three Ytosign versions and in both directions: data intact',
         ],
       },
       {
@@ -342,6 +353,7 @@ export const projectsEn: Record<ProjectSlug, Project> = {
           'No secret in the repository: only .example files',
           'From the Internet, only ports 80 and 443 answer',
           'Least privilege: the server can only drop off its backups, and the monitoring account cannot read the data',
+          'Deployment with no stored key: GitHub only gets in from main and the production environment, after approval',
         ],
       },
     ],
@@ -349,7 +361,7 @@ export const projectsEn: Record<ProjectSlug, Project> = {
       unit: 'None: static checks instead (Terraform, ShellCheck, promtool, Compose)',
       e2e: '3 scenarios (7 tests) on the stack started in CI',
       focus: 'Database outage injected: application, probe and alert must all see it; signature through the API, end to end',
-      ci: 'On every push: static checks, then the stack started and put to the test',
+      ci: 'On every push: static checks, then the stack started and put to the test; deployment on a button and an approval',
     },
     excerpt: {
       ...excerptCode.kalmqa,
@@ -357,19 +369,19 @@ export const projectsEn: Record<ProjectSlug, Project> = {
         'Excerpt from the outage scenario: in CI, the database is stopped for real, and every link must see it, from the application to the alert.',
     },
     pipeline: {
-      title: 'CI pipeline (GitHub Actions, on every push), then manual deployment',
+      title: 'CI pipeline (GitHub Actions, on every push), then deployment on approval',
       steps: [
         { label: 'Static checks', detail: 'Terraform, ShellCheck, promtool' },
         { label: 'Stack started', detail: "Ytosign's published image" },
-        { label: 'Playwright scenarios', detail: 'including a database outage' },
-        { label: 'Commit the sha- tag' },
-        { label: 'Deployment', detail: 'manual, on the VM' },
-        { label: 'Check', detail: '/healthz and monitoring' },
+        { label: 'Playwright scenarios', detail: 'including a database outage, then the smoke tests' },
+        { label: '"Deploy" workflow', detail: 'a button, then an approval' },
+        { label: 'Ordered deployment', detail: 'backup, preview, update' },
+        { label: 'Check', detail: 'monitoring and smoke tests' },
       ],
     },
     media: [],
     nextSteps: [
-      'Automate deployment: the server update triggered from GitHub',
+      'A first Ytosign version upgrade through the script: the real production test of recreating a container',
       "Add the proxy's access log, and a security scan of the image and dependencies in CI",
       'Rehearse a full restore on a fresh server',
     ],
