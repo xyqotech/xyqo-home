@@ -1,12 +1,13 @@
 import type { HomeContent } from './types';
 import { excerptCode } from './test-excerpts';
+import { methodLayout } from './flow-layouts';
 
 export const homeFr: HomeContent = {
   locale: 'fr',
   meta: {
-    title: 'Bassirou Diop — Lead & Coach QA, SDET QA Architect',
+    title: 'Bassirou Diop — Lead QA, SDET, QA Architect',
     description:
-      "Portfolio de Bassirou Diop : qualité et fiabilité à l'échelle, automatisation des tests, CI/CD et observabilité. Cinq réalisations détaillées : QA360, SenBimo, Ytosign, kalmqa-lab et Contract Reader.",
+      "Avec ou sans IA, je garantis ce qui part en production, et je le prouve. Lead QA, SDET et QA Architect à l'esprit DevOps : ma méthode, mes tests et cinq réalisations détaillées (QA360, SenBimo, Ytosign, kalmqa-lab, Contract Reader).",
   },
   nav: {
     projects: 'Réalisations',
@@ -20,11 +21,15 @@ export const homeFr: HomeContent = {
   },
   hero: {
     name: 'Bassirou Diop',
-    title:
-      'Lead & Coach QA | SDET QA Architect | Reliability & Quality at Scale | DevOps Automation · CI/CD · Observability',
-    promise:
-      'Je prends la responsabilité des résultats de qualité et de fiabilité, pas seulement des activités de test.',
+    title: 'Lead QA · SDET · QA Architect',
+    promise: 'Avec ou sans IA, je garantis ce qui part en production, et je le prouve.',
     terminalLine: '~/xyqo $ ls produits/ → qa360 senbimo ytosign kalmqa-lab contract-reader',
+    traits: [
+      { label: "État d'esprit DevOps", detail: 'CI/CD, supervision' },
+      { label: 'Ancien développeur', detail: '2009–2012' },
+      { label: 'Orienté métier', detail: 'résultats chiffrés' },
+      { label: "Orchestrateur d'IA", detail: 'depuis janvier 2023' },
+    ],
     metrics: [
       { value: '10+', label: "ans d'assurance qualité", source: 'CV, novembre 2026' },
       { value: '−40 %', label: 'de régressions post-déploiement', source: 'France Télévisions, 2023–2025 (CV)' },
@@ -34,6 +39,155 @@ export const homeFr: HomeContent = {
     metricsSourceLabel: 'Source :',
     ctaJob: 'Un poste ?',
     ctaMission: 'Une mission ?',
+  },
+  method: {
+    title: "Ma méthode : Preuve d'abord",
+    intro:
+      "Six étapes, toujours les mêmes, du besoin métier à la preuve. Le second parcours montre ce qui se passe quand un agent d'IA se trompe.",
+    labels: {
+      scenarios: 'Parcours',
+      states: "États de l'objet",
+      current: 'en cours',
+      region: 'Schéma de la méthode, défilable sur petit écran',
+      play: 'Lecture',
+      pause: 'Pause',
+      previous: 'Précédent',
+      next: 'Suivant',
+      steps: 'Étapes',
+      step: 'étape',
+      of: 'sur',
+      detail: 'Détail',
+      block: 'Étape de la méthode',
+      receives: 'Reçoit',
+      sends: 'Envoie',
+      tested: 'La preuve',
+      from: 'de',
+      to: 'vers',
+      none: 'rien',
+      colon: ' : ',
+      note: "Gris : le métier · cyan : mon cœur QA, SDET et DevOps · vert : l'IA et la preuve. Sélectionnez une étape pour voir sa preuve.",
+      textVersion: 'Lire la méthode en texte',
+      blocks: 'Les étapes',
+    },
+    flow: {
+      layout: methodLayout,
+      text: {
+        summary:
+          "La méthode Preuve d'abord en six étapes : cadrer, spécifier, orchestrer, garder, observer, prouver, puis la boucle recommence.",
+        nodes: {
+          cadrer: {
+            title: '1 · Cadrer',
+            subtitle: 'Besoin, critères',
+            role: "Partir du besoin métier et poser, avec lui, les critères d'acceptation.",
+            tested: 'Comités Go/No-Go ; tableaux de bord qualité de plus de 300 indicateurs chez Sonepar.',
+          },
+          specifier: {
+            title: '2 · Spécifier',
+            subtitle: "Les tests d'abord",
+            role: 'Traduire ces critères en tests écrits avant le code : ils deviennent le contrat. SDET et ancien développeur, je les écris comme du code.',
+            tested: 'Plus de 1 000 tests E2E Cypress chez Leetchi ; 20 parcours Playwright sur SenBimo.',
+          },
+          orchestrer: {
+            title: '3 · Orchestrer',
+            subtitle: "Agents d'IA",
+            role: "Depuis janvier 2023, j'orchestre des agents d'IA : chacun a une tâche, un périmètre, des consignes.",
+            tested: 'Claude Code, GPT, Gemini, n8n, Windsurf, Cursor.',
+          },
+          garder: {
+            title: '4 · Garder',
+            subtitle: 'Quality gates',
+            role: "Les quality gates de la CI arrêtent ce qui n'est pas prêt, que le code vienne d'un humain ou d'une IA.",
+            tested:
+              'Tests en CI pour QA360, SenBimo, Ytosign, kalmqa-lab et ce site ; accessibilité et performance contrôlées en CI sur ce site.',
+          },
+          observer: {
+            title: '5 · Observer',
+            subtitle: 'En production',
+            role: 'Superviser la production pour voir avant les clients, et trouver la cause plutôt que le symptôme.',
+            tested: 'MTTR −45 % chez Kering ; Prometheus et Alertmanager dans kalmqa-lab.',
+          },
+          prouver: {
+            title: '6 · Prouver',
+            subtitle: 'Preuve, impact',
+            role: "Sceller le résultat dans une preuve qu'un tiers peut vérifier, et mesurer l'effet métier.",
+            tested: 'QA360 : preuves signées Ed25519 ; −40 % de régressions après livraison chez France Télévisions.',
+          },
+        },
+        scenarios: [
+          {
+            title: 'Le code passe',
+            states: ['Besoin', 'Spécifié', 'Produit', 'Validé', 'En production', 'Prouvé'],
+            steps: [
+              {
+                token: 'Besoin',
+                text: "Un besoin métier arrive. Je pose les critères d'acceptation avec le métier.",
+                detail: 'Comités Go/No-Go, KPIs qualité.',
+              },
+              {
+                token: 'Tests',
+                text: 'Ces critères deviennent des tests, écrits avant le code : ils sont le contrat.',
+                detail: 'Les tests sont du code, écrits comme tel.',
+              },
+              {
+                token: 'Code',
+                text: "J'orchestre des agents d'IA : chacun a une tâche, un périmètre, des consignes. Ils produisent le code.",
+                detail: 'Depuis janvier 2023.',
+              },
+              {
+                text: 'Les quality gates jouent les tests du contrat : rien ne passe sans eux, humain ou IA.',
+                detail: 'Tests, accessibilité, sécurité, performance.',
+              },
+              {
+                token: 'Version',
+                text: 'En production, la supervision regarde avant les clients.',
+                detail: 'MTTR −45 % chez Kering.',
+              },
+              {
+                token: 'Preuve',
+                text: "Le résultat est scellé dans une preuve vérifiable, et l'effet métier est mesuré.",
+                detail: 'QA360 ; −40 % de régressions chez France Télévisions.',
+              },
+              {
+                token: 'Mesure',
+                text: "Ce qu'on mesure nourrit le besoin suivant : la boucle recommence.",
+                detail: "Amélioration continue, chiffres à l'appui.",
+              },
+            ],
+          },
+          {
+            title: 'Un agent se trompe',
+            states: ['Livré', 'Bloqué', 'Corrigé', 'Validé', 'Prouvé'],
+            steps: [
+              {
+                token: 'Code',
+                text: "Un agent d'IA livre un code qui a l'air correct.",
+                detail: "L'apparence ne suffit pas.",
+              },
+              {
+                token: 'Bloqué',
+                text: 'Un test du contrat échoue : la quality gate bloque. Rien ne part en production.',
+                detail: "C'est exactement le rôle des tests écrits d'abord.",
+              },
+              {
+                token: 'Écart',
+                text: "Je renvoie l'agent sur l'écart, avec le test qui échoue comme consigne.",
+                detail: 'Le test dit précisément ce qui manque.',
+              },
+              {
+                token: 'Code',
+                text: 'La nouvelle version passe toutes les portes.',
+                detail: 'Mêmes portes, aucun raccourci.',
+              },
+              {
+                token: 'Preuve',
+                text: 'La preuve garde la trace : ce qui a été testé, et le verdict.',
+                detail: 'Un tiers peut la vérifier, hors ligne.',
+              },
+            ],
+          },
+        ],
+      },
+    },
   },
   projectsSection: {
     title: 'Réalisations',

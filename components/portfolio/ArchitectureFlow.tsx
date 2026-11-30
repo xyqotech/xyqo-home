@@ -62,7 +62,16 @@ const pressed = 'aria-pressed:border-console-accent aria-pressed:bg-console-acce
  * La lecture démarre seule et tourne en boucle sur tous les parcours ; Pause l'arrête (WCAG 2.2.2), et rien ne
  * démarre pour qui a demandé moins d'animations. Sans JavaScript, la version texte reste lisible.
  */
-export default function ArchitectureFlow({ flow, labels }: { flow: Flow; labels: FlowLabels }) {
+export default function ArchitectureFlow({
+  flow,
+  labels,
+  showExchanges = true,
+}: {
+  flow: Flow;
+  labels: FlowLabels;
+  /** Afficher ce qu'un bloc reçoit et envoie : utile pour une architecture, inutile pour une méthode. */
+  showExchanges?: boolean;
+}) {
   const { layout, text } = flow;
   const markerId = `flow-arrow-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
   const reduced = useSyncExternalStore(
@@ -328,6 +337,7 @@ export default function ArchitectureFlow({ flow, labels }: { flow: Flow; labels:
                 fill="none"
                 stroke={EDGE}
                 strokeWidth="1.2"
+                strokeDasharray={edge.dashed ? '4 3' : undefined}
                 markerEnd={edge.end === false ? undefined : `url(#${markerId})`}
                 markerStart={edge.start ? `url(#${markerId})` : undefined}
               />
@@ -440,20 +450,27 @@ export default function ArchitectureFlow({ flow, labels }: { flow: Flow; labels:
             <p className="mt-1 font-semibold">{node.title}</p>
             <p className="mt-1 leading-relaxed">{node.role}</p>
             <dl className="mt-3 space-y-1 text-sm text-console-muted">
+              {showExchanges && (
+                <>
+                  <div>
+                    <dt className="inline font-semibold text-console-text">
+                      {labels.receives}
+                      {labels.colon}
+                    </dt>
+                    <dd className="inline">{list(io?.receives)}</dd>
+                  </div>
+                  <div>
+                    <dt className="inline font-semibold text-console-text">
+                      {labels.sends}
+                      {labels.colon}
+                    </dt>
+                    <dd className="inline">{list(io?.sends)}</dd>
+                  </div>
+                </>
+              )}
               <div>
-                <dt className="inline font-semibold text-console-text">{labels.receives}
-                  {labels.colon}
-                </dt>
-                <dd className="inline">{list(io?.receives)}</dd>
-              </div>
-              <div>
-                <dt className="inline font-semibold text-console-text">{labels.sends}
-                  {labels.colon}
-                </dt>
-                <dd className="inline">{list(io?.sends)}</dd>
-              </div>
-              <div>
-                <dt className="inline font-semibold text-console-text">{labels.tested}
+                <dt className="inline font-semibold text-console-text">
+                  {labels.tested}
                   {labels.colon}
                 </dt>
                 <dd className="inline">{node.tested}</dd>

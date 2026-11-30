@@ -375,3 +375,54 @@ export const flowLayouts = {
     ],
   },
 } satisfies Record<ProjectSlug, FlowLayout>;
+
+/**
+ * La méthode « Preuve d'abord », sur l'accueil : six étapes en boucle (1 → 3 en haut, 4 → 6 en bas, de droite à
+ * gauche), le retour en pointillé quand une quality gate renvoie un agent, et la boucle de 6 vers 1.
+ */
+export const methodLayout = {
+  height: 300,
+  boxes: [
+    { id: 'cadrer', x: 30, y: 40, w: 150, h: 64, tone: 'people' },
+    { id: 'specifier', x: 260, y: 40, w: 150, h: 64, tone: 'app' },
+    { id: 'orchestrer', x: 490, y: 40, w: 150, h: 64, tone: 'data' },
+    { id: 'garder', x: 490, y: 200, w: 150, h: 64, tone: 'app' },
+    { id: 'observer', x: 260, y: 200, w: 150, h: 64, tone: 'app' },
+    { id: 'prouver', x: 30, y: 200, w: 150, h: 64, tone: 'data' },
+  ],
+  edges: [
+    { d: 'M180 72 H258' },
+    { d: 'M410 72 H488' },
+    { d: 'M545 104 V198' },
+    { d: 'M600 198 V106', dashed: true },
+    { d: 'M490 232 H412' },
+    { d: 'M260 232 H182' },
+    { d: 'M105 200 V106', dashed: true },
+  ],
+  scenarios: [
+    {
+      id: 'passe',
+      birth: [105, 20],
+      steps: [
+        { at: 'cadrer', via: [], state: 0 },
+        { at: 'specifier', via: [[105, 72], [220, 72]], state: 1 },
+        { at: 'orchestrer', via: [[335, 72], [450, 72]], state: 2 },
+        { at: 'garder', via: [[545, 72], [545, 152]], state: 3 },
+        { at: 'observer', via: [[545, 232], [450, 232]], state: 4 },
+        { at: 'prouver', via: [[335, 232], [220, 232]], state: 5 },
+        { at: 'cadrer', also: ['prouver'], via: [[105, 232], [105, 152]] },
+      ],
+    },
+    {
+      id: 'erreur',
+      birth: [450, 72],
+      steps: [
+        { at: 'orchestrer', via: [], state: 0 },
+        { at: 'garder', via: [[545, 72], [545, 152]], state: 1, alert: true },
+        { at: 'orchestrer', via: [[600, 152], [600, 120], [450, 120], [450, 72]], state: 2 },
+        { at: 'garder', via: [[545, 72], [545, 152]], state: 3 },
+        { at: 'prouver', via: [[545, 232], [450, 232], [335, 232], [220, 232]], state: 4 },
+      ],
+    },
+  ],
+} satisfies FlowLayout;
