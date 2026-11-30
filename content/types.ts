@@ -253,6 +253,8 @@ export interface HomeContent {
     problem: string;
     built: string;
     architecture: string;
+    /** Libellés du schéma d'architecture animé. */
+    flow: FlowLabels;
     stack: string;
     quality: string;
     terminalCaption: string;
@@ -269,6 +271,122 @@ export interface HomeContent {
   footer: { tagline: string; rights: string };
 }
 
+/**
+ * Schéma d'architecture animé : un objet nommé circule de bloc en bloc et change d'état.
+ * La géométrie (content/flow-layouts.ts) est commune aux deux langues ; les textes sont par langue.
+ * Il montre des rôles et des flux, jamais de code, de règle métier ni de réglage de sécurité.
+ */
+export type FlowPoint = readonly [number, number];
+export type FlowTone = 'people' | 'app' | 'data' | 'external';
+
+export interface FlowBox {
+  id: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  tone: FlowTone;
+}
+
+export interface FlowEdge {
+  /** Chemin SVG, dans le repère 680 de large. */
+  d: string;
+  /** Pointe à l'arrivée (par défaut) et, au besoin, au départ. */
+  end?: boolean;
+  start?: boolean;
+}
+
+export interface FlowStepLayout {
+  /** Le bloc où l'objet arrive. */
+  at: string;
+  /** Blocs mis en avant en plus de `at`. */
+  also?: readonly string[];
+  /** Points suivis depuis la position précédente ; le dernier est l'arrêt. Vide : l'objet ne bouge pas. */
+  via: readonly FlowPoint[];
+  /** Index du nouvel état de l'objet, dans `states`. */
+  state?: number;
+  /** L'objet signale un échec (rouge). */
+  alert?: boolean;
+}
+
+export interface FlowScenarioLayout {
+  id: string;
+  /** Point d'apparition de l'objet, à l'étape 1. */
+  birth: FlowPoint;
+  steps: readonly FlowStepLayout[];
+}
+
+export interface FlowLayout {
+  height: number;
+  /** Cadre pointillé autour de l'application, avec son libellé. */
+  frame?: { x: number; y: number; w: number; h: number; labelX: number; labelY: number };
+  boxes: readonly FlowBox[];
+  edges: readonly FlowEdge[];
+  scenarios: readonly FlowScenarioLayout[];
+}
+
+export interface FlowNodeText {
+  title: string;
+  subtitle: string;
+  /** Son rôle, en langage clair. */
+  role: string;
+  /** Comment il est testé ; chaque chiffre doit figurer dans la fiche du projet. */
+  tested: string;
+}
+
+export interface FlowStepText {
+  /** Nouveau nom de l'objet ; obligatoire à la première étape. */
+  token?: string;
+  text: string;
+  detail: string;
+}
+
+export interface FlowScenarioText {
+  title: string;
+  states: string[];
+  steps: FlowStepText[];
+}
+
+export interface FlowText {
+  /** Lu par les lecteurs d'écran avant le schéma. */
+  summary: string;
+  frame?: string;
+  nodes: Record<string, FlowNodeText>;
+  scenarios: FlowScenarioText[];
+}
+
+export interface ArchitectureFlow {
+  layout: FlowLayout;
+  text: FlowText;
+}
+
+export interface FlowLabels {
+  scenarios: string;
+  states: string;
+  current: string;
+  region: string;
+  play: string;
+  pause: string;
+  previous: string;
+  next: string;
+  steps: string;
+  step: string;
+  of: string;
+  detail: string;
+  block: string;
+  receives: string;
+  sends: string;
+  tested: string;
+  from: string;
+  to: string;
+  none: string;
+  /** « : » avec l'espace qui convient à la langue. */
+  colon: string;
+  note: string;
+  textVersion: string;
+  blocks: string;
+}
+
 export interface Project {
   slug: ProjectSlug;
   name: string;
@@ -283,6 +401,8 @@ export interface Project {
   problem: string;
   features: string[];
   architecture: PipelineStep[];
+  /** Schéma animé qui remplace la rangée `architecture` quand il existe. */
+  flow?: ArchitectureFlow;
   architectureNote: string;
   quality: Group[];
   /** Sa ligne dans la matrice des tests de l'accueil ; chaque chiffre doit figurer dans proof ou quality. */
