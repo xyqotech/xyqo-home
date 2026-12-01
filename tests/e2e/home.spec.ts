@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { getHome, getProjects } from '../../content';
+import { CONTACT_EMAIL } from '../../content/shared';
 import { locales } from '../../lib/i18n';
 
 for (const locale of locales) {
@@ -51,7 +52,7 @@ for (const locale of locales) {
       }
       await expect(page.locator('#career ol > li')).toHaveCount(home.career.entries.length);
       await expect(page.locator('#recommendations figure')).toHaveCount(4);
-      await expect(page.locator('#contact a[href="mailto:support@xyqo.ai"]').first()).toBeVisible();
+      await expect(page.locator(`#contact a[href="mailto:${CONTACT_EMAIL}"]`).first()).toBeVisible();
       await expect(page.locator('body')).not.toContainText('+33');
     });
 

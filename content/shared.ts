@@ -7,7 +7,7 @@ export const GITHUB_ORG_URL = 'https://github.com/xyqotech';
 /** Dépôt public de ce site : la seule suite de tests qu'un visiteur peut lire lui-même. */
 export const SITE_TESTS_URL = 'https://github.com/xyqotech/xyqo-home/tree/main/tests';
 export const SITE_CI_URL = 'https://github.com/xyqotech/xyqo-home/actions/workflows/ci.yml';
-export const CONTACT_EMAIL = 'support@xyqo.ai';
+export const CONTACT_EMAIL = 'bassirou@xyqo.ai';
 export const CV_FR_PATH = '/cv/bassirou-diop-cv-fr.pdf';
 
 /**
