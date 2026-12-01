@@ -10,6 +10,7 @@ export const homeEn: HomeContent = {
       'With or without AI, I guarantee what goes into production, and I prove it. Lead QA, SDET and QA Architect with a DevOps mindset: my method, my tests and five detailed projects (QA360, SenBimo, Ytosign, kalmqa-lab, Contract Reader).',
   },
   nav: {
+    missions: 'Clients',
     projects: 'Projects',
     tests: 'Tests',
     expertise: 'Expertise',
@@ -40,6 +41,46 @@ export const homeEn: HomeContent = {
     metricsSourceLabel: 'Source:',
     ctaJob: 'Hiring?',
     ctaMission: 'Consulting?',
+    ctaCall: 'Ask for a 30-minute call',
+    ctaCallSubject: '30-minute call',
+  },
+  missions: {
+    title: 'Client engagements',
+    intro: 'What I did, what it changed, and what my clients say about it. Figures come from my résumé and LinkedIn.',
+    items: [
+      {
+        company: 'France Télévisions',
+        role: 'QA Lead',
+        period: '2023 – 2025',
+        text: 'Quality governance for a multi-channel OTT platform, Cypress and Playwright suites in CI/CD.',
+        result: '−40%',
+        resultDetail: 'post-release regressions',
+      },
+      {
+        company: 'Leetchi',
+        role: 'Senior QA Automation',
+        period: '2022 – 2023',
+        text: 'Cypress framework with 1,000+ E2E tests, k6 and Grafana stack.',
+        result: 'P95 ÷ 3',
+        resultDetail: 'latency cut threefold under load',
+      },
+      {
+        company: 'Kering',
+        role: 'Lead QA Middleware',
+        period: '2018 – 2020',
+        text: 'Automated the Galassia gateway (Selenium and Cucumber) on 150 million Kafka messages a day.',
+        result: '−45%',
+        resultDetail: 'MTTR, zero critical regression over a 12-month migration',
+      },
+      {
+        company: 'Believe',
+        role: 'Playwright engagement',
+        period: '2025 – 2026',
+        text: "Playwright stack built from scratch and integrated into the team's QA ecosystem.",
+        result: '2 months',
+        resultDetail: 'to upskill the team on Playwright',
+      },
+    ],
   },
   method: {
     title: 'My method: Proof First',
@@ -379,7 +420,7 @@ export const homeEn: HomeContent = {
   },
   recommendations: {
     title: 'Recommendations',
-    intro: 'Excerpts from LinkedIn recommendations, in their original language.',
+    intro: 'More excerpts from LinkedIn recommendations, in their original language.',
     seeAll: 'See all recommendations on LinkedIn',
   },
   offers: {

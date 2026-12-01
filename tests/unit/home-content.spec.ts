@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { homeFr } from '../../content/home.fr';
 import { homeEn } from '../../content/home.en';
-import { recommendations } from '../../content/shared';
+import { clientLogos, recommendations } from '../../content/shared';
 import { emptyStrings, shape } from './helpers';
 
 // Le titre choisi le 30/11/2026 : l'expert d'abord ; l'IA vient dans les repères, avec sa date.
@@ -42,6 +42,29 @@ test('4 recommandations datées en ISO, en FR ou en EN', () => {
   for (const r of recommendations) {
     expect(r.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(['fr', 'en']).toContain(r.lang);
+  }
+});
+
+test('missions clients : mêmes entreprises en FR et en EN, chacune dans le bandeau des logos', () => {
+  const companies = (home: typeof homeFr) => home.missions.items.map((mission) => mission.company);
+  expect(companies(homeEn)).toEqual(companies(homeFr));
+  expect(homeFr.missions.items.length).toBeGreaterThanOrEqual(3);
+  const logos = clientLogos.map((logo) => logo.name);
+  for (const company of companies(homeFr)) expect(logos, company).toContain(company);
+  // Au moins trois missions portent la recommandation de l'entreprise.
+  const quoted = companies(homeFr).filter((company) => recommendations.some((r) => r.company === company));
+  expect(quoted.length).toBeGreaterThanOrEqual(3);
+});
+
+test('missions clients : chaque nombre (deux chiffres ou plus) est déjà publié dans le parcours ou l’en-tête', () => {
+  for (const home of [homeFr, homeEn]) {
+    const published = JSON.stringify({ hero: home.hero, career: home.career, expertise: home.expertise });
+    for (const mission of home.missions.items) {
+      const numbers = JSON.stringify(mission).match(/\d[\d\s ,.]*\d|\d{2,}/g) ?? [];
+      for (const n of numbers.filter((value) => value.replace(/\D/g, '').length >= 2)) {
+        expect(published, `${mission.company} : ${n}`).toContain(n);
+      }
+    }
   }
 });
 

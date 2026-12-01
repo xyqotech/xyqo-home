@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { getHome, getProjects } from '../../content';
-import { CONTACT_EMAIL } from '../../content/shared';
+import { CONTACT_EMAIL, recommendations } from '../../content/shared';
 import { locales } from '../../lib/i18n';
 
 for (const locale of locales) {
@@ -45,13 +45,55 @@ for (const locale of locales) {
       }
     });
 
+    test("la preuve d'abord : logos, missions et offres avant la méthode, le reste ensuite", async ({ page }) => {
+      await page.goto(`/${locale}`);
+      const order = await page
+        .locator('main section[id]')
+        .evaluateAll((sections) => sections.map((section) => section.id));
+      expect(order).toEqual([
+        'clients',
+        'missions',
+        'offers',
+        'method',
+        'projects',
+        'tests',
+        'expertise',
+        'career',
+        'recommendations',
+        'contact',
+      ]);
+    });
+
+    test('missions clients : résultat chiffré et recommandation de l’entreprise, dans sa langue', async ({ page }) => {
+      await page.goto(`/${locale}`);
+      const cards = page.locator('#missions article');
+      await expect(cards).toHaveCount(home.missions.items.length);
+      for (const [index, mission] of home.missions.items.entries()) {
+        const card = cards.nth(index);
+        await expect(card.getByRole('heading', { level: 3 })).toHaveText(mission.company);
+        await expect(card).toContainText(mission.result);
+        const quote = recommendations.find((r) => r.company === mission.company);
+        if (quote) await expect(card.locator('blockquote')).toHaveAttribute('lang', quote.lang);
+        else await expect(card.locator('blockquote')).toHaveCount(0);
+      }
+      const call = page.getByRole('link', { name: home.hero.ctaCall });
+      await expect(call).toHaveAttribute(
+        'href',
+        `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(home.hero.ctaCallSubject)}`,
+      );
+    });
+
     test('expertise, parcours, recommandations et contact sont présents', async ({ page }) => {
       await page.goto(`/${locale}`);
       for (const id of ['expertise', 'career', 'recommendations', 'contact']) {
         await expect(page.locator(`#${id}`)).toBeVisible();
       }
       await expect(page.locator('#career ol > li')).toHaveCount(home.career.entries.length);
-      await expect(page.locator('#recommendations figure')).toHaveCount(4);
+      // Les recommandations citées dans une mission client ne sont pas répétées plus bas.
+      const companies = home.missions.items.map((mission) => mission.company);
+      await expect(page.locator('#recommendations figure')).toHaveCount(
+        recommendations.filter((r) => !companies.includes(r.company)).length,
+      );
       await expect(page.locator(`#contact a[href="mailto:${CONTACT_EMAIL}"]`).first()).toBeVisible();
       await expect(page.locator('body')).not.toContainText('+33');
     });

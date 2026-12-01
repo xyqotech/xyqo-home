@@ -6,11 +6,13 @@ import LanguageSwitch from './LanguageSwitch';
 export default function SiteHeader({ locale, content }: { locale: Locale; content: HomeContent }) {
   const { nav } = content;
   const links = [
+    // Même ordre que la page : la preuve et les offres d'abord.
+    { href: `/${locale}#missions`, label: nav.missions },
+    { href: `/${locale}#offers`, label: nav.offers },
     { href: `/${locale}#projects`, label: nav.projects },
     { href: `/${locale}#tests`, label: nav.tests },
     { href: `/${locale}#expertise`, label: nav.expertise },
     { href: `/${locale}#career`, label: nav.career },
-    { href: `/${locale}#offers`, label: nav.offers },
     { href: `/${locale}#contact`, label: nav.contact },
   ];
   return (

@@ -1,8 +1,10 @@
 import { notFound } from 'next/navigation';
 import { getHome, getProjects } from '@/content';
-import { GITHUB_ORG_URL, LINKEDIN_URL, SITE_URL } from '@/content/shared';
+import { GITHUB_ORG_URL, LINKEDIN_URL, SITE_URL, clientLogos } from '@/content/shared';
 import { isLocale } from '@/lib/i18n';
 import Hero from '@/components/portfolio/Hero';
+import ClientMarquee from '@/components/portfolio/ClientMarquee';
+import MissionsSection from '@/components/portfolio/MissionsSection';
 import ArchitectureFlow from '@/components/portfolio/ArchitectureFlow';
 import Section from '@/components/portfolio/Section';
 import ProjectCard from '@/components/portfolio/ProjectCard';
@@ -36,6 +38,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
       <Hero content={home} />
+      {/* La preuve d'abord : qui m'a fait confiance, ce que j'y ai obtenu, puis ce que je propose. */}
+      <section id="clients" aria-labelledby="clients-title" className="mx-auto max-w-6xl scroll-mt-28 px-4 pt-4 md:scroll-mt-20">
+        <ClientMarquee logos={clientLogos} labels={home.career.clients} />
+      </section>
+      <MissionsSection content={home} locale={locale} />
+      <OffersSection content={home} />
       <Section id="method" title={home.method.title} intro={home.method.intro}>
         {/* Même largeur que dans les études de cas : au-delà, le schéma grossit sans rien gagner en lisibilité. */}
         <div className="max-w-4xl">
@@ -62,7 +70,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <ExpertiseSection content={home} />
       <CareerSection content={home} />
       <RecommendationsSection content={home} locale={locale} />
-      <OffersSection content={home} />
       <ContactSection content={home} />
     </>
   );

@@ -1,4 +1,5 @@
 import type { HomeContent } from '@/content/types';
+import { CONTACT_EMAIL } from '@/content/shared';
 
 export default function Hero({ content }: { content: HomeContent }) {
   const { hero } = content;
@@ -42,6 +43,13 @@ export default function Hero({ content }: { content: HomeContent }) {
           className="rounded-md border border-console-blue px-5 py-3 font-semibold hover:border-console-accent"
         >
           {hero.ctaMission}
+        </a>
+        {/* En attendant un lien de prise de rendez-vous : un e-mail au sujet déjà rempli. */}
+        <a
+          href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(hero.ctaCallSubject)}`}
+          className="rounded-md border border-console-line px-5 py-3 font-semibold hover:border-console-accent hover:text-console-accent"
+        >
+          {hero.ctaCall}
         </a>
       </div>
     </section>
