@@ -14,6 +14,7 @@ export const homeEn: HomeContent = {
     tests: 'Tests',
     expertise: 'Expertise',
     career: 'Career',
+    offers: 'Offers',
     contact: 'Contact',
     menuLabel: 'Main navigation',
     languageLabel: 'Language',
@@ -225,8 +226,8 @@ export const homeEn: HomeContent = {
     site: {
       name: 'xyqo.ai (this site)',
       coverage: {
-        unit: "7 content specs: identical FR and EN, no personal data, the figures in this matrix, the stories and the diagrams cross-checked",
-        e2e: '11 specs, on desktop and Pixel 7',
+        unit: '8 specs: identical FR and EN, no personal data, the figures in this matrix, the stories and the diagrams cross-checked, a WhatsApp link without a number',
+        e2e: '12 specs, on desktop and Pixel 7',
         focus: 'axe WCAG 2.2 AA on every page, security headers and CSP, SEO, internal links',
         ci: 'On every PR: lint, types, tests and Lighthouse CI (performance ≥ 90, the rest ≥ 95)',
       },
@@ -292,6 +293,11 @@ export const homeEn: HomeContent = {
   },
   career: {
     title: 'Career',
+    clients: {
+      title: "Companies I've worked with",
+      pause: 'Pause',
+      play: 'Play',
+    },
     entries: [
       {
         period: '2025 — present',
@@ -376,6 +382,51 @@ export const homeEn: HomeContent = {
     intro: 'Excerpts from LinkedIn recommendations, in their original language.',
     seeAll: 'See all recommendations on LinkedIn',
   },
+  offers: {
+    title: 'Tailored offers',
+    intro: 'Every engagement starts from your context: your team, your product, your delivery constraints.',
+    items: [
+      {
+        title: 'Quality audit',
+        text: 'A review of your tests, your CI and your production, to see where the risks are and where to start.',
+        deliverables: [
+          'Map of risks and existing tests',
+          'Prioritised action plan',
+          'Debrief for the team and decision-makers',
+        ],
+      },
+      {
+        title: 'Quality gates in CI',
+        text: 'Automated checks that block a risky release, with evidence the whole team can read.',
+        deliverables: [
+          'Automated tests wired into CI (Playwright, Cypress, k6)',
+          'Thresholds that block a risky deployment',
+          'Dashboards and evidence for every release',
+        ],
+      },
+      {
+        title: 'Guardrails for coding with AI',
+        text: 'The Proof First method applied to your team: AI speeds things up, tests and evidence protect production.',
+        deliverables: [
+          'Review rules for code written by agents',
+          'Tests that protect the expected behaviour',
+          'Coaching the team on the method',
+        ],
+      },
+      {
+        title: 'Lead QA on your team',
+        text: 'Taking the Lead QA or coach role in your team, as a contractor or an employee.',
+        deliverables: [
+          'Test strategy and quality governance',
+          'Upskilling the teams',
+          'Quality indicators tracked over time',
+        ],
+      },
+    ],
+    deliverablesLabel: 'What you get',
+    terms: 'Duration and rate are tailored: they depend on your specifications, or on the job description for a hire.',
+    cta: 'Describe your needs',
+  },
   contact: {
     title: 'Contact',
     intro: 'Two ways to work together.',
@@ -395,6 +446,7 @@ export const homeEn: HomeContent = {
     linkedin: 'LinkedIn profile',
     cv: 'Résumé (PDF, in French)',
     emailLabel: 'Email',
+    whatsapp: 'Message me on WhatsApp',
   },
   caseStudy: {
     back: '← All projects',

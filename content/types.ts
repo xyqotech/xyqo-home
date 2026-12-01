@@ -44,6 +44,22 @@ export interface Recommendation {
   quote: string;
 }
 
+/** Logo d'une entreprise du parcours, pour le bandeau qui défile (fichier dans public/clients). */
+export interface ClientLogo {
+  name: string;
+  src: string;
+  /** Largeur sur hauteur du fichier. */
+  ratio: number;
+  /** Hauteur affichée en pixels : réglée à l'œil pour que les logos pèsent pareil. */
+  height: number;
+}
+
+export interface Offer {
+  title: string;
+  text: string;
+  deliverables: string[];
+}
+
 export interface Media {
   src: string;
   alt: string;
@@ -160,6 +176,7 @@ export interface HomeContent {
     tests: string;
     expertise: string;
     career: string;
+    offers: string;
     contact: string;
     menuLabel: string;
     languageLabel: string;
@@ -211,6 +228,8 @@ export interface HomeContent {
   expertise:{ title: string; intro: string; pillars: Group[]; coach: Group };
   career: {
     title: string;
+    /** Bandeau de logos qui défile au-dessus du parcours ; le bouton Pause est exigé par WCAG 2.2.2. */
+    clients: { title: string; pause: string; play: string };
     entries: TimelineEntry[];
     earlierTitle: string;
     earlier: TimelineEntry[];
@@ -218,6 +237,15 @@ export interface HomeContent {
     certifications: Group;
   };
   recommendations: { title: string; intro: string; seeAll: string };
+  /** Offres sur mesure : aucun prix ni aucune durée, tout part du cahier des charges ou de la fiche de poste. */
+  offers: {
+    title: string;
+    intro: string;
+    items: Offer[];
+    deliverablesLabel: string;
+    terms: string;
+    cta: string;
+  };
   contact: {
     title: string;
     intro: string;
@@ -226,6 +254,8 @@ export interface HomeContent {
     linkedin: string;
     cv: string;
     emailLabel: string;
+    /** Bouton vers /whatsapp : le lien WhatsApp lui-même n'est jamais dans la page. */
+    whatsapp: string;
   };
   caseStudy: {
     back: string;

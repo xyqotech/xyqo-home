@@ -1,5 +1,6 @@
 import type { HomeContent } from '@/content/types';
 import { CONTACT_EMAIL, CV_FR_PATH, LINKEDIN_URL } from '@/content/shared';
+import { WHATSAPP_PATH, whatsappTarget } from '@/lib/whatsapp';
 import Section from './Section';
 
 const linkClass =
@@ -13,6 +14,14 @@ export default function ContactSection({ content }: { content: HomeContent }) {
       {CONTACT_EMAIL}
     </a>
   );
+  // Le bouton n'apparaît que si le lien WhatsApp sans numéro est réglé : jamais de bouton qui mène nulle part.
+  const whatsapp = whatsappTarget(process.env.WHATSAPP_URL) ? (
+    <li>
+      <a href={WHATSAPP_PATH} rel="nofollow" className={linkClass}>
+        {contact.whatsapp}
+      </a>
+    </li>
+  ) : null;
   return (
     <Section id="contact" title={contact.title} intro={contact.intro}>
       <div className="grid gap-6 md:grid-cols-2">
@@ -31,6 +40,7 @@ export default function ContactSection({ content }: { content: HomeContent }) {
               </a>
             </li>
             <li>{email}</li>
+            {whatsapp}
           </ul>
         </div>
         <div id="contact-mission" className="scroll-mt-32 rounded-xl md:scroll-mt-24 border border-console-line bg-console-surface p-6">
@@ -43,6 +53,7 @@ export default function ContactSection({ content }: { content: HomeContent }) {
           </ul>
           <ul className="mt-6 flex flex-wrap gap-3">
             <li>{email}</li>
+            {whatsapp}
             <li>
               <a href={LINKEDIN_URL} className={linkClass}>
                 {contact.linkedin}

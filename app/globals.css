@@ -3,6 +3,16 @@
 @tailwind utilities;
 
 /* Barre de temps du schéma d'architecture animé : une étape se remplit de gauche à droite. */
+/* Bandeau des entreprises : deux copies identiques, on glisse d'une copie puis on recommence. */
+@keyframes clients-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 @keyframes flow-progress {
   from {
     transform: scaleX(0);

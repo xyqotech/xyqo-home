@@ -11,6 +11,7 @@ import Ecosystem from '@/components/portfolio/Ecosystem';
 import ExpertiseSection from '@/components/portfolio/ExpertiseSection';
 import CareerSection from '@/components/portfolio/CareerSection';
 import RecommendationsSection from '@/components/portfolio/RecommendationsSection';
+import OffersSection from '@/components/portfolio/OffersSection';
 import ContactSection from '@/components/portfolio/ContactSection';
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
@@ -61,6 +62,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <ExpertiseSection content={home} />
       <CareerSection content={home} />
       <RecommendationsSection content={home} locale={locale} />
+      <OffersSection content={home} />
       <ContactSection content={home} />
     </>
   );

@@ -14,6 +14,7 @@ export const homeFr: HomeContent = {
     tests: 'Tests',
     expertise: 'Expertise',
     career: 'Parcours',
+    offers: 'Offres',
     contact: 'Contact',
     menuLabel: 'Navigation principale',
     languageLabel: 'Langue',
@@ -225,8 +226,8 @@ export const homeFr: HomeContent = {
     site: {
       name: 'xyqo.ai (ce site)',
       coverage: {
-        unit: '7 specs de contenu : FR et EN identiques, aucune donnée personnelle, chiffres de cette matrice, des récits et des schémas recoupés',
-        e2e: '11 specs, sur ordinateur et sur Pixel 7',
+        unit: '8 specs : FR et EN identiques, aucune donnée personnelle, chiffres de cette matrice, des récits et des schémas recoupés, lien WhatsApp sans numéro',
+        e2e: '12 specs, sur ordinateur et sur Pixel 7',
         focus: 'axe WCAG 2.2 AA sur chaque page, en-têtes de sécurité et CSP, SEO, liens internes',
         ci: 'À chaque PR : lint, types, tests et Lighthouse CI (performance ≥ 90, le reste ≥ 95)',
       },
@@ -292,6 +293,11 @@ export const homeFr: HomeContent = {
   },
   career: {
     title: 'Parcours',
+    clients: {
+      title: 'Mes interventions',
+      pause: 'Pause',
+      play: 'Lecture',
+    },
     entries: [
       {
         period: "2025 — aujourd'hui",
@@ -377,6 +383,52 @@ export const homeFr: HomeContent = {
     intro: "Extraits de recommandations LinkedIn, dans leur langue d'origine.",
     seeAll: 'Voir toutes les recommandations sur LinkedIn',
   },
+  offers: {
+    title: 'Offres sur mesure',
+    intro: 'Chaque accompagnement part de votre contexte : votre équipe, votre produit, vos contraintes de livraison.',
+    items: [
+      {
+        title: 'Audit qualité',
+        text: 'Un état des lieux de vos tests, de votre CI et de votre production, pour savoir où sont les risques et par quoi commencer.',
+        deliverables: [
+          'Cartographie des risques et des tests existants',
+          "Plan d'action priorisé",
+          "Restitution à l'équipe et aux décideurs",
+        ],
+      },
+      {
+        title: 'Quality gates dans la CI',
+        text: "Des contrôles automatiques qui bloquent une mise en production à risque, avec des preuves lisibles par toute l'équipe.",
+        deliverables: [
+          'Tests automatisés branchés sur la CI (Playwright, Cypress, k6)',
+          'Seuils qui bloquent un déploiement à risque',
+          'Tableaux de bord et preuve de chaque livraison',
+        ],
+      },
+      {
+        title: "Garde-fous pour coder avec l'IA",
+        text: "La méthode Preuve d'abord appliquée à votre équipe : l'IA accélère, les tests et les preuves gardent la production.",
+        deliverables: [
+          'Règles de revue pour le code écrit par des agents',
+          'Tests qui protègent le comportement attendu',
+          "Accompagnement de l'équipe sur la méthode",
+        ],
+      },
+      {
+        title: 'Lead QA dans votre équipe',
+        text: 'Prendre le rôle de Lead QA ou de coach dans votre équipe, en mission ou en poste.',
+        deliverables: [
+          'Stratégie de test et gouvernance qualité',
+          'Montée en compétence des équipes',
+          'Indicateurs qualité suivis dans la durée',
+        ],
+      },
+    ],
+    deliverablesLabel: 'Ce que vous obtenez',
+    terms:
+      'Durée et tarif sur mesure : ils dépendent de votre cahier des charges, ou de la fiche de poste pour un recrutement.',
+    cta: 'Décrire votre besoin',
+  },
   contact: {
     title: 'Contact',
     intro: 'Deux façons de travailler ensemble.',
@@ -396,6 +448,7 @@ export const homeFr: HomeContent = {
     linkedin: 'Profil LinkedIn',
     cv: 'CV (PDF)',
     emailLabel: 'E-mail',
+    whatsapp: 'Écrire sur WhatsApp',
   },
   caseStudy: {
     back: '← Toutes les réalisations',

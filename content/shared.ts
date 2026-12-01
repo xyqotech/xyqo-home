@@ -1,4 +1,4 @@
-import type { Recommendation } from './types';
+import type { ClientLogo, Recommendation } from './types';
 
 export const SITE_URL = 'https://www.xyqo.ai';
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/diopbassirou/';
@@ -9,6 +9,25 @@ export const SITE_TESTS_URL = 'https://github.com/xyqotech/xyqo-home/tree/main/t
 export const SITE_CI_URL = 'https://github.com/xyqotech/xyqo-home/actions/workflows/ci.yml';
 export const CONTACT_EMAIL = 'support@xyqo.ai';
 export const CV_FR_PATH = '/cv/bassirou-diop-cv-fr.pdf';
+
+/**
+ * Entreprises du parcours, de la plus récente à la plus ancienne, pour le bandeau qui défile.
+ * Logos officiels (Wikimedia Commons et Wikipédia, 01/12/2026), nettoyés de tout script et affichés en blanc ;
+ * affichage autorisé par Bassirou le 01/12/2026.
+ */
+export const clientLogos: ClientLogo[] = [
+  { name: 'Believe', src: '/clients/believe.webp', ratio: 4.492, height: 26 },
+  { name: 'France Télévisions', src: '/clients/france-televisions.svg', ratio: 5.772, height: 24 },
+  { name: 'Leetchi', src: '/clients/leetchi.webp', ratio: 3.707, height: 28 },
+  { name: 'Publicis Sapient', src: '/clients/publicis-sapient.svg', ratio: 1.841, height: 40 },
+  { name: 'Sonepar', src: '/clients/sonepar.svg', ratio: 4.3, height: 32 },
+  { name: 'Kering', src: '/clients/kering.svg', ratio: 2.969, height: 34 },
+  { name: 'Chronopost', src: '/clients/chronopost.svg', ratio: 4.615, height: 26 },
+  { name: 'Orange', src: '/clients/orange.svg', ratio: 1, height: 40 },
+  { name: 'Enedis', src: '/clients/enedis.webp', ratio: 4.692, height: 24 },
+  { name: 'Renault', src: '/clients/renault.svg', ratio: 2.174, height: 36 },
+  { name: 'Crédit Agricole SA', src: '/clients/credit-agricole.svg', ratio: 4.548, height: 28 },
+];
 
 /** Extraits verbatim des recommandations LinkedIn (29/11/2026), dans leur langue d'origine. */
 export const recommendations: Recommendation[] = [

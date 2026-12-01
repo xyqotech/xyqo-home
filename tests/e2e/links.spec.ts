@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { projectSlugs } from '../../content/types';
 import { locales } from '../../lib/i18n';
+import { WHATSAPP_PATH } from '../../lib/whatsapp';
 
 const paths = locales.flatMap((locale) => [`/${locale}`, ...projectSlugs.map((slug) => `/${locale}/projects/${slug}`)]);
 
@@ -18,7 +19,8 @@ test('tous les liens internes répondent sans erreur', async ({ page, request },
   }
   expect(internal.size).toBeGreaterThan(10);
   for (const href of Array.from(internal)) {
-    const response = await request.get(href);
+    // /whatsapp sort du site vers wa.me : sa redirection est vérifiée dans contact.spec.ts, sans la suivre.
+    const response = await request.get(href, href === WHATSAPP_PATH ? { maxRedirects: 0 } : undefined);
     expect.soft(response.status(), href).toBeLessThan(400);
   }
 });

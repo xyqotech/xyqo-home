@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import { TEST_WHATSAPP_URL } from './tests/whatsapp-test-link';
 
 const PORT = 3100;
 const isCI = !!process.env.CI;
@@ -21,6 +22,8 @@ export default defineConfig({
     // En CI, on teste le build de production ; en local, le serveur de dev.
     command: isCI ? `npm run start -- -p ${PORT}` : `npm run dev -- -p ${PORT}`,
     url: `http://localhost:${PORT}/api/sample-contract`,
+    // La redirection /whatsapp lit ce lien à chaque requête ; le bouton, lui, le lit au build (voir ci.yml).
+    env: { WHATSAPP_URL: TEST_WHATSAPP_URL },
     reuseExistingServer: !isCI,
     timeout: 120_000,
   },
