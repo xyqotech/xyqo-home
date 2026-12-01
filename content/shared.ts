@@ -9,6 +9,12 @@ export const SITE_TESTS_URL = 'https://github.com/xyqotech/xyqo-home/tree/main/t
 export const SITE_CI_URL = 'https://github.com/xyqotech/xyqo-home/actions/workflows/ci.yml';
 export const CONTACT_EMAIL = 'bassirou@xyqo.ai';
 export const CV_FR_PATH = '/cv/bassirou-diop-cv-fr.pdf';
+/**
+ * Page publique de réservation « Échange de 30 min » (Google Agenda, Google Meet) : lun.–ven. 9 h–12 h et 14 h–18 h,
+ * heure de Paris, créée le 01/12/2026. Elle n'affiche aucune adresse e-mail.
+ */
+export const BOOKING_URL =
+  'https://calendar.google.com/calendar/appointments/schedules/AcZssZ066pRCmQj6fO2MiuGnF4giR-dv4nMDkn92is83b2igRjkSPrFbiOPUcu003OOapLa3sFTVLkOC';
 
 /**
  * Entreprises du parcours, de la plus récente à la plus ancienne, pour le bandeau qui défile.

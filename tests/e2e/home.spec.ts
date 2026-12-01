@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { getHome, getProjects } from '../../content';
-import { CONTACT_EMAIL, recommendations } from '../../content/shared';
+import { BOOKING_URL, CONTACT_EMAIL, recommendations } from '../../content/shared';
 import { locales } from '../../lib/i18n';
 
 for (const locale of locales) {
@@ -76,11 +76,10 @@ for (const locale of locales) {
         if (quote) await expect(card.locator('blockquote')).toHaveAttribute('lang', quote.lang);
         else await expect(card.locator('blockquote')).toHaveCount(0);
       }
-      const call = page.getByRole('link', { name: home.hero.ctaCall });
-      await expect(call).toHaveAttribute(
-        'href',
-        `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(home.hero.ctaCallSubject)}`,
-      );
+      const hero = page.locator('section[aria-labelledby="hero-title"]');
+      await expect(hero.getByRole('link', { name: home.hero.ctaCall })).toHaveAttribute('href', BOOKING_URL);
+      await expect(page.locator('#offers').getByRole('link', { name: home.hero.ctaCall })).toHaveAttribute('href', BOOKING_URL);
+      await expect(page.locator('#contact').getByRole('link', { name: home.hero.ctaCall })).toHaveCount(2);
     });
 
     test('expertise, parcours, recommandations et contact sont présents', async ({ page }) => {
