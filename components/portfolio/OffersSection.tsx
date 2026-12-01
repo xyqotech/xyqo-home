@@ -1,4 +1,5 @@
 import type { HomeContent } from '@/content/types';
+import { BOOKING_URL } from '@/content/shared';
 import { WHATSAPP_PATH, whatsappTarget } from '@/lib/whatsapp';
 import Section from './Section';
 
@@ -31,6 +32,11 @@ export default function OffersSection({ content }: { content: HomeContent }) {
           <li>
             <a href="#contact-mission" className={buttonClass}>
               {offers.cta}
+            </a>
+          </li>
+          <li>
+            <a href={BOOKING_URL} className={buttonClass}>
+              {content.hero.ctaCall}
             </a>
           </li>
           {whatsapp ? (

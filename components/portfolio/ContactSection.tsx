@@ -1,5 +1,5 @@
 import type { HomeContent } from '@/content/types';
-import { CONTACT_EMAIL, CV_FR_PATH, LINKEDIN_URL } from '@/content/shared';
+import { BOOKING_URL, CONTACT_EMAIL, CV_FR_PATH, LINKEDIN_URL } from '@/content/shared';
 import { WHATSAPP_PATH, whatsappTarget } from '@/lib/whatsapp';
 import Section from './Section';
 
@@ -13,6 +13,13 @@ export default function ContactSection({ content }: { content: HomeContent }) {
       <span className="sr-only">{contact.emailLabel} : </span>
       {CONTACT_EMAIL}
     </a>
+  );
+  const booking = (
+    <li>
+      <a href={BOOKING_URL} className={linkClass}>
+        {content.hero.ctaCall}
+      </a>
+    </li>
   );
   // Le bouton n'apparaît que si le lien WhatsApp sans numéro est réglé : jamais de bouton qui mène nulle part.
   const whatsapp = whatsappTarget(process.env.WHATSAPP_URL) ? (
@@ -40,6 +47,7 @@ export default function ContactSection({ content }: { content: HomeContent }) {
               </a>
             </li>
             <li>{email}</li>
+            {booking}
             {whatsapp}
           </ul>
         </div>
@@ -53,6 +61,7 @@ export default function ContactSection({ content }: { content: HomeContent }) {
           </ul>
           <ul className="mt-6 flex flex-wrap gap-3">
             <li>{email}</li>
+            {booking}
             {whatsapp}
             <li>
               <a href={LINKEDIN_URL} className={linkClass}>

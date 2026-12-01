@@ -41,8 +41,7 @@ export const homeEn: HomeContent = {
     metricsSourceLabel: 'Source:',
     ctaJob: 'Hiring?',
     ctaMission: 'Consulting?',
-    ctaCall: 'Ask for a 30-minute call',
-    ctaCallSubject: '30-minute call',
+    ctaCall: 'Book a 30-minute call',
   },
   missions: {
     title: 'Client engagements',

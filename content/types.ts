@@ -207,9 +207,8 @@ export interface HomeContent {
     metricsSourceLabel: string;
     ctaJob: string;
     ctaMission: string;
-    /** Demande d'échange par e-mail, en attendant un lien de prise de rendez-vous. */
+    /** Lien vers la page de réservation (Google Agenda), repris dans les offres et le contact. */
     ctaCall: string;
-    ctaCallSubject: string;
   };
   /** Missions clients chiffrées, juste sous les logos : la preuve avant la méthode. */
   missions: { title: string; intro: string; items: ClientMission[] };

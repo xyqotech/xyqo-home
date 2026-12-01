@@ -41,8 +41,7 @@ export const homeFr: HomeContent = {
     metricsSourceLabel: 'Source :',
     ctaJob: 'Un poste ?',
     ctaMission: 'Une mission ?',
-    ctaCall: 'Demander un échange de 30 min',
-    ctaCallSubject: 'Échange de 30 min',
+    ctaCall: 'Réserver un échange de 30 min',
   },
   missions: {
     title: 'Missions clients',

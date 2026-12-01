@@ -3,7 +3,7 @@ import path from 'node:path';
 import { test, expect } from '@playwright/test';
 import { homeFr } from '../../content/home.fr';
 import { homeEn } from '../../content/home.en';
-import { clientLogos } from '../../content/shared';
+import { BOOKING_URL, clientLogos } from '../../content/shared';
 import { WHATSAPP_PATH, whatsappTarget } from '../../lib/whatsapp';
 import robots from '../../app/robots';
 
@@ -78,4 +78,9 @@ test('offres : aucun prix ni aucune durée, tout part du cahier des charges ou d
   expect(homeFr.offers.terms).toMatch(/fiche de poste/);
   expect(homeEn.offers.terms).toMatch(/specifications/);
   expect(homeEn.offers.terms).toMatch(/job description/);
+});
+
+test('rendez-vous : une page de réservation Google Agenda publique, sans adresse e-mail dans le lien', () => {
+  expect(BOOKING_URL).toMatch(/^https:\/\/calendar\.google\.com\/calendar\/appointments\/schedules\/[\w-]+$/);
+  expect(BOOKING_URL).not.toMatch(/@|\/u\/\d/);
 });
