@@ -70,7 +70,10 @@ test('offres : aucun prix ni aucune durée, tout part du cahier des charges ou d
   for (const home of [homeFr, homeEn]) {
     expect(home.offers.items.length).toBeGreaterThanOrEqual(3);
     for (const offer of home.offers.items) expect(offer.deliverables.length, offer.title).toBeGreaterThanOrEqual(2);
-    expect(JSON.stringify(home.offers)).not.toMatch(
+    for (const offer of home.offers.teams.items) expect(offer.deliverables.length, offer.title).toBeGreaterThanOrEqual(2);
+    // « Déjà fait » raconte le passé (« en deux mois ») : la règle ne vaut que pour ce qui est proposé.
+    const proposed = { ...home.offers, teams: { ...home.offers.teams, proof: '' } };
+    expect(JSON.stringify(proposed)).not.toMatch(
       /€|\$|£|\bTJM\b|par jour|per day|\bjours?\b|\bdays?\b|\bsemaines?\b|\bweeks?\b|\bmois\b|\bmonths?\b/i,
     );
   }
@@ -83,4 +86,19 @@ test('offres : aucun prix ni aucune durée, tout part du cahier des charges ou d
 test('rendez-vous : une page de réservation Google Agenda publique, sans adresse e-mail dans le lien', () => {
   expect(BOOKING_URL).toMatch(/^https:\/\/calendar\.google\.com\/calendar\/appointments\/schedules\/[\w-]+$/);
   expect(BOOKING_URL).not.toMatch(/@|\/u\/\d/);
+});
+
+test("offres d'équipe : Playwright, IA et k6, et une preuve faite de faits déjà publiés", () => {
+  for (const home of [homeFr, homeEn]) {
+    const titles = home.offers.teams.items.map((offer) => offer.title).join(' ');
+    expect(titles).toMatch(/Playwright/);
+    expect(titles).toMatch(/k6/);
+    expect(home.offers.teams.items.length).toBe(3);
+    const published = JSON.stringify({ career: home.career, expertise: home.expertise });
+    for (const company of ['Sonepar', 'Believe', 'Leetchi']) {
+      expect(home.offers.teams.proof, company).toContain(company);
+      expect(published, company).toContain(company);
+    }
+    for (const n of home.offers.teams.proof.match(/\d{2,}/g) ?? []) expect(published, n).toContain(n);
+  }
 });

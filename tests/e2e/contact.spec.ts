@@ -40,8 +40,13 @@ for (const locale of locales) {
     test('offres sur mesure : les cartes, la règle du sur-mesure et le chemin vers le contact', async ({ page }) => {
       await page.goto(`/${locale}`);
       const offers = page.locator('#offers');
-      await expect(offers.getByRole('heading', { level: 3 })).toHaveText(home.offers.items.map((offer) => offer.title));
+      await expect(offers.getByRole('heading', { level: 3 })).toHaveText([home.offers.productTitle, home.offers.teams.title]);
+      await expect(offers.getByRole('heading', { level: 4 })).toHaveText(
+        [...home.offers.items, ...home.offers.teams.items].map((offer) => offer.title),
+      );
       await expect(offers).toContainText(home.offers.terms);
+      await expect(offers).toContainText(home.offers.teams.proof);
+      await expect(offers).toContainText(home.offers.teams.format);
       await expect(page.locator(`header a[href="/${locale}#offers"]`)).toHaveText(home.nav.offers);
       await offers.getByRole('link', { name: home.offers.cta }).click();
       await expect(page).toHaveURL(/#contact-mission$/);

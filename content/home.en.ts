@@ -425,6 +425,7 @@ export const homeEn: HomeContent = {
   offers: {
     title: 'Tailored offers',
     intro: 'Every engagement starts from your context: your team, your product, your delivery constraints.',
+    productTitle: 'For your product',
     items: [
       {
         title: 'Quality audit',
@@ -463,6 +464,44 @@ export const homeEn: HomeContent = {
         ],
       },
     ],
+    teams: {
+      title: 'For your teams and consultants',
+      intro: 'Companies and consulting firms: I upskill your teams on your own code, until they can carry on alone.',
+      items: [
+        {
+          title: 'Testing and shipping with AI agents',
+          text: 'Keep control of code written by agents: frame, specify, guard and prove, with the Proof First method.',
+          deliverables: [
+            'Hands-on workshops on your code',
+            "The method's guardrails, adapted to your CI",
+            'A team that can prove what it ships',
+          ],
+        },
+        {
+          title: 'Automation with Playwright',
+          text: 'From manual testers to automation engineers: Playwright in TypeScript, wired into your CI.',
+          deliverables: [
+            'A step-by-step path, from the first test to CI',
+            'Exercises on kalmqa-lab, then on your application',
+            'Code reviews and follow-up until the team is autonomous',
+          ],
+        },
+        {
+          title: 'Performance testing with k6',
+          text: 'Know whether your application holds the load before your customers do: k6 scenarios, thresholds in CI, results read in Grafana.',
+          deliverables: [
+            'Load scenarios on your critical journeys',
+            'Performance thresholds that block a risky deployment',
+            'A team that can read and explain the results',
+          ],
+        },
+      ],
+      proofLabel: 'Already done:',
+      proof:
+        '4 squads coached at Sonepar · a team upskilled on Playwright in two months at Believe · P95 latency cut threefold under load at Leetchi, with k6 and Grafana',
+      format:
+        'At companies or consulting firms, on site or remote, before or during an engagement. Duration and rate depend on the number of people and their starting level.',
+    },
     deliverablesLabel: 'What you get',
     terms: 'Duration and rate are tailored: they depend on your specifications, or on the job description for a hire.',
     cta: 'Describe your needs',

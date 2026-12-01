@@ -426,6 +426,7 @@ export const homeFr: HomeContent = {
   offers: {
     title: 'Offres sur mesure',
     intro: 'Chaque accompagnement part de votre contexte : votre équipe, votre produit, vos contraintes de livraison.',
+    productTitle: 'Pour votre produit',
     items: [
       {
         title: 'Audit qualité',
@@ -464,6 +465,44 @@ export const homeFr: HomeContent = {
         ],
       },
     ],
+    teams: {
+      title: 'Pour vos équipes et vos consultants',
+      intro: "Entreprises et ESN : je fais monter vos équipes en compétence sur votre propre code, jusqu'à ce qu'elles avancent seules.",
+      items: [
+        {
+          title: "Tester et livrer avec des agents d'IA",
+          text: "Garder la main sur le code écrit par des agents : cadrer, spécifier, garder et prouver, avec la méthode Preuve d'abord.",
+          deliverables: [
+            'Des ateliers pratiques sur votre code',
+            'Les garde-fous de la méthode, adaptés à votre CI',
+            "Une équipe capable de prouver ce qu'elle livre",
+          ],
+        },
+        {
+          title: 'Automatisation avec Playwright',
+          text: 'Des testeurs manuels aux automaticiens : Playwright en TypeScript, branché sur votre CI.',
+          deliverables: [
+            'Un parcours progressif, du premier test à la CI',
+            'Des exercices sur kalmqa-lab, puis sur votre application',
+            "Revue de code et suivi jusqu'à l'autonomie",
+          ],
+        },
+        {
+          title: 'Tests de performance avec k6',
+          text: 'Savoir si votre application tient la charge avant vos clients : scénarios k6, seuils dans la CI, résultats lus dans Grafana.',
+          deliverables: [
+            'Des scénarios de charge sur vos parcours critiques',
+            'Des seuils de performance qui bloquent un déploiement à risque',
+            'Une équipe qui sait lire et expliquer les résultats',
+          ],
+        },
+      ],
+      proofLabel: 'Déjà fait :',
+      proof:
+        '4 squads coachées chez Sonepar · une équipe montée en compétence sur Playwright en deux mois chez Believe · latence P95 divisée par 3 sous charge chez Leetchi, avec k6 et Grafana',
+      format:
+        'En entreprise ou en ESN, sur site ou à distance, avant ou pendant une mission. Durée et tarif selon le nombre de personnes et leur niveau de départ.',
+    },
     deliverablesLabel: 'Ce que vous obtenez',
     terms:
       'Durée et tarif sur mesure : ils dépendent de votre cahier des charges, ou de la fiche de poste pour un recrutement.',
