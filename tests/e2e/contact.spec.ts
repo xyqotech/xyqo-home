@@ -10,7 +10,7 @@ for (const locale of locales) {
   test.describe(`offres, logos et contact ${locale}`, () => {
     test('le bandeau montre chaque entreprise une fois aux lecteurs d’écran, et se met en pause', async ({ page }) => {
       await page.goto(`/${locale}`);
-      const band = page.locator('#career');
+      const band = page.locator('#clients');
       await expect(band.getByRole('heading', { name: home.career.clients.title })).toBeVisible();
       const read = band.locator('ul[aria-labelledby="clients-title"] img');
       await expect(read).toHaveCount(clientLogos.length);
@@ -30,7 +30,7 @@ for (const locale of locales) {
     test('mouvement réduit : rien ne défile, une seule liste, pas de bouton', async ({ page }) => {
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.goto(`/${locale}`);
-      const band = page.locator('#career');
+      const band = page.locator('#clients');
       await expect(band.locator('[data-track]')).toHaveCSS('animation-name', 'none');
       await expect(band.locator('ul[data-copy]')).toBeHidden();
       await expect(band.getByRole('button', { name: home.career.clients.pause })).toBeHidden();

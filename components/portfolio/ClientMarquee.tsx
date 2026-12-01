@@ -48,9 +48,9 @@ export default function ClientMarquee({
   return (
     <div className="mb-14">
       <div className="flex items-center justify-between gap-4">
-        <h3 id="clients-title" className="font-semibold">
+        <h2 id="clients-title" className="font-semibold">
           {labels.title}
-        </h3>
+        </h2>
         <button
           type="button"
           onClick={() => setPaused((value) => !value)}

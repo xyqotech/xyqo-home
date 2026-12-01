@@ -54,6 +54,19 @@ export interface ClientLogo {
   height: number;
 }
 
+/**
+ * Mission chez un client, racontée en trois temps : ce que j'ai fait, le résultat, la recommandation.
+ * Chiffres déjà publiés (CV, LinkedIn, parcours) ; la recommandation est reprise de `recommendations` par l'entreprise.
+ */
+export interface ClientMission {
+  company: string;
+  role: string;
+  period: string;
+  text: string;
+  result: string;
+  resultDetail: string;
+}
+
 export interface Offer {
   title: string;
   text: string;
@@ -172,6 +185,7 @@ export interface HomeContent {
   locale: Locale;
   meta: { title: string; description: string };
   nav: {
+    missions: string;
     projects: string;
     tests: string;
     expertise: string;
@@ -193,7 +207,12 @@ export interface HomeContent {
     metricsSourceLabel: string;
     ctaJob: string;
     ctaMission: string;
+    /** Demande d'échange par e-mail, en attendant un lien de prise de rendez-vous. */
+    ctaCall: string;
+    ctaCallSubject: string;
   };
+  /** Missions clients chiffrées, juste sous les logos : la preuve avant la méthode. */
+  missions: { title: string; intro: string; items: ClientMission[] };
   /** La méthode, animée juste sous l'en-tête : le même moteur que les schémas d'architecture. */
   method: { title: string; intro: string; labels: FlowLabels; flow: ArchitectureFlow };
   projectsSection: {

@@ -10,6 +10,7 @@ export const homeFr: HomeContent = {
       "Avec ou sans IA, je garantis ce qui part en production, et je le prouve. Lead QA, SDET et QA Architect à l'esprit DevOps : ma méthode, mes tests et cinq réalisations détaillées (QA360, SenBimo, Ytosign, kalmqa-lab, Contract Reader).",
   },
   nav: {
+    missions: 'Missions',
     projects: 'Réalisations',
     tests: 'Tests',
     expertise: 'Expertise',
@@ -40,6 +41,46 @@ export const homeFr: HomeContent = {
     metricsSourceLabel: 'Source :',
     ctaJob: 'Un poste ?',
     ctaMission: 'Une mission ?',
+    ctaCall: 'Demander un échange de 30 min',
+    ctaCallSubject: 'Échange de 30 min',
+  },
+  missions: {
+    title: 'Missions clients',
+    intro: "Ce que j'ai fait, ce que ça a changé, et ce qu'en disent mes clients. Les chiffres viennent de mon CV et de LinkedIn.",
+    items: [
+      {
+        company: 'France Télévisions',
+        role: 'QA Lead',
+        period: '2023 – 2025',
+        text: "Gouvernance qualité d'une plateforme OTT multicanale, suites Cypress et Playwright en CI/CD.",
+        result: '−40 %',
+        resultDetail: 'de régressions post-déploiement',
+      },
+      {
+        company: 'Leetchi',
+        role: 'Senior QA Automation',
+        period: '2022 – 2023',
+        text: 'Framework Cypress de plus de 1 000 tests E2E, stack k6 et Grafana.',
+        result: 'P95 ÷ 3',
+        resultDetail: 'latence divisée par 3 sous charge',
+      },
+      {
+        company: 'Kering',
+        role: 'Lead QA Middleware',
+        period: '2018 – 2020',
+        text: 'Automatisation de la passerelle Galassia (Selenium et Cucumber) sur un trafic Kafka de 150 millions de messages par jour.',
+        result: '−45 %',
+        resultDetail: 'de MTTR, aucune régression critique sur 12 mois de migration',
+      },
+      {
+        company: 'Believe',
+        role: 'Mission Playwright',
+        period: '2025 – 2026',
+        text: "Stack Playwright montée de zéro, intégrée à l'écosystème QA de l'équipe.",
+        result: '2 mois',
+        resultDetail: "pour faire monter l'équipe en compétence sur Playwright",
+      },
+    ],
   },
   method: {
     title: "Ma méthode : Preuve d'abord",
@@ -380,7 +421,7 @@ export const homeFr: HomeContent = {
   },
   recommendations: {
     title: 'Recommandations',
-    intro: "Extraits de recommandations LinkedIn, dans leur langue d'origine.",
+    intro: "D'autres extraits de recommandations LinkedIn, dans leur langue d'origine.",
     seeAll: 'Voir toutes les recommandations sur LinkedIn',
   },
   offers: {

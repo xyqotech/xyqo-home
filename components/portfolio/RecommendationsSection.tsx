@@ -6,10 +6,13 @@ import Section from './Section';
 
 export default function RecommendationsSection({ content, locale }: { content: HomeContent; locale: Locale }) {
   const section = content.recommendations;
+  // Les recommandations déjà citées dans une mission client ne sont pas répétées ici.
+  const inMissions = new Set(content.missions.items.map((mission) => mission.company));
+  const others = recommendations.filter((r) => !inMissions.has(r.company));
   return (
     <Section id="recommendations" title={section.title} intro={section.intro}>
       <ul className="grid gap-4 md:grid-cols-2">
-        {recommendations.map((r) => (
+        {others.map((r) => (
           <li key={r.name}>
             <figure className="h-full rounded-xl border border-console-line bg-console-surface p-6">
               <blockquote lang={r.lang} className="text-lg leading-relaxed">
