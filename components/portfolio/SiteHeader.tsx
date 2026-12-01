@@ -10,6 +10,7 @@ export default function SiteHeader({ locale, content }: { locale: Locale; conten
     { href: `/${locale}#tests`, label: nav.tests },
     { href: `/${locale}#expertise`, label: nav.expertise },
     { href: `/${locale}#career`, label: nav.career },
+    { href: `/${locale}#offers`, label: nav.offers },
     { href: `/${locale}#contact`, label: nav.contact },
   ];
   return (

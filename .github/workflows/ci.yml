@@ -15,6 +15,9 @@ concurrency:
 jobs:
   quality:
     name: Lint, types, tests, Lighthouse
+    env:
+      # Faux lien WhatsApp sans numéro (tests/whatsapp-test-link.ts) : le build affiche le bouton, les tests le suivent.
+      WHATSAPP_URL: https://wa.me/qr/XYQOTESTLIEN
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:

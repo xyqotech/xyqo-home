@@ -1,4 +1,6 @@
 import type { Group, HomeContent } from '@/content/types';
+import { clientLogos } from '@/content/shared';
+import ClientMarquee from './ClientMarquee';
 import Section from './Section';
 
 function GroupBlock({ group }: { group: Group }) {
@@ -18,6 +20,7 @@ export default function CareerSection({ content }: { content: HomeContent }) {
   const { career } = content;
   return (
     <Section id="career" title={career.title}>
+      <ClientMarquee logos={clientLogos} labels={career.clients} />
       <ol className="relative ml-1.5 border-l border-console-line">
         {career.entries.map((entry) => (
           <li key={`${entry.period}-${entry.org}`} className="pb-10 pl-6">
