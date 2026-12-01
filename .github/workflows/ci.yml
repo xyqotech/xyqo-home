@@ -44,4 +44,6 @@ jobs:
             playwright-report/
             test-results/
             .lighthouseci/
+          # Sans cette option, l'action ignore les dossiers cachés : le rapport Lighthouse (.lighthouseci) manquait.
+          include-hidden-files: true
           retention-days: 14
