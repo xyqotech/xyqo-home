@@ -259,7 +259,11 @@ export interface HomeContent {
   offers: {
     title: string;
     intro: string;
+    /** Ce que je fais pour le produit du client. */
+    productTitle: string;
     items: Offer[];
+    /** Ce que ses équipes apprennent à faire seules : montée en compétence pour les entreprises et les ESN. */
+    teams: { title: string; intro: string; items: Offer[]; proofLabel: string; proof: string; format: string };
     deliverablesLabel: string;
     terms: string;
     cta: string;
