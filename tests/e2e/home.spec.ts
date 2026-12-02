@@ -87,6 +87,17 @@ for (const locale of locales) {
       for (const id of ['expertise', 'career', 'recommendations', 'contact']) {
         await expect(page.locator(`#${id}`)).toBeVisible();
       }
+      // Un titre par pilier, plus celui du coach.
+      const pillars = home.expertise.pillars;
+      await expect(page.locator('#expertise h3')).toHaveCount(pillars.length + 1);
+      // Sur deux colonnes (768 px et plus), le dernier pilier (l'IA) prend toute la largeur ;
+      // sur mobile, une seule colonne : toutes les cartes ont déjà la même largeur.
+      const first = (await page.locator('#expertise li:has(> h3)').first().boundingBox())?.width ?? 0;
+      const last =
+        (await page.locator('#expertise li:has(> h3)', { hasText: pillars[pillars.length - 1].title }).boundingBox())
+          ?.width ?? 0;
+      if ((page.viewportSize()?.width ?? 0) >= 768) expect(last).toBeGreaterThan(first * 1.5);
+      else expect(Math.round(last)).toBe(Math.round(first));
       await expect(page.locator('#career ol > li')).toHaveCount(home.career.entries.length);
       // Les recommandations citées dans une mission client ne sont pas répétées plus bas.
       const companies = home.missions.items.map((mission) => mission.company);
