@@ -202,7 +202,7 @@ export const flowsFr: Record<ProjectSlug, ArchitectureFlow> = {
     text: {
       summary:
         "Architecture de Ytosign : l'expéditeur, le signataire et l'e-mail autour d'un seul serveur, qui garde les documents, le journal et le sceau.",
-      frame: 'Votre serveur · un seul processus Node',
+      frame: 'Le serveur de Ytosign · un seul processus Node',
       nodes: {
         expediteur: {
           title: 'Expéditeur',
@@ -243,7 +243,7 @@ export const flowsFr: Record<ProjectSlug, ArchitectureFlow> = {
         stockage: {
           title: 'Stockage',
           subtitle: 'PostgreSQL, disque',
-          role: 'Les données dans PostgreSQL, les documents sur le disque de votre serveur.',
+          role: 'Les données dans PostgreSQL, les documents sur le disque du serveur.',
           tested: 'Démarrage de la base et stockage des fichiers testés.',
         },
         journal: {
@@ -284,7 +284,7 @@ export const flowsFr: Record<ProjectSlug, ArchitectureFlow> = {
               detail: 'Une demande incomplète est refusée, avec la raison.',
             },
             {
-              text: "Le PDF reste sur votre serveur, et l'envoi entre dans un journal qu'on ne peut plus modifier.",
+              text: "Le PDF reste sur le serveur de Ytosign, et l'envoi entre dans un journal qu'on ne peut plus modifier.",
               detail: "Chaque événement porte l'empreinte du précédent.",
             },
             {
@@ -329,7 +329,7 @@ export const flowsFr: Record<ProjectSlug, ArchitectureFlow> = {
           states: ['Complet', 'Scellé', 'Envoyé à tous'],
           steps: [
             { token: 'PDF', text: 'Quand chacun a signé, la demande est terminée.', detail: 'Ordre séquentiel ou parallèle.' },
-            { text: 'Le PDF passe au scelleur.', detail: 'Le scellement se fait sur votre serveur.' },
+            { text: 'Le PDF passe au scelleur.', detail: 'Le scellement se fait sur le serveur de Ytosign.' },
             {
               text: 'Avant de sceller, il relit le journal : une chaîne rompue bloque tout.',
               detail: 'Le scellement est refusé si la chaîne est rompue.',
@@ -339,7 +339,7 @@ export const flowsFr: Record<ProjectSlug, ArchitectureFlow> = {
               detail: 'Sceau PKCS#7 ; un octet modifié est détecté.',
             },
             {
-              text: 'Le PDF final est rangé sur votre serveur, avec son empreinte.',
+              text: 'Le PDF final est rangé sur le serveur, avec son empreinte.',
               detail: "L'empreinte sert ensuite à la vérification.",
             },
             { token: 'PDF scellé', text: 'Chacun reçoit le PDF scellé par e-mail.', detail: 'Envoyé à tous les participants.' },

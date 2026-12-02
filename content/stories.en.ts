@@ -194,11 +194,11 @@ export const storiesEn: Partial<Record<ProjectSlug, ProjectStory>> = {
   },
   ytosign: {
     audience:
-      'Companies, small businesses and individuals who get documents signed and want to keep them on their own server.',
+      'Companies, small businesses and individuals who get documents signed and want solid evidence, without forcing their signers to create an account.',
     before:
-      'Online signature services require an account, a subscription and hosting your documents with a third party.',
+      'Online signature services often require signers to create an account and senders to pay a subscription, and their evidence is hard to check without them.',
     after:
-      'Ytosign installs on your own server as one Docker image. The signer gets a link and a code by email, signs on their phone, and everyone receives a sealed PDF that anyone can verify.',
+      'On ytosign.com, the signer gets a link and a code by email, signs on their phone, and everyone receives a sealed PDF that anyone can verify.',
     context:
       'SenBimo uses it to get its leases signed, and kalmqa-lab deploys and monitors it in production at ytosign.com.',
     steps: [
@@ -274,8 +274,9 @@ export const storiesEn: Partial<Record<ProjectSlug, ProjectStory>> = {
     cta: 'A critical journey to make reliable?',
     glossary: [
       {
-        term: 'Self-hosted',
-        definition: 'Installed on your own server rather than with a provider: your documents stay with you.',
+        term: 'Evidence file',
+        definition:
+          'Everything recorded around a signature (log, fingerprints, certificate): it proves who signed what, and when.',
       },
       {
         term: 'PKCS#7 seal',

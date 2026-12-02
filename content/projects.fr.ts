@@ -200,16 +200,16 @@ export const projectsFr: Record<ProjectSlug, Project> = {
     flow: flowsFr.ytosign,
     name: 'Ytosign',
     pitch:
-      "Signature électronique auto-hébergeable : les signataires n'ont besoin ni de compte ni d'application, juste d'un lien et d'un code reçu par e-mail.",
-    badge: { label: 'Licence Apache-2.0', tone: 'info' },
+      "Service de signature électronique en ligne : les signataires n'ont besoin ni de compte ni d'application, juste d'un lien et d'un code reçu par e-mail.",
+    badge: { label: 'Licence propriétaire', tone: 'info' },
     proof: 'Image Docker multi-architecture démarrée et vérifiée (/healthz) en CI avant chaque publication.',
     stack: ['Next.js 16', 'PostgreSQL 18', 'Drizzle ORM', 'Docker', 'Playwright'],
     period: 'Depuis octobre 2026',
-    role: 'Fondateur : conception, développement, tests et packaging',
-    repo: { visibility: 'private', license: 'Licence Apache-2.0' },
+    role: 'Fondateur : conception, développement, tests et mise en production',
+    repo: { visibility: 'private', license: 'Licence propriétaire' },
     links: [{ label: 'ytosign.com', href: 'https://ytosign.com' }],
     problem:
-      "Les services de signature en ligne imposent un compte, un abonnement et un hébergement chez un tiers. Ytosign s'installe chez soi en une image Docker et produit un dossier de preuve que chacun peut vérifier. Niveau visé : signature électronique simple avec dossier de preuve.",
+      "Les services de signature en ligne imposent souvent un compte au signataire et un abonnement. Sur Ytosign, un lien et un code reçu par e-mail suffisent, et chaque document signé s'accompagne d'un dossier de preuve que chacun peut vérifier. Niveau visé : signature électronique simple avec dossier de preuve.",
     features: [
       'Circuits de signature séquentiels ou parallèles : signataires, approbateurs, destinataires en copie ; relance, annulation, refus motivé',
       'Placement des champs sur le PDF, à la souris ou au clavier, pages pivotées comprises',
@@ -297,7 +297,7 @@ export const projectsFr: Record<ProjectSlug, Project> = {
     stack: ['Terraform', 'GCP', 'Docker Compose', 'Prometheus', 'Grafana', 'Playwright'],
     period: 'Depuis novembre 2026',
     role: 'Conception, provisionnement, supervision, tests et exploitation',
-    repo: { visibility: 'public', license: 'Licence non précisée', url: 'https://github.com/xyqotech/kalmqa-lab' },
+    repo: { visibility: 'public', license: 'Licence MIT', url: 'https://github.com/xyqotech/kalmqa-lab' },
     links: [
       { label: 'Code sur GitHub', href: 'https://github.com/xyqotech/kalmqa-lab' },
       { label: "ytosign.com, l'application supervisée", href: 'https://ytosign.com' },
