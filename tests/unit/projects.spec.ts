@@ -56,14 +56,16 @@ test('kalmqa-lab affiche sa licence MIT', () => {
   expect(projectsEn['kalmqa-lab'].repo.license).toBe('MIT license');
 });
 
-// Ytosign est un service en ligne au code fermé : ni licence libre, ni installation chez soi.
+// Ytosign est un service en ligne au code fermé : ni licence libre, ni installation chez soi, ni dépôt ouvert au public.
 test('Ytosign : licence propriétaire, jamais présenté comme auto-hébergeable', () => {
   expect(projectsFr.ytosign.repo.license).toBe('Licence propriétaire');
   expect(projectsEn.ytosign.repo.license).toBe('Proprietary license');
   for (const projects of both) {
     // Fiche, histoire et parcours compris.
     const text = JSON.stringify(projects.ytosign).toLowerCase();
-    expect(text).not.toMatch(/apache|auto-h[ée]berg|self-host|votre serveur|your server|chez (vous|soi)/);
+    expect(text).not.toMatch(
+      /apache|auto-h[ée]berg|self-host|votre serveur|your server|chez (vous|soi)|d[ée]p[ôo]t au public|repository public/,
+    );
   }
 });
 
