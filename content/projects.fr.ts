@@ -398,6 +398,16 @@ export const projectsFr: Record<ProjectSlug, Project> = {
         { label: 'Vérification', detail: 'supervision et tests de fumée' },
       ],
     },
+    video: {
+      src: '/projects/kalmqa-lab/video-fr.mp4',
+      poster: '/projects/kalmqa-lab/video-fr.webp',
+      width: 1920,
+      height: 1080,
+      seconds: 39,
+      description:
+        'Vidéo sans son, 39 secondes. Sur une copie jetable de la pile, la base de données est arrêtée : le tableau de bord de supervision passe au rouge et les alertes se déclenchent. Une fois la base relancée, le service est rétabli et les alertes se referment. La CI rejoue ce même scénario de panne à chaque push.',
+      note: 'Prises réelles, accélérées : le compteur affiche le temps réel.',
+    },
     media: [],
     nextSteps: [
       "Ajouter le journal d'accès du proxy",

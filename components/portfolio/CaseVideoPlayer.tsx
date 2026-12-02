@@ -20,7 +20,7 @@ export default function CaseVideoPlayer({
   playLabel: string;
   /** Durée et absence de son, ex. « 37 s, sans son ». */
   meta: string;
-  /** Légende commune : prises réelles, données fictives. */
+  /** Légende : celle de la vidéo si elle en a une, sinon la légende commune (prises réelles, données fictives). */
   note: string;
 }) {
   const [started, setStarted] = useState(false);

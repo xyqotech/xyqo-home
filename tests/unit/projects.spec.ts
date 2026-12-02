@@ -95,7 +95,9 @@ test('vidéos : une par langue, présentes dans public/ et de moins de 4 Mo', ()
   for (const [locale, projects] of [['fr', projectsFr], ['en', projectsEn]] as const) {
     for (const project of Object.values(projects)) {
       if (!project.video) continue;
-      const { src, poster, description } = project.video;
+      const { src, poster, description, seconds } = project.video;
+      // La durée annoncée sur le bouton est celle que dit le texte sous la vidéo.
+      expect(description, project.slug).toContain(locale === 'fr' ? `${seconds} secondes` : `${seconds} seconds`);
       expect(src, project.slug).toMatch(new RegExp(`-${locale}\\.mp4$`));
       expect(poster, project.slug).toMatch(new RegExp(`-${locale}\\.webp$`));
       expect(description.length, project.slug).toBeGreaterThan(80);
@@ -104,4 +106,7 @@ test('vidéos : une par langue, présentes dans public/ et de moins de 4 Mo', ()
     }
   }
   expect(projectsFr.ytosign.video).toBeDefined();
+  expect(projectsFr['kalmqa-lab'].video).toBeDefined();
+  // Les deux versions d'une même vidéo ont la même durée.
+  for (const slug of projectSlugs) expect(projectsFr[slug].video?.seconds, slug).toBe(projectsEn[slug].video?.seconds);
 });

@@ -393,6 +393,16 @@ export const projectsEn: Record<ProjectSlug, Project> = {
         { label: 'Check', detail: 'monitoring and smoke tests' },
       ],
     },
+    video: {
+      src: '/projects/kalmqa-lab/video-en.mp4',
+      poster: '/projects/kalmqa-lab/video-en.webp',
+      width: 1920,
+      height: 1080,
+      seconds: 39,
+      description:
+        'Silent video, 39 seconds. On a throwaway copy of the stack, the database is stopped: the monitoring dashboard turns red and the alerts fire. Once the database is restarted, the service is restored and the alerts clear. The CI replays the same outage scenario on every push.',
+      note: 'Real footage, sped up: the counter shows the real time.',
+    },
     media: [],
     nextSteps: [
       "Add the proxy's access log",
