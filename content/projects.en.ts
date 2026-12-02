@@ -79,6 +79,15 @@ export const projectsEn: Record<ProjectSlug, Project> = {
       '   tool:    playwright 1.57.0 (package.json)',
       '   sealed:  2 passed · 1 skipped · 0 failed — 3 tests sealed (playwright-json)',
     ],
+    video: {
+      src: '/projects/qa360/video-en.mp4',
+      poster: '/projects/qa360/video-en.webp',
+      width: 1920,
+      height: 1080,
+      seconds: 37,
+      description:
+        "Silent video, 37 seconds. It opens on a green CI, “42 passed”: but which tests ran? In a terminal, QA360 runs a small Playwright suite in which one test fails, then seals the list of tests into an Ed25519-signed proof. The failing test is deleted: the suite goes green again, but qa360 diff compares the two proofs and names the missing test, noting that it was failing. Finally, in QA360's verification page, opened offline, a proof whose verdict was rewritten from “fail” to “pass” is rejected as soon as it is dropped in, because its signature no longer matches. End screen: QA360, test results a third party can verify.",
+    },
     media: [],
     nextSteps: [
       'Re-enable linting in CI, paused while the ESLint configuration is fixed',
