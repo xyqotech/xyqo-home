@@ -22,6 +22,18 @@ test('le titre est exactement celui choisi, dans les deux langues', () => {
   expect(homeEn.hero.title).toBe(TITLE);
 });
 
+// Cinquième pilier ajouté le 02/12/2026. L'IA vient toujours en dernier, comme dans les repères de l'en-tête.
+test("l'orchestration d'IA est le dernier pilier, et l'intro annonce le bon nombre de piliers", () => {
+  const counts = { fr: ['Zéro', 'Un', 'Deux', 'Trois', 'Quatre', 'Cinq', 'Six'], en: ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'] };
+  const fr = homeFr.expertise.pillars;
+  const en = homeEn.expertise.pillars;
+  expect(fr).toHaveLength(5);
+  expect(fr[fr.length - 1].title).toBe("Orchestration d'IA");
+  expect(en[en.length - 1].title).toBe('AI orchestration');
+  expect(homeFr.expertise.intro.startsWith(`${counts.fr[fr.length]} piliers`)).toBe(true);
+  expect(homeEn.expertise.intro.startsWith(`${counts.en[en.length]} pillars`)).toBe(true);
+});
+
 test("4 chiffres clés dans l'en-tête, chacun avec une source", () => {
   for (const home of [homeFr, homeEn]) {
     expect(home.hero.metrics).toHaveLength(4);

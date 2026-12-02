@@ -283,7 +283,7 @@ export const homeEn: HomeContent = {
   },
   expertise: {
     title: 'What I bring',
-    intro: 'Four pillars, one standard: measurable quality, from design to production.',
+    intro: 'Five pillars, one standard: measurable quality, from design to production.',
     pillars: [
       {
         title: 'Quality strategy and governance',
@@ -319,6 +319,15 @@ export const homeEn: HomeContent = {
           'Kibana, Dynatrace',
           'Incident analysis and RCA',
           'Fault injection to validate alerting',
+        ],
+      },
+      {
+        title: 'AI orchestration',
+        items: [
+          'AI agents daily since January 2023: Claude Code, GPT, Gemini, Cursor, Windsurf, n8n',
+          'One task, one scope and clear instructions per agent',
+          'AI-written code goes through the same quality gates and the same review',
+          'When an agent gets it wrong, the failing test becomes its instruction',
         ],
       },
     ],

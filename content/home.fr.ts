@@ -283,7 +283,7 @@ export const homeFr: HomeContent = {
   },
   expertise: {
     title: "Ce que j'apporte",
-    intro: 'Quatre piliers, une même exigence : une qualité mesurable, de la conception à la production.',
+    intro: 'Cinq piliers, une même exigence : une qualité mesurable, de la conception à la production.',
     pillars: [
       {
         title: 'Stratégie et gouvernance qualité',
@@ -319,6 +319,15 @@ export const homeFr: HomeContent = {
           'Kibana, Dynatrace',
           "Analyse d'incidents et RCA",
           "Pannes provoquées pour valider l'alerte",
+        ],
+      },
+      {
+        title: "Orchestration d'IA",
+        items: [
+          "Agents d'IA au quotidien depuis janvier 2023 : Claude Code, GPT, Gemini, Cursor, Windsurf, n8n",
+          'Une tâche, un périmètre et des consignes par agent',
+          "Le code écrit par l'IA passe les mêmes quality gates et la même revue",
+          'Quand un agent se trompe, le test qui échoue devient sa consigne',
         ],
       },
     ],
