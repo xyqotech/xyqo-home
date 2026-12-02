@@ -24,6 +24,9 @@ for (const locale of locales) {
         await expect(page.locator('main')).toContainText(labels.codeOnRequest);
       } else {
         expect(hrefs).toContain(project.repo.url);
+        // Un dépôt public affiche aussi sa licence, sans « code présenté sur demande ».
+        await expect(page.locator('main')).toContainText(project.repo.license);
+        await expect(page.locator('main')).not.toContainText(labels.codeOnRequest);
       }
       if (project.slug === 'contract-reader') {
         expect(hrefs).not.toContain('/contract-reader');

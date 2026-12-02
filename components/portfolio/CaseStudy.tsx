@@ -61,11 +61,11 @@ export default function CaseStudy({
               ))}
             </ul>
           ) : null}
-          {project.repo.visibility === 'private' ? (
-            <p className="mt-3 text-sm text-console-muted">
-              {project.repo.license} · {labels.codeOnRequest}
-            </p>
-          ) : null}
+          <p className="mt-3 text-sm text-console-muted">
+            {project.repo.visibility === 'private'
+              ? `${project.repo.license} · ${labels.codeOnRequest}`
+              : project.repo.license}
+          </p>
         </div>
         {project.story ? (
           <a
