@@ -83,7 +83,7 @@ export default function CaseStudy({
           video={project.video}
           playLabel={labels.videoPlay}
           meta={`${project.video.seconds} s, ${labels.videoSilent}`}
-          note={labels.videoNote}
+          note={project.video.note ?? labels.videoNote}
         />
       ) : null}
 

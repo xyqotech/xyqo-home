@@ -98,6 +98,8 @@ export interface CaseVideo {
   seconds: number;
   /** Ce que montre la vidéo, affiché sous elle (WCAG 1.2.1 : alternative à une vidéo sans son). */
   description: string;
+  /** Légende propre à cette vidéo, à la place de la légende commune (« prises réelles, données fictives »). */
+  note?: string;
 }
 
 /** Une ligne de la matrice des tests : ce qui est réellement testé, couche par couche. */
