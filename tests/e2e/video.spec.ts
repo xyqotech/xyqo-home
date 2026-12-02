@@ -6,9 +6,10 @@ import { locales } from '../../lib/i18n';
 // Les vidéos des études de cas : jamais de lecture automatique (WCAG 2.2.2), rien de chargé avant le clic,
 // toujours la version de la langue de la page, et le texte qui la décrit juste dessous (WCAG 1.2.1).
 const avecVideo = projectSlugs.filter((slug) => getProject('fr', slug).video);
+const sansVideo = projectSlugs.filter((slug) => !getProject('fr', slug).video);
 
-test('les études de cas Ytosign et kalmqa-lab ont une vidéo', () => {
-  expect(avecVideo).toEqual(expect.arrayContaining(['ytosign', 'kalmqa-lab']));
+test('les études de cas Ytosign, kalmqa-lab et QA360 ont une vidéo', () => {
+  expect(avecVideo).toEqual(expect.arrayContaining(['ytosign', 'kalmqa-lab', 'qa360']));
 });
 
 for (const locale of locales) {
@@ -52,7 +53,10 @@ for (const locale of locales) {
 }
 
 test('seules les études de cas qui ont une vidéo affichent un lecteur', async ({ page }) => {
-  expect(getProject('fr', 'qa360').video).toBeUndefined();
-  await page.goto('/fr/projects/qa360');
-  await expect(page.getByRole('button', { name: new RegExp(`^${getHome('fr').caseStudy.videoPlay}`) })).toHaveCount(0);
+  expect(sansVideo.length).toBeGreaterThan(0);
+  const lire = new RegExp(`^${getHome('fr').caseStudy.videoPlay}`);
+  for (const slug of sansVideo) {
+    await page.goto(`/fr/projects/${slug}`);
+    await expect(page.getByRole('button', { name: lire }), slug).toHaveCount(0);
+  }
 });
