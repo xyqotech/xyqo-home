@@ -198,11 +198,11 @@ export const storiesFr: Partial<Record<ProjectSlug, ProjectStory>> = {
   },
   ytosign: {
     audience:
-      'Les entreprises, les PME et les particuliers qui font signer des documents et veulent les garder sur leur propre serveur.',
+      'Les entreprises, les PME et les particuliers qui font signer des documents et veulent une preuve solide, sans imposer de compte à leurs signataires.',
     before:
-      "Les services de signature en ligne imposent un compte, un abonnement et l'hébergement de vos documents chez un tiers.",
+      'Les services de signature en ligne imposent souvent un compte au signataire et un abonnement, et leur preuve se vérifie mal sans eux.',
     after:
-      "Ytosign s'installe chez vous en une image Docker. Le signataire reçoit un lien et un code par e-mail, signe sur son téléphone, et chacun reçoit un PDF scellé que tout le monde peut vérifier.",
+      'Sur ytosign.com, le signataire reçoit un lien et un code par e-mail, signe sur son téléphone, et chacun reçoit un PDF scellé que tout le monde peut vérifier.',
     context:
       "SenBimo l'utilise pour faire signer ses baux, et kalmqa-lab le déploie et le supervise en production sur ytosign.com.",
     steps: [
@@ -278,9 +278,9 @@ export const storiesFr: Partial<Record<ProjectSlug, ProjectStory>> = {
     cta: 'Un parcours critique à fiabiliser ?',
     glossary: [
       {
-        term: 'Auto-hébergé',
+        term: 'Dossier de preuve',
         definition:
-          'Installé sur votre propre serveur plutôt que chez un prestataire : vos documents restent chez vous.',
+          "Tout ce qui est consigné autour d'une signature (journal, empreintes, certificat) : il prouve qui a signé quoi, et quand.",
       },
       {
         term: 'Sceau PKCS#7',

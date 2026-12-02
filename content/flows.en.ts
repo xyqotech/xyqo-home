@@ -193,7 +193,7 @@ export const flowsEn: Record<ProjectSlug, ArchitectureFlow> = {
     text: {
       summary:
         "Ytosign's architecture: the sender, the signer and email around a single server that keeps the documents, the log and the seal.",
-      frame: 'Your server · a single Node process',
+      frame: 'The Ytosign server · a single Node process',
       nodes: {
         expediteur: {
           title: 'Sender',
@@ -234,7 +234,7 @@ export const flowsEn: Record<ProjectSlug, ArchitectureFlow> = {
         stockage: {
           title: 'Storage',
           subtitle: 'PostgreSQL, disk',
-          role: "Data in PostgreSQL, documents on your server's disk.",
+          role: "Data in PostgreSQL, documents on the server's disk.",
           tested: 'Database start-up and file storage tested.',
         },
         journal: {
@@ -275,7 +275,7 @@ export const flowsEn: Record<ProjectSlug, ArchitectureFlow> = {
               detail: 'An incomplete request is refused, with the reason.',
             },
             {
-              text: 'The PDF stays on your server, and the sending enters a log that can no longer be changed.',
+              text: 'The PDF stays on the Ytosign server, and the sending enters a log that can no longer be changed.',
               detail: 'Each event carries the fingerprint of the previous one.',
             },
             {
@@ -317,7 +317,7 @@ export const flowsEn: Record<ProjectSlug, ArchitectureFlow> = {
           states: ['Complete', 'Sealed', 'Sent to all'],
           steps: [
             { token: 'PDF', text: 'Once everyone has signed, the request is complete.', detail: 'Sequential or parallel order.' },
-            { text: 'The PDF goes to the sealer.', detail: 'Sealing happens on your server.' },
+            { text: 'The PDF goes to the sealer.', detail: 'Sealing happens on the Ytosign server.' },
             {
               text: 'Before sealing, it re-reads the log: a broken chain stops everything.',
               detail: 'Sealing is refused if the chain is broken.',
@@ -327,7 +327,7 @@ export const flowsEn: Record<ProjectSlug, ArchitectureFlow> = {
               detail: 'PKCS#7 seal; a changed byte is caught.',
             },
             {
-              text: 'The final PDF is stored on your server, with its fingerprint.',
+              text: 'The final PDF is stored on the server, with its fingerprint.',
               detail: 'The fingerprint is used later for verification.',
             },
             { token: 'Sealed PDF', text: 'Everyone receives the sealed PDF by email.', detail: 'Sent to all participants.' },
