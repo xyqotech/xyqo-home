@@ -285,7 +285,7 @@ export const projectsEn: Record<ProjectSlug, Project> = {
     nextSteps: [
       'Tag a first version (0.1.0 was released without a tag)',
       'Add a code coverage threshold in CI',
-      'Make the repository public',
+      'Test on Firefox and Safari too, then in CI',
     ],
   },
   'kalmqa-lab': {
@@ -395,8 +395,7 @@ export const projectsEn: Record<ProjectSlug, Project> = {
     },
     media: [],
     nextSteps: [
-      'A first Ytosign version upgrade through the script: the real production test of recreating a container',
-      "Add the proxy's access log, and a security scan of the image and dependencies in CI",
+      "Add the proxy's access log",
       'Rehearse a full restore on a fresh server',
     ],
   },

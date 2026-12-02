@@ -290,7 +290,7 @@ export const projectsFr: Record<ProjectSlug, Project> = {
     nextSteps: [
       'Poser un premier tag de version (la 0.1.0 est publiée sans tag)',
       'Ajouter un seuil de couverture de code en CI',
-      'Ouvrir le dépôt au public',
+      'Tester aussi sur Firefox et Safari, puis en CI',
     ],
   },
   'kalmqa-lab': {
@@ -400,8 +400,7 @@ export const projectsFr: Record<ProjectSlug, Project> = {
     },
     media: [],
     nextSteps: [
-      "Un premier changement de version de Ytosign par le script : le vrai essai, en production, de la recréation d'un conteneur",
-      "Ajouter le journal d'accès du proxy, et une analyse de sécurité de l'image et des dépendances en CI",
+      "Ajouter le journal d'accès du proxy",
       'Répéter une restauration complète à blanc, sur un serveur neuf',
     ],
   },
