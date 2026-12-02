@@ -83,6 +83,23 @@ export interface Media {
   href?: string;
 }
 
+/**
+ * Vidéo muette d'une étude de cas, montée à partir de vraies prises sur une instance jetable, avec des données fictives.
+ * Une version par langue. La page affiche l'image d'affiche et un bouton : le MP4 n'est chargé qu'au clic.
+ */
+export interface CaseVideo {
+  /** Sous public/, ex. /projects/ytosign/video-fr.mp4 */
+  src: string;
+  /** Image d'affiche WebP, même format que la vidéo. */
+  poster: string;
+  width: number;
+  height: number;
+  /** Durée en secondes entières, arrondie vers le bas comme l'affichent les lecteurs, annoncée sur le bouton. */
+  seconds: number;
+  /** Ce que montre la vidéo, affiché sous elle (WCAG 1.2.1 : alternative à une vidéo sans son). */
+  description: string;
+}
+
 /** Une ligne de la matrice des tests : ce qui est réellement testé, couche par couche. */
 export interface TestCoverage {
   unit: string;
@@ -299,6 +316,11 @@ export interface HomeContent {
     shotNote: string;
     /** Légende des captures d'une vraie page publique (shot.source = « public »). */
     shotNotePublic: string;
+    /** Vidéo de l'étude de cas : bouton de lecture, suivi de la durée (« Lire la vidéo, 37 s, sans son »). */
+    videoPlay: string;
+    videoSilent: string;
+    /** Légende sous la vidéo : prises réelles, données fictives. */
+    videoNote: string;
     decisions: string;
     demonstrates: string;
     forRecruiter: string;
@@ -471,6 +493,8 @@ export interface Project {
   /** Lecture rapide, avant la partie technique de l'étude de cas. */
   story?: ProjectStory;
   terminal?: string[];
+  /** Vidéo de présentation, en haut de l'étude de cas. */
+  video?: CaseVideo;
   media: Media[];
   nextSteps: string[];
 }

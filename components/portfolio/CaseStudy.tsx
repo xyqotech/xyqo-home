@@ -9,6 +9,7 @@ import CodeExcerpt from './CodeExcerpt';
 import MediaGallery from './MediaGallery';
 import CaseSection from './CaseSection';
 import StorySections from './StorySections';
+import CaseVideoPlayer from './CaseVideoPlayer';
 
 const listClass = 'list-inside list-disc space-y-2 text-console-muted';
 
@@ -76,6 +77,15 @@ export default function CaseStudy({
           </a>
         ) : null}
       </header>
+
+      {project.video ? (
+        <CaseVideoPlayer
+          video={project.video}
+          playLabel={labels.videoPlay}
+          meta={`${project.video.seconds} s, ${labels.videoSilent}`}
+          note={labels.videoNote}
+        />
+      ) : null}
 
       {project.story ? (
         <StorySections

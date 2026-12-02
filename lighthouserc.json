@@ -7,7 +7,8 @@
         "http://localhost:3200/fr",
         "http://localhost:3200/en",
         "http://localhost:3200/fr/projects/qa360",
-        "http://localhost:3200/en/projects/senbimo"
+        "http://localhost:3200/en/projects/senbimo",
+        "http://localhost:3200/fr/projects/ytosign"
       ],
       "numberOfRuns": 3,
       "settings": { "preset": "desktop" }
