@@ -1,4 +1,6 @@
 import { test, expect } from '@playwright/test';
+import { statSync } from 'node:fs';
+import { join } from 'node:path';
 import { projectsFr } from '../../content/projects.fr';
 import { projectsEn } from '../../content/projects.en';
 import { projectSlugs } from '../../content/types';
@@ -84,4 +86,20 @@ test('aucun numéro de téléphone ni e-mail personnel', () => {
 test('Contract Reader précise que seul son back-end est privé', () => {
   expect(projectsFr['contract-reader'].repo.license).toMatch(/back-end privé/i);
   expect(projectsEn['contract-reader'].repo.license).toMatch(/private back end/i);
+});
+
+// Une vidéo par langue, légère : la page reste rapide (Lighthouse ≥ 0,9) et le MP4 n'est chargé qu'au clic.
+test('vidéos : une par langue, présentes dans public/ et de moins de 4 Mo', () => {
+  for (const [locale, projects] of [['fr', projectsFr], ['en', projectsEn]] as const) {
+    for (const project of Object.values(projects)) {
+      if (!project.video) continue;
+      const { src, poster, description } = project.video;
+      expect(src, project.slug).toMatch(new RegExp(`-${locale}\\.mp4$`));
+      expect(poster, project.slug).toMatch(new RegExp(`-${locale}\\.webp$`));
+      expect(description.length, project.slug).toBeGreaterThan(80);
+      expect(statSync(join('public', src)).size, src).toBeLessThan(4 * 1024 * 1024);
+      expect(statSync(join('public', poster)).size, poster).toBeLessThan(150 * 1024);
+    }
+  }
+  expect(projectsFr.ytosign.video).toBeDefined();
 });

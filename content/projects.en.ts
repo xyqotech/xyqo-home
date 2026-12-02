@@ -264,6 +264,15 @@ export const projectsEn: Record<ProjectSlug, Project> = {
         { label: 'Release', detail: 'ghcr.io, by digest' },
       ],
     },
+    video: {
+      src: '/projects/ytosign/video-en.mp4',
+      poster: '/projects/ytosign/video-en.webp',
+      width: 1920,
+      height: 1080,
+      seconds: 36,
+      description:
+        'Silent video, 36 seconds. A request is prepared on a computer, then signed on a phone with a code received by email. The document is then checked online: intact, it is recognised; with a single byte changed, it is rejected.',
+    },
     media: [
       {
         src: '/projects/ytosign/accueil.png',

@@ -269,6 +269,15 @@ export const projectsFr: Record<ProjectSlug, Project> = {
         { label: 'Publication', detail: 'ghcr.io, par digest' },
       ],
     },
+    video: {
+      src: '/projects/ytosign/video-fr.mp4',
+      poster: '/projects/ytosign/video-fr.webp',
+      width: 1920,
+      height: 1080,
+      seconds: 36,
+      description:
+        'Vidéo sans son, 36 secondes. Un envoi est préparé sur ordinateur, puis signé sur téléphone avec un code reçu par e-mail. Le document est ensuite vérifié en ligne : intact, il est reconnu ; avec un seul octet modifié, il est rejeté.',
+    },
     media: [
       {
         src: '/projects/ytosign/accueil.png',

@@ -267,7 +267,7 @@ export const homeFr: HomeContent = {
       name: 'xyqo.ai (ce site)',
       coverage: {
         unit: '8 specs : FR et EN identiques, aucune donnée personnelle, chiffres de cette matrice, des récits et des schémas recoupés, lien WhatsApp sans numéro',
-        e2e: '12 specs, sur ordinateur et sur Pixel 7',
+        e2e: '13 specs, sur ordinateur et sur Pixel 7',
         focus: 'axe WCAG 2.2 AA sur chaque page, en-têtes de sécurité et CSP, SEO, liens internes',
         ci: 'À chaque PR : lint, types, tests et Lighthouse CI (performance ≥ 90, le reste ≥ 95)',
       },
@@ -555,6 +555,9 @@ export const homeFr: HomeContent = {
     step: 'Étape',
     shotNote: 'Capture réelle, données fictives. Cliquer pour agrandir.',
     shotNotePublic: "Capture réelle d'une page publique. Cliquer pour agrandir.",
+    videoPlay: 'Lire la vidéo',
+    videoSilent: 'sans son',
+    videoNote: 'Prises réelles du produit, données fictives.',
     decisions: 'Mes choix, et pourquoi',
     demonstrates: 'Ce que ça démontre',
     forRecruiter: 'Pour un recruteur',

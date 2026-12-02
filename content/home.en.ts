@@ -267,7 +267,7 @@ export const homeEn: HomeContent = {
       name: 'xyqo.ai (this site)',
       coverage: {
         unit: '8 specs: identical FR and EN, no personal data, the figures in this matrix, the stories and the diagrams cross-checked, a WhatsApp link without a number',
-        e2e: '12 specs, on desktop and Pixel 7',
+        e2e: '13 specs, on desktop and Pixel 7',
         focus: 'axe WCAG 2.2 AA on every page, security headers and CSP, SEO, internal links',
         ci: 'On every PR: lint, types, tests and Lighthouse CI (performance ≥ 90, the rest ≥ 95)',
       },
@@ -553,6 +553,9 @@ export const homeEn: HomeContent = {
     step: 'Step',
     shotNote: 'Real screenshot, fictional data. Click to enlarge.',
     shotNotePublic: 'Real screenshot of a public page. Click to enlarge.',
+    videoPlay: 'Play the video',
+    videoSilent: 'no sound',
+    videoNote: 'Real footage of the product, fictional data.',
     decisions: 'My choices, and why',
     demonstrates: 'What it shows',
     forRecruiter: 'For a recruiter',
