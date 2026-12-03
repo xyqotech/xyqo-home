@@ -8,8 +8,8 @@ import { locales } from '../../lib/i18n';
 const avecVideo = projectSlugs.filter((slug) => getProject('fr', slug).video);
 const sansVideo = projectSlugs.filter((slug) => !getProject('fr', slug).video);
 
-test('les études de cas Ytosign, kalmqa-lab et QA360 ont une vidéo', () => {
-  expect(avecVideo).toEqual(expect.arrayContaining(['ytosign', 'kalmqa-lab', 'qa360']));
+test('les études de cas Ytosign, kalmqa-lab, QA360 et SenBimo ont une vidéo', () => {
+  expect(avecVideo).toEqual(expect.arrayContaining(['ytosign', 'kalmqa-lab', 'qa360', 'senbimo']));
 });
 
 for (const locale of locales) {

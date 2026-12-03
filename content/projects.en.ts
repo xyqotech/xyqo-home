@@ -173,6 +173,15 @@ export const projectsEn: Record<ProjectSlug, Project> = {
         { label: 'Deploy', detail: 'senbimo.com, from main' },
       ],
     },
+    video: {
+      src: '/projects/senbimo/video-en.mp4',
+      poster: '/projects/senbimo/video-en.webp',
+      width: 1920,
+      height: 1080,
+      seconds: 39,
+      description:
+        "Silent video, 39 seconds. It opens on a message, “Send me a deposit via Wave and I'll hold the dates”: the first step of a scam. On SenBimo, a traveller writes to a host from her phone and gives her number: on screen, it stays hidden until a booking is confirmed. The host asks for a deposit via Wave: the message is not sent, and the screen explains that the stay is paid on arrival. In a terminal, the messaging end-to-end journey, replayed by CI on every pull request, checks these promises without JavaScript, including the original text kept in the database for disputes: 32 checks out of 32. End screen: SenBimo, senbimo.com, book a stay in Senegal with confidence. The SenBimo interface is in French.",
+    },
     media: [
       {
         src: '/projects/senbimo/video-poster.webp',
