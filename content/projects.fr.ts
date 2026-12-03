@@ -174,6 +174,15 @@ export const projectsFr: Record<ProjectSlug, Project> = {
         { label: 'Déploiement', detail: 'senbimo.com, depuis main' },
       ],
     },
+    video: {
+      src: '/projects/senbimo/video-fr.mp4',
+      poster: '/projects/senbimo/video-fr.webp',
+      width: 1920,
+      height: 1080,
+      seconds: 39,
+      description:
+        "Vidéo sans son, 39 secondes. Elle s'ouvre sur un message, « Envoyez-moi un acompte sur Wave et je bloque les dates » : le premier pas d'une arnaque. Sur SenBimo, une voyageuse écrit à un hôte depuis son téléphone et donne son numéro : à l'écran, il est masqué jusqu'à la confirmation d'une réservation. L'hôte demande un acompte sur Wave : le message n'est pas envoyé, et l'écran explique que le séjour se règle à l'arrivée. Dans un terminal, le parcours de bout en bout de la messagerie, rejoué par la CI à chaque pull request, vérifie ces promesses sans JavaScript, y compris le texte original gardé en base pour arbitrer : 32 vérifications sur 32. Écran de fin : SenBimo, senbimo.com, réserver au Sénégal en confiance.",
+    },
     media: [
       {
         src: '/projects/senbimo/video-poster.webp',

@@ -108,6 +108,7 @@ test('vidéos : une par langue, présentes dans public/ et de moins de 4 Mo', ()
   expect(projectsFr.ytosign.video).toBeDefined();
   expect(projectsFr['kalmqa-lab'].video).toBeDefined();
   expect(projectsFr.qa360.video).toBeDefined();
+  expect(projectsFr.senbimo.video).toBeDefined();
   // Les deux versions d'une même vidéo ont la même durée.
   for (const slug of projectSlugs) expect(projectsFr[slug].video?.seconds, slug).toBe(projectsEn[slug].video?.seconds);
 });
