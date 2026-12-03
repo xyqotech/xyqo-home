@@ -113,7 +113,7 @@ export const storiesFr: Partial<Record<ProjectSlug, ProjectStory>> = {
         text: "Il remplit un formulaire, sans créer de compte. L'équipe étudie le dossier et visite le bien.",
         shot: {
           ...shots.senbimo.confier,
-          alt: 'Le formulaire public « Confiez-nous votre bien », rempli par une propriétaire fictive, Awa Diallo, pour un F3 à Mermoz : aucun compte à créer.',
+          alt: 'Le formulaire public « Confiez-nous votre bien », rempli par une propriétaire fictive, Isabel Ferreira, pour un F3 à Mermoz : aucun compte à créer.',
         },
       },
       {
@@ -131,7 +131,7 @@ export const storiesFr: Partial<Record<ProjectSlug, ProjectStory>> = {
         text: 'Le bien est publié. Chaque candidature est notée, et le propriétaire choisit son locataire.',
         shot: {
           ...shots.senbimo.candidats,
-          alt: "Côté propriétaire, trois candidatures notées avec leurs pièces ; Awa Diallo s'apprête à retenir Moussa Sarr, et l'écran prévient que les autres dossiers seront refusés.",
+          alt: "Côté propriétaire, trois candidatures notées avec leurs pièces ; Isabel Ferreira s'apprête à retenir Elena Petrova, et l'écran prévient que les autres dossiers seront refusés.",
         },
       },
       {
@@ -140,7 +140,7 @@ export const storiesFr: Partial<Record<ProjectSlug, ProjectStory>> = {
         text: 'Ytosign recueille les signatures ; SenBimo récupère le PDF scellé, vérifie son empreinte et marque le bail comme signé.',
         shot: {
           ...shots.senbimo.bail,
-          alt: 'Côté propriétaire, le candidat retenu et le bail à la signature en ligne, une signature sur deux recueillie. Sur cette instance locale, Ytosign est remplacé par sa doublure de test.',
+          alt: 'Côté propriétaire, la candidate retenue, Elena Petrova, et le bail à la signature en ligne, une signature sur deux recueillie. Sur cette instance locale, Ytosign est remplacé par sa doublure de test.',
         },
       },
       {
@@ -212,7 +212,7 @@ export const storiesFr: Partial<Record<ProjectSlug, ProjectStory>> = {
         text: 'Déposer le PDF et ajouter les destinataires : signataires, approbateurs ou copies, à la suite ou en parallèle.',
         shot: {
           ...shots.ytosign.envoi,
-          alt: "Les destinataires d'un envoi fictif : Moussa Sarr signe en premier, Fatou Diop approuve ensuite, le service comptable reçoit une copie à la fin.",
+          alt: "Les destinataires d'un envoi fictif : David Klein signe en premier, Sofia Rossi approuve ensuite, le service comptable reçoit une copie à la fin.",
         },
       },
       {
@@ -221,7 +221,7 @@ export const storiesFr: Partial<Record<ProjectSlug, ProjectStory>> = {
         text: 'Poser les zones de signature sur le document, à la souris ou au clavier.',
         shot: {
           ...shots.ytosign.champs,
-          alt: 'Une case de signature posée pour Moussa Sarr sous la mention « Le client », à la dernière page du contrat.',
+          alt: 'Une case de signature posée pour David Klein sous la mention « Le client », à la dernière page du contrat.',
         },
       },
       {
@@ -230,7 +230,7 @@ export const storiesFr: Partial<Record<ProjectSlug, ProjectStory>> = {
         text: 'Il ouvre son lien personnel et confirme son e-mail avec un code à 6 chiffres : valable 10 minutes, 5 essais au maximum.',
         shot: {
           ...shots.ytosign.lien,
-          alt: 'Sur téléphone, la page ouverte depuis le lien personnel : qui envoie le document, son message, puis le contrat à lire.',
+          alt: 'Sur téléphone, la page que David Klein ouvre depuis son lien personnel : Claire Martin lui envoie le contrat, avec un message, puis le contrat à lire.',
         },
       },
       {

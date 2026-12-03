@@ -2,9 +2,10 @@ import type { StoryShot } from './types';
 
 /**
  * Les captures des étapes « Comment ça marche ». Ce sont de vrais écrans, pris sur des instances
- * locales et jetables, avec des données fictives (Atelier Teranga, Moussa Sarr, adresses en
- * example.com…), sauf celles marquées source: 'public' : de vraies pages publiques (GitHub
- * Actions du dépôt public de kalmqa-lab). Les scripts de capture restent hors du dépôt.
+ * locales et jetables, avec des données fictives aux noms internationaux (Atelier Lumen, Claire
+ * Martin, David Klein, Isabel Ferreira, adresses en exemple.test ou example.test…), sauf celles
+ * marquées source: 'public' : de vraies pages publiques (GitHub Actions du dépôt public de
+ * kalmqa-lab). Les scripts de capture restent hors du dépôt.
  *
  * Chemin et dimensions vivent ici, une seule fois ; le texte alternatif, traduit, vit dans
  * stories.fr.ts et stories.en.ts. Un test vérifie que chaque fichier existe et a ces dimensions.
@@ -30,10 +31,10 @@ export const shots = {
     },
   },
   senbimo: {
-    confier: { src: '/projects/senbimo/etapes/confier.webp', width: 1600, height: 967 },
-    mandat: { src: '/projects/senbimo/etapes/mandat.webp', width: 1560, height: 1165 },
+    confier: { src: '/projects/senbimo/etapes/confier.webp', width: 1600, height: 1250 },
+    mandat: { src: '/projects/senbimo/etapes/mandat.webp', width: 1560, height: 1202 },
     candidats: { src: '/projects/senbimo/etapes/candidats.webp', width: 1560, height: 1220 },
-    bail: { src: '/projects/senbimo/etapes/bail.webp', width: 1590, height: 1210 },
+    bail: { src: '/projects/senbimo/etapes/bail.webp', width: 1590, height: 1218 },
     loyers: { src: '/projects/senbimo/etapes/loyers.webp', width: 1510, height: 1230 },
   },
   'kalmqa-lab': {
@@ -51,7 +52,7 @@ export const shots = {
     champs: {
       src: '/projects/ytosign/etapes/champs.webp',
       width: 1600,
-      height: 779,
+      height: 524,
     },
     lien: {
       src: '/projects/ytosign/etapes/lien.webp',

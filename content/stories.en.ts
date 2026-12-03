@@ -109,7 +109,7 @@ export const storiesEn: Partial<Record<ProjectSlug, ProjectStory>> = {
         text: 'They fill in a form without creating an account. The team reviews the file and visits the property.',
         shot: {
           ...shots.senbimo.confier,
-          alt: 'The public “Entrust us with your property” form, filled in by a fictional owner, Awa Diallo, for a three-room flat in Mermoz: no account to create (interface in French).',
+          alt: 'The public “Entrust us with your property” form, filled in by a fictional owner, Isabel Ferreira, for a three-room flat in Mermoz: no account to create (interface in French).',
         },
       },
       {
@@ -127,7 +127,7 @@ export const storiesEn: Partial<Record<ProjectSlug, ProjectStory>> = {
         text: 'The property is published. Each application is scored, and the owner picks the tenant.',
         shot: {
           ...shots.senbimo.candidats,
-          alt: "On the owner's side, three scored applications with their documents; Awa Diallo is about to pick Moussa Sarr, and the screen warns that the other applications will be declined (interface in French).",
+          alt: "On the owner's side, three scored applications with their documents; Isabel Ferreira is about to pick Elena Petrova, and the screen warns that the other applications will be declined (interface in French).",
         },
       },
       {
@@ -136,7 +136,7 @@ export const storiesEn: Partial<Record<ProjectSlug, ProjectStory>> = {
         text: 'Ytosign collects the signatures; SenBimo downloads the sealed PDF, checks its fingerprint and marks the lease as signed.',
         shot: {
           ...shots.senbimo.bail,
-          alt: "On the owner's side, the chosen applicant and the lease out for online signing, one signature out of two collected. On this local instance, Ytosign is replaced by its test double (interface in French).",
+          alt: "On the owner's side, the chosen applicant, Elena Petrova, and the lease out for online signing, one signature out of two collected. On this local instance, Ytosign is replaced by its test double (interface in French).",
         },
       },
       {
@@ -208,7 +208,7 @@ export const storiesEn: Partial<Record<ProjectSlug, ProjectStory>> = {
         text: 'Upload the PDF and add the recipients: signers, approvers or people in copy, one after another or in parallel.',
         shot: {
           ...shots.ytosign.envoi,
-          alt: 'The recipients of a fictional request: Moussa Sarr signs first, Fatou Diop approves next, the accounting team gets a copy at the end (interface in French).',
+          alt: 'The recipients of a fictional request: David Klein signs first, Sofia Rossi approves next, the accounting team gets a copy at the end (interface in French).',
         },
       },
       {
@@ -217,7 +217,7 @@ export const storiesEn: Partial<Record<ProjectSlug, ProjectStory>> = {
         text: 'Put the signature boxes on the document, with the mouse or the keyboard.',
         shot: {
           ...shots.ytosign.champs,
-          alt: 'A signature box placed for Moussa Sarr under the “client” line, on the last page of the contract (interface in French).',
+          alt: 'A signature box placed for David Klein under the “client” line, on the last page of the contract (interface in French).',
         },
       },
       {
@@ -226,7 +226,7 @@ export const storiesEn: Partial<Record<ProjectSlug, ProjectStory>> = {
         text: 'They open their personal link and confirm their email with a 6-digit code: valid for 10 minutes, 5 attempts at most.',
         shot: {
           ...shots.ytosign.lien,
-          alt: 'On a phone, the page opened from the personal link: who sends the document, their message, then the contract to read (interface in French).',
+          alt: 'On a phone, the page David Klein opens from his personal link: Claire Martin sends him the contract, with a message, then the contract to read (interface in French).',
         },
       },
       {
