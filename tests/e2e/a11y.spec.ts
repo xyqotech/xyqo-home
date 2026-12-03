@@ -1,9 +1,14 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { offerPageSlugs } from '../../content';
 import { projectSlugs } from '../../content/types';
 import { locales } from '../../lib/i18n';
 
-const paths = locales.flatMap((locale) => [`/${locale}`, ...projectSlugs.map((slug) => `/${locale}/projects/${slug}`)]);
+const paths = locales.flatMap((locale) => [
+  `/${locale}`,
+  ...projectSlugs.map((slug) => `/${locale}/projects/${slug}`),
+  ...offerPageSlugs().map((slug) => `/${locale}/offers/${slug}`),
+]);
 
 for (const path of paths) {
   test(`axe ${path} : aucune violation grave`, async ({ page }) => {

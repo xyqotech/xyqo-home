@@ -9,7 +9,9 @@
         "http://localhost:3200/fr/projects/qa360",
         "http://localhost:3200/en/projects/senbimo",
         "http://localhost:3200/fr/projects/ytosign",
-        "http://localhost:3200/fr/projects/kalmqa-lab"
+        "http://localhost:3200/fr/projects/kalmqa-lab",
+        "http://localhost:3200/fr/offers/quality-audit",
+        "http://localhost:3200/en/offers/k6-training"
       ],
       "numberOfRuns": 3,
       "settings": { "preset": "desktop" }

@@ -1,35 +1,9 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import type { Locale } from '@/lib/i18n';
-import type { HomeContent, ProjectStory, StoryShot } from '@/content/types';
+import type { HomeContent, ProjectStory } from '@/content/types';
 import CaseSection from './CaseSection';
-import StoryIcon from './StoryIcon';
-
-/** La capture d'une étape, sous son texte ; un clic l'ouvre en taille réelle. */
-function StepShot({ shot, labels }: { shot: StoryShot; labels: HomeContent['caseStudy'] }) {
-  const note = shot.source === 'public' ? labels.shotNotePublic : labels.shotNote;
-  // Une capture de téléphone (bien plus haute que large) garde la largeur d'un téléphone.
-  const portrait = shot.height > shot.width * 1.6;
-  return (
-    <figure className={portrait ? 'mt-4 max-w-[15rem]' : 'mt-4'}>
-      <a
-        href={shot.src}
-        className="block overflow-hidden rounded-lg border border-console-line transition-colors hover:border-console-accent"
-      >
-        <Image
-          src={shot.src}
-          alt={shot.alt}
-          width={shot.width}
-          height={shot.height}
-          sizes={portrait ? '240px' : '(min-width: 896px) 780px, 100vw'}
-          className="h-auto w-full"
-        />
-      </a>
-      <figcaption className="mt-2 text-xs text-console-muted">{note}</figcaption>
-    </figure>
-  );
-}
+import StepList from './StepList';
 
 /** Lecture rapide d'une réalisation : en bref, étapes, choix, ce que ça démontre, lexique. */
 export default function StorySections({
@@ -68,21 +42,7 @@ export default function StorySections({
       </CaseSection>
 
       <CaseSection id="how-it-works" title={labels.howItWorks}>
-        <ol className="ml-5 space-y-8 border-l border-console-line pl-8">
-          {story.steps.map((step, index) => (
-            <li key={step.title} className="relative">
-              <span className="absolute -left-[3.25rem] top-0 flex h-10 w-10 items-center justify-center rounded-full border border-console-accent/60 bg-console-bg text-console-accent">
-                <StoryIcon name={step.icon} className="h-5 w-5" />
-              </span>
-              <p aria-hidden="true" className="font-code text-xs text-console-accent">
-                {labels.step} {index + 1}
-              </p>
-              <h3 className="mt-1 font-semibold">{step.title}</h3>
-              <p className="mt-1 leading-relaxed text-console-muted">{step.text}</p>
-              {step.shot && <StepShot shot={step.shot} labels={labels} />}
-            </li>
-          ))}
-        </ol>
+        <StepList steps={story.steps} labels={labels} />
         {media}
       </CaseSection>
 
