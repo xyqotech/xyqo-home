@@ -3,6 +3,21 @@ import type { Locale } from '../lib/i18n';
 export const projectSlugs = ['qa360', 'senbimo', 'ytosign', 'kalmqa-lab', 'contract-reader'] as const;
 export type ProjectSlug = (typeof projectSlugs)[number];
 
+/**
+ * Les offres, dans l'ordre de l'accueil : d'abord pour le produit du client, puis pour ses équipes.
+ * Le même identifiant, en anglais, dans les deux langues : /fr/offers/quality-audit et /en/offers/quality-audit.
+ */
+export const offerSlugs = [
+  'quality-audit',
+  'quality-gates',
+  'ai-guardrails',
+  'lead-qa',
+  'ai-agents-training',
+  'playwright-training',
+  'k6-training',
+] as const;
+export type OfferSlug = (typeof offerSlugs)[number];
+
 /** pass = en production / public, info = licence, warn = en pause. */
 export type Tone = 'pass' | 'info' | 'warn';
 
@@ -68,9 +83,54 @@ export interface ClientMission {
 }
 
 export interface Offer {
+  /** La page de l'offre, /<langue>/offers/<slug>, quand elle existe (voir content/offers.<langue>.ts). */
+  slug: OfferSlug;
   title: string;
   text: string;
   deliverables: string[];
+}
+
+/** Un livrable d'une offre : le titre est celui de la carte de l'accueil, le texte dit sa forme concrète. */
+export interface OfferDeliverable {
+  title: string;
+  text: string;
+}
+
+/** Une preuve déjà publiée sur le site (une mission, une étude de cas), avec le lien qui la montre. */
+export interface OfferProof {
+  title: string;
+  text: string;
+  /** Lien interne, sans la langue : « #missions » (accueil) ou « /projects/qa360 ». */
+  href: string;
+}
+
+/**
+ * Page d'une offre : le gabarit des études de cas, sans la partie technique.
+ * Le titre, l'accroche et la liste des livrables viennent de la carte de l'accueil (content/home.<langue>.ts) :
+ * une seule source pour la carte et la page. Jamais de prix ni de durée.
+ */
+export interface OfferPage {
+  /** Pour qui : repère de l'en-tête et première carte « En bref ». */
+  audience: string;
+  /** Format : en mission, sur site ou à distance… */
+  format: string;
+  /** La situation du client aujourd'hui. */
+  before: string;
+  /** Ce que l'offre change. */
+  after: string;
+  /** Le déroulé, avec les mêmes pictogrammes que la vidéo. */
+  steps: StoryStep[];
+  /** Un par livrable de la carte, dans le même ordre. */
+  deliverables: OfferDeliverable[];
+  tools: string[];
+  /** Déjà fait : seulement des faits et des chiffres que le site publie déjà. */
+  proof: OfferProof[];
+  /** Ce qu'il faut côté client pour démarrer. */
+  prerequisites: string[];
+  /** Remplace la phrase commune sur la durée et le tarif : seul le Lead QA parle aussi de recrutement. */
+  terms?: string;
+  /** Vidéo commerciale muette, composée (pas de prise réelle) : sa légende le dit. */
+  video?: CaseVideo;
 }
 
 export interface Media {
@@ -144,6 +204,22 @@ export const storyIcons = [
   'monitor',
   'alert',
   'backup',
+  'target',
+  'scan',
+  'map',
+  'presentation',
+  'route',
+  'code',
+  'eye',
+  'rules',
+  'compass',
+  'graduation',
+  'chart',
+  'checklist',
+  'demo',
+  'lab',
+  'merge',
+  'gauge',
 ] as const;
 export type StoryIcon = (typeof storyIcons)[number];
 
@@ -284,8 +360,34 @@ export interface HomeContent {
     /** Ce que ses équipes apprennent à faire seules : montée en compétence pour les entreprises et les ESN. */
     teams: { title: string; intro: string; items: Offer[]; proofLabel: string; proof: string; format: string };
     deliverablesLabel: string;
+    /** Repère visuel en bas d'une carte qui a sa page (masqué aux lecteurs d'écran : le lien est le titre). */
+    more: string;
     terms: string;
     cta: string;
+  };
+  /** Libellés d'une page d'offre (/<langue>/offers/<slug>). */
+  offerPage: {
+    back: string;
+    audience: string;
+    format: string;
+    overview: string;
+    before: string;
+    after: string;
+    steps: string;
+    step: string;
+    deliverables: string;
+    tools: string;
+    proof: string;
+    prerequisites: string;
+    /** Durée et tarif, sous « De votre côté » ; sans le recrutement, propre au Lead QA. */
+    terms: string;
+    /** Légende sous la vidéo : une mise en scène, pas une prise réelle. */
+    videoNote: string;
+    offerNav: string;
+    previous: string;
+    next: string;
+    ctaTitle: string;
+    ctaText: string;
   };
   contact: {
     title: string;

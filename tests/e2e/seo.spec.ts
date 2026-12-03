@@ -1,4 +1,6 @@
 import { test, expect } from '@playwright/test';
+import { getOffer, offerPageSlugs } from '../../content';
+import { projectSlugs } from '../../content/types';
 
 test.beforeEach(({}, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'contrôles HTTP : une seule exécution suffit');
@@ -38,12 +40,33 @@ test("l'image de partage est une PNG", async ({ request }) => {
   expect(response.headers()['content-type']).toContain('image/png');
 });
 
-test('sitemap : 12 URL (2 accueils + 10 études de cas)', async ({ request }) => {
+test("page d'offre FR : canonical, hreflang vers l'équivalent EN, titre et Open Graph", async ({ page }) => {
+  const slug = offerPageSlugs()[0];
+  const offre = slug ? getOffer('fr', slug) : undefined;
+  expect(offre).toBeDefined();
+  if (!slug || !offre) return;
+  await page.goto(`/fr/offers/${slug}`);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://www.xyqo.ai/fr/offers/${slug}`);
+  await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute(
+    'href',
+    `https://www.xyqo.ai/en/offers/${slug}`,
+  );
+  await expect(page).toHaveTitle(`${offre.card.title} · Bassirou Diop`);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', offre.card.text);
+  await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', 'fr_FR');
+});
+
+test('sitemap : les accueils, les études de cas et les pages d\'offres, dans les deux langues', async ({ request }) => {
   const response = await request.get('/sitemap.xml');
   expect(response.status()).toBe(200);
   const body = await response.text();
-  expect(body.match(/<loc>/g)?.length).toBe(12);
+  // 2 langues × (accueil + études de cas + offres qui ont leur page).
+  expect(body.match(/<loc>/g)?.length).toBe(2 * (1 + projectSlugs.length + offerPageSlugs().length));
   expect(body).toContain('https://www.xyqo.ai/en/projects/kalmqa-lab');
+  for (const slug of offerPageSlugs()) {
+    expect(body).toContain(`https://www.xyqo.ai/fr/offers/${slug}`);
+    expect(body).toContain(`https://www.xyqo.ai/en/offers/${slug}`);
+  }
 });
 
 test('robots.txt annonce le sitemap et ferme /api/', async ({ request }) => {

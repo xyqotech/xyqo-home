@@ -266,8 +266,8 @@ export const homeEn: HomeContent = {
     site: {
       name: 'xyqo.ai (this site)',
       coverage: {
-        unit: '8 specs: identical FR and EN, no personal data, the figures in this matrix, the stories and the diagrams cross-checked, a WhatsApp link without a number',
-        e2e: '13 specs, on desktop and Pixel 7',
+        unit: '9 specs: identical FR and EN, no personal data, the figures in this matrix, the stories, the diagrams and the offer pages cross-checked, a WhatsApp link without a number',
+        e2e: '14 specs, on desktop and Pixel 7',
         focus: 'axe WCAG 2.2 AA on every page, security headers and CSP, SEO, internal links',
         ci: 'On every PR: lint, types, tests and Lighthouse CI (performance ≥ 90, the rest ≥ 95)',
       },
@@ -437,6 +437,7 @@ export const homeEn: HomeContent = {
     productTitle: 'For your product',
     items: [
       {
+        slug: 'quality-audit',
         title: 'Quality audit',
         text: 'A review of your tests, your CI and your production, to see where the risks are and where to start.',
         deliverables: [
@@ -446,6 +447,7 @@ export const homeEn: HomeContent = {
         ],
       },
       {
+        slug: 'quality-gates',
         title: 'Quality gates in CI',
         text: 'Automated checks that block a risky release, with evidence the whole team can read.',
         deliverables: [
@@ -455,6 +457,7 @@ export const homeEn: HomeContent = {
         ],
       },
       {
+        slug: 'ai-guardrails',
         title: 'Guardrails for coding with AI',
         text: 'The Proof First method applied to your team: AI speeds things up, tests and evidence protect production.',
         deliverables: [
@@ -464,6 +467,7 @@ export const homeEn: HomeContent = {
         ],
       },
       {
+        slug: 'lead-qa',
         title: 'Lead QA on your team',
         text: 'Taking the Lead QA or coach role in your team, as a contractor or an employee.',
         deliverables: [
@@ -478,6 +482,7 @@ export const homeEn: HomeContent = {
       intro: 'Companies and consulting firms: I upskill your teams on your own code, until they can carry on alone.',
       items: [
         {
+          slug: 'ai-agents-training',
           title: 'Testing and shipping with AI agents',
           text: 'Keep control of code written by agents: frame, specify, guard and prove, with the Proof First method.',
           deliverables: [
@@ -487,6 +492,7 @@ export const homeEn: HomeContent = {
           ],
         },
         {
+          slug: 'playwright-training',
           title: 'Automation with Playwright',
           text: 'From manual testers to automation engineers: Playwright in TypeScript, wired into your CI.',
           deliverables: [
@@ -496,6 +502,7 @@ export const homeEn: HomeContent = {
           ],
         },
         {
+          slug: 'k6-training',
           title: 'Performance testing with k6',
           text: 'Know whether your application holds the load before your customers do: k6 scenarios, thresholds in CI, results read in Grafana.',
           deliverables: [
@@ -512,8 +519,30 @@ export const homeEn: HomeContent = {
         'At companies or consulting firms, on site or remote, before or during an engagement. Duration and rate depend on the number of people and their starting level.',
     },
     deliverablesLabel: 'What you get',
+    more: 'See the offer',
     terms: 'Duration and rate are tailored: they depend on your specifications, or on the job description for a hire.',
     cta: 'Describe your needs',
+  },
+  offerPage: {
+    back: '← All offers',
+    audience: "Who it's for",
+    format: 'Format',
+    overview: 'At a glance',
+    before: 'Today',
+    after: 'With this offer',
+    steps: 'How it runs',
+    step: 'Step',
+    deliverables: 'What you get',
+    tools: 'Tools',
+    proof: 'Already done',
+    prerequisites: 'On your side',
+    terms: 'Duration and rate are tailored: they depend on your specifications.',
+    videoNote: 'Staged: fictional interface and data.',
+    offerNav: 'Other offers',
+    previous: 'Previous offer',
+    next: 'Next offer',
+    ctaTitle: "Let's talk about your context",
+    ctaText: 'Describe your needs, or book a 30-minute call: I will tell you where to start.',
   },
   contact: {
     title: 'Contact',

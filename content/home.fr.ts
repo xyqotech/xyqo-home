@@ -266,8 +266,8 @@ export const homeFr: HomeContent = {
     site: {
       name: 'xyqo.ai (ce site)',
       coverage: {
-        unit: '8 specs : FR et EN identiques, aucune donnée personnelle, chiffres de cette matrice, des récits et des schémas recoupés, lien WhatsApp sans numéro',
-        e2e: '13 specs, sur ordinateur et sur Pixel 7',
+        unit: "9 specs : FR et EN identiques, aucune donnée personnelle, chiffres de cette matrice, des récits, des schémas et des pages d'offres recoupés, lien WhatsApp sans numéro",
+        e2e: '14 specs, sur ordinateur et sur Pixel 7',
         focus: 'axe WCAG 2.2 AA sur chaque page, en-têtes de sécurité et CSP, SEO, liens internes',
         ci: 'À chaque PR : lint, types, tests et Lighthouse CI (performance ≥ 90, le reste ≥ 95)',
       },
@@ -438,6 +438,7 @@ export const homeFr: HomeContent = {
     productTitle: 'Pour votre produit',
     items: [
       {
+        slug: 'quality-audit',
         title: 'Audit qualité',
         text: 'Un état des lieux de vos tests, de votre CI et de votre production, pour savoir où sont les risques et par quoi commencer.',
         deliverables: [
@@ -447,6 +448,7 @@ export const homeFr: HomeContent = {
         ],
       },
       {
+        slug: 'quality-gates',
         title: 'Quality gates dans la CI',
         text: "Des contrôles automatiques qui bloquent une mise en production à risque, avec des preuves lisibles par toute l'équipe.",
         deliverables: [
@@ -456,6 +458,7 @@ export const homeFr: HomeContent = {
         ],
       },
       {
+        slug: 'ai-guardrails',
         title: "Garde-fous pour coder avec l'IA",
         text: "La méthode Preuve d'abord appliquée à votre équipe : l'IA accélère, les tests et les preuves gardent la production.",
         deliverables: [
@@ -465,6 +468,7 @@ export const homeFr: HomeContent = {
         ],
       },
       {
+        slug: 'lead-qa',
         title: 'Lead QA dans votre équipe',
         text: 'Prendre le rôle de Lead QA ou de coach dans votre équipe, en mission ou en poste.',
         deliverables: [
@@ -479,6 +483,7 @@ export const homeFr: HomeContent = {
       intro: "Entreprises et ESN : je fais monter vos équipes en compétence sur votre propre code, jusqu'à ce qu'elles avancent seules.",
       items: [
         {
+          slug: 'ai-agents-training',
           title: "Tester et livrer avec des agents d'IA",
           text: "Garder la main sur le code écrit par des agents : cadrer, spécifier, garder et prouver, avec la méthode Preuve d'abord.",
           deliverables: [
@@ -488,6 +493,7 @@ export const homeFr: HomeContent = {
           ],
         },
         {
+          slug: 'playwright-training',
           title: 'Automatisation avec Playwright',
           text: 'Des testeurs manuels aux automaticiens : Playwright en TypeScript, branché sur votre CI.',
           deliverables: [
@@ -497,6 +503,7 @@ export const homeFr: HomeContent = {
           ],
         },
         {
+          slug: 'k6-training',
           title: 'Tests de performance avec k6',
           text: 'Savoir si votre application tient la charge avant vos clients : scénarios k6, seuils dans la CI, résultats lus dans Grafana.',
           deliverables: [
@@ -513,9 +520,31 @@ export const homeFr: HomeContent = {
         'En entreprise ou en ESN, sur site ou à distance, avant ou pendant une mission. Durée et tarif selon le nombre de personnes et leur niveau de départ.',
     },
     deliverablesLabel: 'Ce que vous obtenez',
+    more: "Voir l'offre",
     terms:
       'Durée et tarif sur mesure : ils dépendent de votre cahier des charges, ou de la fiche de poste pour un recrutement.',
     cta: 'Décrire votre besoin',
+  },
+  offerPage: {
+    back: '← Toutes les offres',
+    audience: 'Pour qui',
+    format: 'Format',
+    overview: 'En bref',
+    before: "Aujourd'hui",
+    after: 'Avec cette offre',
+    steps: 'Le déroulé',
+    step: 'Étape',
+    deliverables: 'Ce que vous obtenez',
+    tools: 'Outils',
+    proof: 'Déjà fait',
+    prerequisites: 'De votre côté',
+    terms: 'Durée et tarif sur mesure\u00a0: ils dépendent de votre cahier des charges.',
+    videoNote: 'Mise en scène : interface et données fictives.',
+    offerNav: 'Autres offres',
+    previous: 'Offre précédente',
+    next: 'Offre suivante',
+    ctaTitle: 'Parlons de votre contexte',
+    ctaText: 'Décrivez votre besoin, ou réservez un échange de 30 minutes : je vous dis par quoi commencer.',
   },
   contact: {
     title: 'Contact',

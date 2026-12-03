@@ -1,9 +1,14 @@
 import { test, expect } from '@playwright/test';
+import { offerPageSlugs } from '../../content';
 import { projectSlugs } from '../../content/types';
 import { locales } from '../../lib/i18n';
 import { WHATSAPP_PATH } from '../../lib/whatsapp';
 
-const paths = locales.flatMap((locale) => [`/${locale}`, ...projectSlugs.map((slug) => `/${locale}/projects/${slug}`)]);
+const paths = locales.flatMap((locale) => [
+  `/${locale}`,
+  ...projectSlugs.map((slug) => `/${locale}/projects/${slug}`),
+  ...offerPageSlugs().map((slug) => `/${locale}/offers/${slug}`),
+]);
 
 test('tous les liens internes répondent sans erreur', async ({ page, request }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'les liens sont identiques en mobile');
