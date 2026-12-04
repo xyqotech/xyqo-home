@@ -70,7 +70,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <ExpertiseSection content={home} />
       <CareerSection content={home} />
       <RecommendationsSection content={home} locale={locale} />
-      <ContactSection content={home} />
+      <ContactSection locale={locale} content={home} />
     </>
   );
 }

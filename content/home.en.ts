@@ -267,7 +267,7 @@ export const homeEn: HomeContent = {
     site: {
       name: 'xyqo.ai (this site)',
       coverage: {
-        unit: '9 specs: identical FR and EN, no personal data, the figures in this matrix, the stories, the diagrams and the offer pages cross-checked, a WhatsApp link without a number',
+        unit: '10 specs: identical FR and EN, no personal data, the figures in this matrix, the stories, the diagrams and the offer pages cross-checked, a WhatsApp link without a number, a PDF résumé identical to the site content',
         e2e: '14 specs, on desktop and Pixel 7',
         focus: 'axe WCAG 2.2 AA on every page, security headers and CSP, SEO, internal links',
         ci: 'On every PR: lint, types, tests and Lighthouse CI (performance ≥ 90, the rest ≥ 95)',
@@ -562,7 +562,7 @@ export const homeEn: HomeContent = {
       ],
     },
     linkedin: 'LinkedIn profile',
-    cv: 'Résumé (PDF, in French)',
+    cv: 'Résumé (PDF)',
     emailLabel: 'Email',
     whatsapp: 'Message me on WhatsApp',
   },

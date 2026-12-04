@@ -1,12 +1,14 @@
 import { test, expect } from '@playwright/test';
 import { getProjects } from '../../content';
-import { CV_FR_PATH } from '../../content/shared';
+import { cvPath } from '../../content/shared';
 import { locales } from '../../lib/i18n';
 
-test('le CV caviardé est servi en PDF', async ({ request }) => {
-  const response = await request.get(CV_FR_PATH);
-  expect(response.status()).toBe(200);
-  expect(response.headers()['content-type']).toContain('application/pdf');
+test('le CV est servi en PDF dans chaque langue', async ({ request }) => {
+  for (const locale of locales) {
+    const response = await request.get(cvPath(locale));
+    expect(response.status(), locale).toBe(200);
+    expect(response.headers()['content-type'], locale).toContain('application/pdf');
+  }
 });
 
 test('chaque visuel déclaré existe, avec un texte alternatif', async ({ request }) => {

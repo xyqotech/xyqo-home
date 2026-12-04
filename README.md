@@ -33,3 +33,13 @@ nvm use        # Node 22
 npm ci
 npm run dev
 ```
+
+## CV
+
+Les deux CV (`public/cv/`, en français et en anglais) sont une mise en page du contenu du site, faite par `lib/cv.ts` : ils ne contiennent aucun texte propre. Après un changement de contenu qui les touche (en-tête, missions, parcours, expertise, réalisations), il faut les régénérer :
+
+```bash
+npm run cv:pdf
+```
+
+Le test unitaire `tests/unit/cv.spec.ts` échoue tant que les PDF ne correspondent pas au contenu. La génération utilise Chromium (Playwright) et la police Inter installée sur la machine.
