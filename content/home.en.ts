@@ -357,7 +357,7 @@ export const homeEn: HomeContent = {
           'Believe mission (Oct 2025 – Jan 2026): Playwright stack built from scratch. Design and operation of my own products: QA360, SenBimo, Ytosign, kalmqa-lab.',
       },
       {
-        period: 'Oct 2021 — Nov 2025',
+        period: 'Oct 2022 — Nov 2025',
         role: 'Senior QA Consultant (freelance)',
         org: 'France Télévisions · Leetchi',
         summary:
