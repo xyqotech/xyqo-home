@@ -91,7 +91,7 @@ export const projectsEn: Record<ProjectSlug, Project> = {
     media: [],
     nextSteps: [
       'Re-enable linting in CI, paused while the ESLint configuration is fixed',
-      'Tag v3.0.0 and re-enable publishing to npm',
+      'Publish v3.0.0 to npm: the public package is still at 2.3.3',
       'Make the repository public',
     ],
   },

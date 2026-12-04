@@ -272,7 +272,7 @@ export const homeEn: HomeContent = {
         ci: 'On every PR: lint, types, tests and Lighthouse CI (performance ≥ 90, the rest ≥ 95)',
       },
       title: 'This site is tested, and its tests are public',
-      text: "My products' repositories are private. This site's is not: you can read its tests and its CI runs. Every page passes axe in both languages, on desktop and on mobile.",
+      text: "My products' repositories are private, except kalmqa-lab's. This site's is public too: you can read its tests and its CI runs. Every page passes axe in both languages, on desktop and on mobile.",
       excerpt: {
         ...excerptCode.site,
         caption: 'Excerpt: axe on every page, in every language, on desktop and Pixel 7.',
@@ -324,7 +324,7 @@ export const homeEn: HomeContent = {
       {
         title: 'AI orchestration',
         items: [
-          'AI agents daily since January 2023: Claude Code, GPT, Gemini, Cursor, Windsurf, n8n',
+          'AI agents daily since January 2023; today: Claude Code, GPT, Gemini, Cursor, Windsurf, n8n',
           'One task, one scope and clear instructions per agent',
           'AI-written code goes through the same quality gates and the same review',
           'When an agent gets it wrong, the failing test becomes its instruction',
