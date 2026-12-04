@@ -5,9 +5,9 @@ import { methodLayout } from './flow-layouts';
 export const homeFr: HomeContent = {
   locale: 'fr',
   meta: {
-    title: 'Bassirou Diop — Lead QA, SDET, QA Architect',
+    title: 'Bassirou Diop — Lead QA, SDET, QA Architect · XYQO',
     description:
-      "Avec ou sans IA, je garantis ce qui part en production, et je le prouve. Lead QA, SDET et QA Architect à l'esprit DevOps : ma méthode, mes tests et cinq réalisations détaillées (QA360, SenBimo, Ytosign, kalmqa-lab, Contract Reader).",
+      "Avec ou sans IA, je vérifie ce qui part en production, et je le prouve. Lead QA, SDET et QA Architect à l'esprit DevOps : ma méthode, mes tests et cinq réalisations détaillées (QA360, SenBimo, Ytosign, kalmqa-lab, Contract Reader).",
   },
   nav: {
     missions: 'Missions',
@@ -22,10 +22,11 @@ export const homeFr: HomeContent = {
     skipToContent: 'Aller au contenu',
   },
   hero: {
+    brandLine: "XYQO · Ingénierie qualité · DevOps · Orchestration d'IA",
     name: 'Bassirou Diop',
     title: 'Lead QA · SDET · QA Architect',
-    promise: 'Avec ou sans IA, je garantis ce qui part en production, et je le prouve.',
-    terminalLine: '~/xyqo $ ls produits/ → qa360 senbimo ytosign kalmqa-lab contract-reader',
+    founder: 'fondateur de XYQO',
+    promise: 'Avec ou sans IA, je vérifie ce qui part en production, et je le prouve.',
     traits: [
       { label: "État d'esprit DevOps", detail: 'CI/CD, supervision' },
       { label: 'Ancien développeur', detail: '2009–2012' },
@@ -637,7 +638,7 @@ export const homeFr: HomeContent = {
     ctaButton: 'Me contacter',
   },
   footer: {
-    tagline: 'Qualité et fiabilité, de la conception à la production.',
+    tagline: "XYQO — la qualité, preuves à l'appui",
     rights: 'Tous droits réservés.',
   },
 };

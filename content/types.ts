@@ -292,10 +292,13 @@ export interface HomeContent {
     skipToContent: string;
   };
   hero: {
+    /** La marque et ses domaines, au-dessus du nom : « XYQO » d'abord, l'IA en dernier. */
+    brandLine: string;
     name: string;
     title: string;
+    /** Suit le titre sur la même ligne : « fondateur de XYQO ». */
+    founder: string;
     promise: string;
-    terminalLine: string;
     /** Repères sous le positionnement, dans l'ordre : l'expert d'abord, l'IA en dernier. */
     traits: { label: string; detail: string }[];
     metrics: Metric[];
