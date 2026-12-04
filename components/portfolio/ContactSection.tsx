@@ -1,12 +1,13 @@
 import type { HomeContent } from '@/content/types';
-import { BOOKING_URL, CONTACT_EMAIL, CV_FR_PATH, LINKEDIN_URL } from '@/content/shared';
+import { BOOKING_URL, CONTACT_EMAIL, LINKEDIN_URL, cvPath } from '@/content/shared';
+import type { Locale } from '@/lib/i18n';
 import { WHATSAPP_PATH, whatsappTarget } from '@/lib/whatsapp';
 import Section from './Section';
 
 const linkClass =
   'inline-flex rounded-md border border-console-line px-4 py-2 font-semibold hover:border-console-accent hover:text-console-accent';
 
-export default function ContactSection({ content }: { content: HomeContent }) {
+export default function ContactSection({ locale, content }: { locale: Locale; content: HomeContent }) {
   const { contact } = content;
   const email = (
     <a href={`mailto:${CONTACT_EMAIL}`} className={linkClass}>
@@ -42,7 +43,7 @@ export default function ContactSection({ content }: { content: HomeContent }) {
               </a>
             </li>
             <li>
-              <a href={CV_FR_PATH} className={linkClass} download>
+              <a href={cvPath(locale)} className={linkClass} download>
                 {contact.cv}
               </a>
             </li>

@@ -1,3 +1,4 @@
+import type { Locale } from '../lib/i18n';
 import type { ClientLogo, Recommendation } from './types';
 
 export const SITE_URL = 'https://www.xyqo.ai';
@@ -8,7 +9,8 @@ export const GITHUB_ORG_URL = 'https://github.com/xyqotech';
 export const SITE_TESTS_URL = 'https://github.com/xyqotech/xyqo-home/tree/main/tests';
 export const SITE_CI_URL = 'https://github.com/xyqotech/xyqo-home/actions/workflows/ci.yml';
 export const CONTACT_EMAIL = 'bassirou@xyqo.ai';
-export const CV_FR_PATH = '/cv/bassirou-diop-cv-fr.pdf';
+/** Un CV par langue, généré à partir du contenu du site par « npm run cv:pdf ». */
+export const cvPath = (locale: Locale): string => `/cv/bassirou-diop-cv-${locale}.pdf`;
 /**
  * Page publique de réservation « Échange de 30 min » (Google Agenda, Google Meet) : lun.–ven. 9 h–12 h et 14 h–18 h,
  * heure de Paris, créée le 01/12/2026. Elle n'affiche aucune adresse e-mail.

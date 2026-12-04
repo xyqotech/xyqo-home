@@ -145,3 +145,35 @@ test("chaque chiffre de l'en-tête est daté (année ou période dans la source)
     for (const metric of home.hero.metrics) expect(metric.source).toMatch(/\b20\d{2}\b/);
   }
 });
+
+const MONTHS = {
+  fr: ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'],
+  en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+};
+
+/** « oct. 2022 » ou « Oct 2022 » en nombre de mois, pour comparer deux dates du parcours. */
+function monthNumber(lang: keyof typeof MONTHS, date: string): number {
+  const [month, year] = date.split(' ');
+  const index = MONTHS[lang].indexOf(month);
+  expect(index, `mois inconnu dans « ${date} »`).toBeGreaterThan(-1);
+  return Number(year) * 12 + index;
+}
+
+test('parcours : aucune mission ne commence avant la fin de la précédente', () => {
+  for (const [lang, home] of [
+    ['fr', homeFr],
+    ['en', homeEn],
+  ] as const) {
+    // La première entrée (fondateur de XYQO) court en parallèle des missions : elle n'est pas comparée.
+    const missions = [...home.career.entries.slice(1), ...home.career.earlier];
+    const overlaps: string[] = [];
+    for (let index = 0; index < missions.length - 1; index++) {
+      const [start] = missions[index].period.split(' — ');
+      const [, previousEnd] = missions[index + 1].period.split(' — ');
+      if (monthNumber(lang, start) < monthNumber(lang, previousEnd)) {
+        overlaps.push(`${missions[index].org} commence en ${start}, ${missions[index + 1].org} finit en ${previousEnd}`);
+      }
+    }
+    expect(overlaps, `chevauchements (${lang})`).toEqual([]);
+  }
+});

@@ -267,7 +267,7 @@ export const homeFr: HomeContent = {
     site: {
       name: 'xyqo.ai (ce site)',
       coverage: {
-        unit: "9 specs : FR et EN identiques, aucune donnée personnelle, chiffres de cette matrice, des récits, des schémas et des pages d'offres recoupés, lien WhatsApp sans numéro",
+        unit: "10 specs : FR et EN identiques, aucune donnée personnelle, chiffres de cette matrice, des récits, des schémas et des pages d'offres recoupés, lien WhatsApp sans numéro, CV PDF identique au contenu du site",
         e2e: '14 specs, sur ordinateur et sur Pixel 7',
         focus: 'axe WCAG 2.2 AA sur chaque page, en-têtes de sécurité et CSP, SEO, liens internes',
         ci: 'À chaque PR : lint, types, tests et Lighthouse CI (performance ≥ 90, le reste ≥ 95)',
@@ -357,7 +357,7 @@ export const homeFr: HomeContent = {
           'Mission Believe (oct. 2025 – janv. 2026) : stack Playwright montée de zéro. Conception et exploitation de mes produits : QA360, SenBimo, Ytosign, kalmqa-lab.',
       },
       {
-        period: 'oct. 2021 — nov. 2025',
+        period: 'oct. 2022 — nov. 2025',
         role: 'Senior QA Consultant (freelance)',
         org: 'France Télévisions · Leetchi',
         summary:

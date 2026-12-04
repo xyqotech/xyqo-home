@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { getHome } from '../../content';
-import { clientLogos } from '../../content/shared';
+import { clientLogos, cvPath } from '../../content/shared';
 import { locales } from '../../lib/i18n';
 import { TEST_WHATSAPP_URL } from '../whatsapp-test-link';
 
@@ -8,6 +8,13 @@ for (const locale of locales) {
   const home = getHome(locale);
 
   test.describe(`offres, logos et contact ${locale}`, () => {
+    test('le lien CV du contact télécharge le CV de la langue de la page', async ({ page }) => {
+      await page.goto(`/${locale}`);
+      const cv = page.locator('#contact').getByRole('link', { name: home.contact.cv });
+      await expect(cv).toHaveAttribute('href', cvPath(locale));
+      await expect(cv).toHaveAttribute('download', '');
+    });
+
     test('le bandeau montre chaque entreprise une fois aux lecteurs d’écran, et se met en pause', async ({ page }) => {
       await page.goto(`/${locale}`);
       const band = page.locator('#clients');
