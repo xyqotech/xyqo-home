@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { getOffer, offerPageSlugs } from '../../content';
+import { getHome, getOffer, offerPageSlugs } from '../../content';
 import { projectSlugs } from '../../content/types';
 
 test.beforeEach(({}, testInfo) => {
@@ -17,6 +17,8 @@ test('accueil FR : canonical, hreflang et Open Graph', async ({ page }) => {
   await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', 'fr_FR');
   const ogImage = await page.locator('meta[property="og:image"]').getAttribute('content');
   expect(ogImage).toBeTruthy();
+  // Le texte de remplacement de l'image de partage est le titre de la page d'accueil.
+  await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute('content', getHome('fr').meta.title);
 });
 
 test("étude de cas EN : canonical et hreflang vers l'équivalent FR", async ({ page }) => {
@@ -32,6 +34,7 @@ test("étude de cas EN : canonical et hreflang vers l'équivalent FR", async ({ 
   const ogImage = await page.locator('meta[property="og:image"]').getAttribute('content');
   expect(ogImage).toBeTruthy();
   expect(ogImage).toContain('/en/opengraph-image');
+  await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute('content', getHome('en').meta.title);
 });
 
 test("l'image de partage est une PNG", async ({ request }) => {
@@ -54,6 +57,7 @@ test("page d'offre FR : canonical, hreflang vers l'équivalent EN, titre et Open
   await expect(page).toHaveTitle(`${offre.card.title} · Bassirou Diop`);
   await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', offre.card.text);
   await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', 'fr_FR');
+  await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute('content', getHome('fr').meta.title);
 });
 
 test('sitemap : les accueils, les études de cas et les pages d\'offres, dans les deux langues', async ({ request }) => {
