@@ -22,6 +22,44 @@ test('le titre est exactement celui choisi, dans les deux langues', () => {
   expect(homeEn.hero.title).toBe(TITLE);
 });
 
+// Positionnement du 04/12/2026 : la marque XYQO au-dessus du nom, qui reste le titre principal.
+test("la ligne de marque commence par XYQO et finit par l'IA, comme les piliers", () => {
+  for (const home of [homeFr, homeEn]) {
+    const parts = home.hero.brandLine.split(' · ');
+    expect(parts[0]).toBe('XYQO');
+    expect(parts).toHaveLength(4);
+    const pillars = home.expertise.pillars;
+    expect(parts[parts.length - 1]).toBe(pillars[pillars.length - 1].title);
+  }
+});
+
+test('le fondateur de XYQO est nommé sous le titre', () => {
+  expect(homeFr.hero.founder).toBe('fondateur de XYQO');
+  expect(homeEn.hero.founder).toBe('founder of XYQO');
+});
+
+// « Je vérifie » : une promesse tenue sur un périmètre vérifié, pas une garantie générale.
+test('la promesse dit « je vérifie », et la description pour Google commence par elle', () => {
+  expect(homeFr.hero.promise).toContain('je vérifie');
+  expect(homeEn.hero.promise).toContain('I verify');
+  for (const home of [homeFr, homeEn]) {
+    expect(JSON.stringify({ hero: home.hero, meta: home.meta })).not.toMatch(/garanti|guarantee/i);
+    expect(home.meta.description.startsWith(home.hero.promise)).toBe(true);
+  }
+});
+
+test("le titre de la page : le nom d'abord, la marque ensuite", () => {
+  for (const home of [homeFr, homeEn]) {
+    expect(home.meta.title.startsWith(`${home.hero.name} — `)).toBe(true);
+    expect(home.meta.title.endsWith(' · XYQO')).toBe(true);
+  }
+});
+
+test('la signature de bas de page porte la marque et la preuve', () => {
+  expect(homeFr.footer.tagline).toBe("XYQO — la qualité, preuves à l'appui");
+  expect(homeEn.footer.tagline).toBe('XYQO — Quality, backed by proof');
+});
+
 // Cinquième pilier ajouté le 02/12/2026. L'IA vient toujours en dernier, comme dans les repères de l'en-tête.
 test("l'orchestration d'IA est le dernier pilier, et l'intro annonce le bon nombre de piliers", () => {
   const counts = { fr: ['Zéro', 'Un', 'Deux', 'Trois', 'Quatre', 'Cinq', 'Six'], en: ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'] };

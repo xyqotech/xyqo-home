@@ -12,12 +12,29 @@ for (const locale of locales) {
       await expect(page.locator('html')).toHaveAttribute('lang', locale);
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(home.hero.name);
       const hero = page.locator('section[aria-labelledby="hero-title"]');
+      await expect(hero).toContainText(home.hero.brandLine);
       await expect(hero).toContainText(home.hero.title);
+      await expect(hero).toContainText(home.hero.founder);
       await expect(hero).toContainText(home.hero.promise);
       for (const metric of home.hero.metrics) {
         await expect(hero).toContainText(metric.value);
         await expect(hero).toContainText(metric.source);
       }
+    });
+
+    test("en-tête : la marque avant le nom, les boutons avant les chiffres", async ({ page }) => {
+      await page.goto(`/${locale}`);
+      const hero = page.locator('section[aria-labelledby="hero-title"]');
+      const order = await hero.evaluate((section, brandLine) => {
+        const before = (a: Element | null | undefined, b: Element | null) =>
+          Boolean(a && b && a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+        const brand = [...section.querySelectorAll('p')].find((p) => p.textContent === brandLine);
+        return {
+          brandBeforeName: before(brand, section.querySelector('h1')),
+          buttonsBeforeMetrics: before(section.querySelector('a[href="#contact-job"]'), section.querySelector('dl')),
+        };
+      }, home.hero.brandLine);
+      expect(order).toEqual({ brandBeforeName: true, buttonsBeforeMetrics: true });
     });
 
     test("les deux appels à l'action mènent au contact", async ({ page }) => {
