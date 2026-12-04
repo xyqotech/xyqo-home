@@ -272,7 +272,7 @@ export const homeFr: HomeContent = {
         ci: 'À chaque PR : lint, types, tests et Lighthouse CI (performance ≥ 90, le reste ≥ 95)',
       },
       title: 'Ce site est testé, et ses tests sont publics',
-      text: "Les dépôts de mes produits sont privés. Celui de ce site ne l'est pas : vous pouvez lire ses tests et ses runs de CI. Chaque page passe axe dans les deux langues, sur ordinateur et sur mobile.",
+      text: "Les dépôts de mes produits sont privés, sauf celui de kalmqa-lab. Celui de ce site est public lui aussi : vous pouvez lire ses tests et ses runs de CI. Chaque page passe axe dans les deux langues, sur ordinateur et sur mobile.",
       excerpt: {
         ...excerptCode.site,
         caption: 'Extrait : axe sur chaque page, dans chaque langue, sur ordinateur et sur Pixel 7.',
@@ -324,7 +324,7 @@ export const homeFr: HomeContent = {
       {
         title: "Orchestration d'IA",
         items: [
-          "Agents d'IA au quotidien depuis janvier 2023 : Claude Code, GPT, Gemini, Cursor, Windsurf, n8n",
+          "Agents d'IA au quotidien depuis janvier 2023 ; aujourd'hui : Claude Code, GPT, Gemini, Cursor, Windsurf, n8n",
           'Une tâche, un périmètre et des consignes par agent',
           "Le code écrit par l'IA passe les mêmes quality gates et la même revue",
           'Quand un agent se trompe, le test qui échoue devient sa consigne',
