@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
           url: `/${locale}/opengraph-image`,
           width: 1200,
           height: 630,
-          alt: 'Bassirou Diop — Lead & Coach QA, SDET QA Architect',
+          alt: getHome(locale).meta.title,
         },
       ],
     },

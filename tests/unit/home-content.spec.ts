@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { test, expect } from '@playwright/test';
 import { homeFr } from '../../content/home.fr';
 import { homeEn } from '../../content/home.en';
@@ -53,6 +55,26 @@ test("le titre de la page : le nom d'abord, la marque ensuite", () => {
     expect(home.meta.title.startsWith(`${home.hero.name} — `)).toBe(true);
     expect(home.meta.title.endsWith(' · XYQO')).toBe(true);
   }
+});
+
+// L'image de partage (réseaux sociaux) suit le contenu : ni son titre ni son texte de remplacement ne sont écrits en dur.
+test("image de partage : le titre vient du contenu, aucun titre écrit en dur hors du contenu", () => {
+  const files: string[] = [];
+  const walk = (dir: string) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (/\.(ts|tsx)$/.test(entry.name)) files.push(full);
+    }
+  };
+  for (const dir of ['app', 'components', 'lib']) walk(path.join(process.cwd(), dir));
+  for (const file of files) {
+    expect(fs.readFileSync(file, 'utf8'), file).not.toMatch(/Lead[^\n]{0,20}QA[^\n]{0,30}Architect/);
+  }
+  const image = fs.readFileSync(path.join(process.cwd(), 'app', '[locale]', 'opengraph-image.tsx'), 'utf8');
+  expect(image).toContain('{home.hero.title}');
+  // L'image n'a qu'un seul texte de remplacement pour les deux langues : le titre de page doit rester le même.
+  expect(homeEn.meta.title).toBe(homeFr.meta.title);
 });
 
 test('la signature de bas de page porte la marque et la preuve', () => {
