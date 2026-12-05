@@ -13,7 +13,15 @@ for (const locale of locales) {
       for (const id of ['problem', 'built', 'architecture', 'quality', 'next-steps']) {
         await expect(page.locator(`#${id}`)).toBeVisible();
       }
-      await expect(page.locator('#quality')).toContainText(labels.measuredOn);
+      // Une étude mesurée un autre jour que les autres affiche sa propre date, et pas la date commune.
+      await expect(page.locator('#quality')).toContainText(project.measuredOn ?? labels.measuredOn);
+      if (project.measuredOn) await expect(page.locator('#quality')).not.toContainText(labels.measuredOn);
+      // « Avec <nom> » pour un produit ; son propre libellé pour une étude qui n'en est pas un.
+      if (project.story) {
+        await expect(page.locator('#overview')).toContainText(
+          project.story.afterTerm ?? `${labels.after} ${project.name}`,
+        );
+      }
       await expect(page.locator('#built li')).toHaveCount(project.features.length);
 
       const hrefs = await page
@@ -48,7 +56,7 @@ test('le sélecteur de langue garde la même étude de cas', async ({ page }) =>
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
 
-test('précédent / suivant bouclent sur les 5 projets', async ({ page }) => {
+test('précédent / suivant bouclent sur les 6 projets', async ({ page }) => {
   const labels = getHome('fr').caseStudy;
   await page.goto('/fr/projects/qa360');
   const nav = page.getByRole('navigation', { name: labels.projectNav });

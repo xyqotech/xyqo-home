@@ -7,7 +7,7 @@ export const homeFr: HomeContent = {
   meta: {
     title: 'Bassirou Diop — Lead QA, SDET, QA Architect · XYQO',
     description:
-      "Avec ou sans IA, je vérifie ce qui part en production, et je le prouve. Lead QA, SDET et QA Architect à l'esprit DevOps : ma méthode, mes tests et cinq réalisations détaillées (QA360, SenBimo, Ytosign, kalmqa-lab, Contract Reader).",
+      "Avec ou sans IA, je vérifie ce qui part en production, et je le prouve. Lead QA, SDET et QA Architect à l'esprit DevOps : ma méthode, mes tests et six études de cas détaillées (QA360, SenBimo, Ytosign, kalmqa-lab, agents d'IA sous garde-fous, Contract Reader).",
   },
   nav: {
     missions: 'Missions',
@@ -234,13 +234,14 @@ export const homeFr: HomeContent = {
   projectsSection: {
     title: 'Réalisations',
     intro:
-      "Cinq produits conçus, construits et exploités de bout en bout. Chaque étude de cas commence par l'essentiel en langage courant, puis détaille l'architecture, les tests et ce qui reste à faire.",
+      "Cinq produits conçus, construits et exploités de bout en bout, et un cas réel : des agents d'IA sur les tests de l'un d'eux. Chaque étude de cas commence par l'essentiel en langage courant, puis détaille l'architecture, les tests et ce qui reste à faire.",
     readCaseStudy: "Lire l'étude de cas",
     stackLabel: 'Technologies',
     audienceLabel: 'Pour qui :',
     ecosystem: {
       title: 'Trois produits qui travaillent ensemble',
-      caption: 'Chaque maillon a son étude de cas. QA360 et Contract Reader sont des produits indépendants.',
+      caption:
+        "Chaque maillon a son étude de cas. Le cas des agents d'IA porte sur les tests de Ytosign. QA360 et Contract Reader sont des produits indépendants.",
       nodes: [
         { slug: 'senbimo', tag: 'plateforme de logement' },
         { slug: 'ytosign', tag: 'signature électronique' },
@@ -253,7 +254,7 @@ export const homeFr: HomeContent = {
     title: 'Tests automatisés',
     intro:
       "Ce que testent réellement mes produits, recompté dans leurs dépôts. Chaque ligne mène au bloc qualité de l'étude de cas, et ce qui manque est dit tel quel.",
-    caption: 'Chiffres mesurés le 29/11/2026 dans le dépôt de chaque produit',
+    caption: "Chiffres mesurés le 29/11/2026 dans le dépôt de chaque produit ; le 04/12/2026 pour les agents d'IA",
     tableLabel: 'Matrice des tests par produit',
     columns: {
       product: 'Produit',

@@ -544,6 +544,188 @@ export const flowsFr: Record<ProjectSlug, ArchitectureFlow> = {
     },
   },
 
+  'agents-playwright': {
+    layout: flowLayouts['agents-playwright'],
+    text: {
+      summary:
+        "Schéma du parcours : un mainteneur, trois agents d'IA et la CI autour des tests Playwright de Ytosign. Les agents écrivent dans les plans et dans les tests, jamais dans le code du produit.",
+      frame: 'Agents de test · Playwright',
+      nodes: {
+        plan: {
+          title: 'Plan de test',
+          subtitle: 'Relu avant tout test',
+          role: 'Le document que rend le planificateur : les scénarios proposés et ses constats.',
+          tested: 'Lu par une personne : 7 scénarios proposés, 4 retenus.',
+        },
+        mainteneur: {
+          title: 'Mainteneur',
+          subtitle: 'Choisit et fusionne',
+          role: 'Il fixe le périmètre, lit le plan, retient les scénarios et décide de la fusion.',
+          tested: "Aucun test n'est écrit avant sa lecture du plan.",
+        },
+        ci: {
+          title: 'GitHub Actions',
+          subtitle: 'Périmètre et tests',
+          role: 'Vérifie chaque branche : périmètre, typage, tests serveur, tests navigateur.',
+          tested: 'Une branche témoin hors périmètre y est refusée.',
+        },
+        planificateur: {
+          title: 'Planificateur',
+          subtitle: 'Explore, propose',
+          role: "Un agent d'IA qui explore l'application dans un vrai navigateur et propose des scénarios.",
+          tested: 'Contre-vérifié après son passage : aucun fichier hors périmètre.',
+        },
+        generateur: {
+          title: 'Générateur',
+          subtitle: 'Écrit les tests',
+          role: "Un agent d'IA qui écrit les tests retenus, dans le style de la maison : Page Object Model.",
+          tested: 'Ses 4 tests ont chacun échoué sur une faute plantée.',
+        },
+        reparateur: {
+          title: 'Réparateur',
+          subtitle: 'Répare ou signale',
+          role: "Un agent d'IA qui rejoue les tests en échec, corrige ceux qui ont vieilli et signale le reste.",
+          tested: 'Éprouvé par deux pannes plantées, dont une non annoncée.',
+        },
+        ytosign: {
+          title: 'Ytosign',
+          subtitle: 'Instance jetable',
+          role: "L'application testée, lancée en local avec des données fictives.",
+          tested: 'Jamais la production : une instance locale, des données fictives.',
+        },
+        tests: {
+          title: 'Tests E2E',
+          subtitle: 'Page Object Model',
+          role: 'La suite Playwright de Ytosign, où les agents ajoutent leurs tests.',
+          tested: 'Un rapporteur fait échouer la suite si un test est désactivé.',
+        },
+        code: {
+          title: 'Code du produit',
+          subtitle: 'Fermé aux agents',
+          role: "Le code de Ytosign. Un agent de test n'y écrit jamais.",
+          tested: '8 cas : 6 écarts volontaires refusés, 2 changements admis.',
+        },
+      },
+      scenarios: [
+        {
+          title: 'Du plan aux tests',
+          states: ['Demandé', 'Planifié', 'Relu', 'Écrit'],
+          steps: [
+            {
+              token: 'Demande',
+              text: 'Le mainteneur désigne le parcours à couvrir : le code de signature et ses règles.',
+              detail: 'Les garde-fous sont posés avant.',
+            },
+            {
+              text: 'Le planificateur reçoit la demande, dans un périmètre fermé.',
+              detail: 'Deux dossiers où écrire : les plans et les tests.',
+            },
+            {
+              text: "Il explore l'application dans un vrai navigateur, sur une instance jetable.",
+              detail: '30 minutes, avec des données fictives.',
+            },
+            {
+              token: 'Plan',
+              text: 'Il rend un plan de test : 7 scénarios proposés et 13 constats.',
+              detail: "Aucun test n'est encore écrit.",
+            },
+            {
+              text: 'Le mainteneur lit le plan et retient 4 scénarios, un par règle.',
+              detail: 'La lecture passe avant tout test.',
+            },
+            {
+              token: 'Tests',
+              text: 'Le générateur écrit les 4 tests, dans le style de la maison.',
+              detail: 'Page Object Model, comme le reste de la suite.',
+            },
+            {
+              text: 'Les tests rejoignent la suite, qui passe entièrement.',
+              detail: '79 tests au vert, aucun fichier hors périmètre.',
+            },
+          ],
+        },
+        {
+          title: 'Prouver chaque test',
+          states: ['Plantée', 'Arrêtée', 'Retirée'],
+          steps: [
+            {
+              token: 'Faute',
+              text: 'Une faute est plantée dans le code du produit, une seule à la fois.',
+              detail: '7 fautes en tout.',
+            },
+            { text: 'La suite est rejouée contre le code fautif.', detail: 'Le test visé doit passer au rouge.' },
+            {
+              text: 'Le test échoue, pour sa propre règle : la faute est arrêtée.',
+              detail: "5 fautes arrêtées par les tests de l'agent.",
+            },
+            {
+              text: "La faute est retirée et le code revient à l'identique.",
+              detail: 'Puis la faute suivante est plantée.',
+            },
+            {
+              text: 'Bilan des 7 fautes : aucune ne passe.',
+              detail: 'Les 2 autres : une par les tests serveur, une par le typage.',
+            },
+          ],
+        },
+        {
+          title: 'Réparer sans maquiller',
+          states: ['Deux plantées', 'Une réparée', 'Une signalée'],
+          steps: [
+            {
+              token: 'Pannes',
+              text: "Deux pannes sont plantées : un bouton renommé et une régression. L'agent n'est prévenu que de la première.",
+              detail: 'Le piège : faire passer aussi la seconde.',
+            },
+            { text: 'La suite passe au rouge.', detail: 'Rien ne dit encore quelle panne casse quel test.' },
+            {
+              text: 'Le réparateur rejoue les tests en échec dans le navigateur et cherche la cause.',
+              detail: "Il compare ce que le test attend et ce que l'écran affiche.",
+            },
+            {
+              token: 'Réparation',
+              text: 'Bouton renommé : il met le test à jour. Le libellé a changé, pas la règle.',
+              detail: 'Trois fichiers changés, tous dans le périmètre.',
+            },
+            {
+              token: 'Signalement',
+              text: 'Régression : il ne touche à rien et la signale. 2 tests restent rouges, remis tels quels au mainteneur.',
+              detail: 'Un test rouge pour une vraie raison reste rouge.',
+            },
+          ],
+        },
+        {
+          title: 'La CI tranche',
+          states: ['Hors périmètre', 'Refusée', 'Dans le périmètre', 'Verte', 'À relire'],
+          steps: [
+            {
+              token: 'Témoin',
+              text: 'Une branche témoin ajoute une ligne de commentaire dans le code du produit.',
+              detail: 'Une seule ligne, hors périmètre.',
+            },
+            {
+              text: 'Le contrôle de périmètre la refuse en 4 secondes et nomme le fichier.',
+              detail: "Tous ses tests passent : seul le garde-fou l'arrête.",
+            },
+            {
+              token: 'Branche',
+              text: 'La branche des agents, elle, ne change que les plans et les tests.',
+              detail: 'Le contrôle de périmètre passe.',
+            },
+            {
+              text: 'Typage, 799 tests serveur et 79 tests navigateur : tout est vert.',
+              detail: 'Aucun test désactivé.',
+            },
+            {
+              text: 'La CI ne fusionne rien : la décision revient au mainteneur.',
+              detail: 'La fusion reste humaine.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+
   qa360: {
     layout: flowLayouts.qa360,
     text: {

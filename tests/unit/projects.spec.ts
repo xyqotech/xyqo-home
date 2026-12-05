@@ -3,10 +3,12 @@ import { statSync } from 'node:fs';
 import { join } from 'node:path';
 import { projectsFr } from '../../content/projects.fr';
 import { projectsEn } from '../../content/projects.en';
-import { projectSlugs } from '../../content/types';
+import { projectSlugs, type Project } from '../../content/types';
 import { emptyStrings, shape } from './helpers';
 
-const PRIVATE = ['qa360', 'senbimo', 'ytosign', 'contract-reader'] as const;
+const PRIVATE = ['qa360', 'senbimo', 'ytosign', 'agents-playwright', 'contract-reader'] as const;
+/** L'étude « agents » : un parcours enregistré le 04/12/2026 sur les tests de Ytosign, dans son dépôt privé. */
+const AGENTS = 'agents-playwright';
 const both = [projectsFr, projectsEn];
 
 test('FR et EN décrivent les projets avec la même structure', () => {
@@ -61,12 +63,45 @@ test('Ytosign : licence propriétaire, jamais présenté comme auto-hébergeable
   expect(projectsFr.ytosign.repo.license).toBe('Licence propriétaire');
   expect(projectsEn.ytosign.repo.license).toBe('Proprietary license');
   for (const projects of both) {
-    // Fiche, histoire et parcours compris.
-    const text = JSON.stringify(projects.ytosign).toLowerCase();
-    expect(text).not.toMatch(
-      /apache|auto-h[ée]berg|self-host|votre serveur|your server|chez (vous|soi)|d[ée]p[ôo]t au public|repository public/,
-    );
+    // Fiche, histoire et parcours compris ; l'étude « agents » parle de Ytosign, la règle vaut aussi pour elle.
+    for (const slug of ['ytosign', AGENTS] as const) {
+      const text = JSON.stringify(projects[slug]).toLowerCase();
+      expect(text, slug).not.toMatch(
+        /apache|auto-h[ée]berg|self-host|votre serveur|your server|chez (vous|soi)|d[ée]p[ôo]t au public|repository public/,
+      );
+    }
   }
+});
+
+test('agents sous garde-fous : sa propre date de mesure, celle du parcours enregistré', () => {
+  expect(projectsFr[AGENTS].measuredOn).toBe('Chiffres mesurés le 04/12/2026');
+  expect(projectsEn[AGENTS].measuredOn).toBe('Figures measured on 2026-12-04');
+  // Les autres études gardent la date commune, celle de l'accueil.
+  for (const slug of projectSlugs.filter((other) => other !== AGENTS)) {
+    expect(projectsFr[slug].measuredOn, slug).toBeUndefined();
+    expect(projectsEn[slug].measuredOn, slug).toBeUndefined();
+  }
+});
+
+test('agents sous garde-fous : les mêmes nombres en français et en anglais', () => {
+  const numbers = (project: Project) => (JSON.stringify(project).match(/\d+/g) ?? []).sort();
+  expect(numbers(projectsEn[AGENTS])).toEqual(numbers(projectsFr[AGENTS]));
+});
+
+test("agents sous garde-fous : les constats de l'agent sont comptés, jamais détaillés", () => {
+  for (const projects of both) {
+    const text = JSON.stringify(projects[AGENTS]).toLowerCase();
+    expect(text).toMatch(/13 (constats|findings)/);
+    // Ni le détail d'un constat, ni un réglage de sécurité de Ytosign que sa propre étude ne publie pas.
+    expect(text).not.toMatch(/par heure|per hour|within the hour|limite horaire|hourly|impasse|deadlock|dead end/);
+  }
+});
+
+test("agents sous garde-fous : pas un produit, donc « Avec les garde-fous » et non « Avec <nom> » ; pas de vidéo", () => {
+  expect(projectsFr[AGENTS].story?.afterTerm).toBe('Avec les garde-fous');
+  expect(projectsEn[AGENTS].story?.afterTerm).toBe('With the guardrails');
+  // Des captures réelles du parcours, à la place d'une vidéo.
+  for (const projects of both) expect(projects[AGENTS].video).toBeUndefined();
 });
 
 test('Contract Reader : aucun lien de démo tant que le back-end est suspendu', () => {

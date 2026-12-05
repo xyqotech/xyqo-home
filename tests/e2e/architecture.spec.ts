@@ -11,7 +11,8 @@ for (const locale of locales) {
     test(`${locale} · ${project.slug} : schéma animé, pas à pas et bloc par bloc`, async ({ page }) => {
       await page.goto(`/${locale}/projects/${project.slug}`);
       const section = page.locator('#architecture');
-      const scenarios = section.getByRole('group', { name: labels.scenarios }).getByRole('button');
+      // Nom exact : le schéma est lui aussi un groupe, nommé par son résumé, qui peut contenir le mot « parcours ».
+      const scenarios = section.getByRole('group', { name: labels.scenarios, exact: true }).getByRole('button');
       await expect(scenarios).toHaveCount(flow.text.scenarios.length);
 
       // La lecture démarre seule ; Pause la fige (WCAG 2.2.2).

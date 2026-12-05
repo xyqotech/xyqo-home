@@ -1,6 +1,17 @@
 import type { Locale } from '../lib/i18n';
 
-export const projectSlugs = ['qa360', 'senbimo', 'ytosign', 'kalmqa-lab', 'contract-reader'] as const;
+/**
+ * Dans l'ordre de l'accueil. « agents-playwright » n'est pas un produit : c'est un parcours enregistré sur les tests
+ * de Ytosign. Il vient après la chaîne SenBimo → Ytosign → kalmqa-lab, qui reste d'un seul tenant.
+ */
+export const projectSlugs = [
+  'qa360',
+  'senbimo',
+  'ytosign',
+  'kalmqa-lab',
+  'agents-playwright',
+  'contract-reader',
+] as const;
 export type ProjectSlug = (typeof projectSlugs)[number];
 
 /**
@@ -263,6 +274,8 @@ export interface ProjectStory {
   before: string;
   /** Ce que le produit change. */
   after: string;
+  /** Remplace « Avec <nom> » au-dessus de `after`, quand la réalisation n'est pas un produit qu'on nomme. */
+  afterTerm?: string;
   /** Fil rouge : comment la réalisation s'articule avec les autres. */
   context: string;
   steps: StoryStep[];
@@ -592,6 +605,8 @@ export interface Project {
   flow?: ArchitectureFlow;
   architectureNote: string;
   quality: Group[];
+  /** Date de mesure propre à cette étude, à la place de la date commune (caseStudy.measuredOn). */
+  measuredOn?: string;
   /** Sa ligne dans la matrice des tests de l'accueil ; chaque chiffre doit figurer dans proof ou quality. */
   tests: TestCoverage;
   /** Extrait d'un vrai test, absent pour les produits sans tests automatisés. */

@@ -23,7 +23,7 @@ export default function StorySections({
   const overview = [
     { term: labels.audience, text: story.audience },
     { term: labels.before, text: story.before },
-    { term: `${labels.after} ${name}`, text: story.after },
+    { term: story.afterTerm ?? `${labels.after} ${name}`, text: story.after },
   ];
   return (
     <>

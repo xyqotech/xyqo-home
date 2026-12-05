@@ -93,7 +93,9 @@ export function cvHtml(locale: Locale): string {
     .map((pillar) => `<li><h3>${text(pillar.title)}</h3>${list(pillar.items)}</li>`)
     .join('');
 
+  // Deux pages A4, pleines : le CV liste les produits. Le cas des agents d'IA, qui n'en est pas un, se lit sur le site.
   const projects = getProjects(locale)
+    .filter((project) => project.slug !== 'agents-playwright')
     .map((project) => {
       const url = `${homeUrl}/projects/${project.slug}`;
       return `<li><div><h3>${text(project.name)}</h3><span class="badge">${text(project.badge.label)}</span></div><div><p>${text(project.pitch)}</p>${link(url)}</div></li>`;

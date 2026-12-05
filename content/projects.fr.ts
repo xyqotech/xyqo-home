@@ -432,6 +432,113 @@ export const projectsFr: Record<ProjectSlug, Project> = {
       'Répéter une restauration complète à blanc, sur un serveur neuf',
     ],
   },
+  'agents-playwright': {
+    slug: 'agents-playwright',
+    story: storiesFr['agents-playwright'],
+    flow: flowsFr['agents-playwright'],
+    name: "Agents d'IA sous garde-fous",
+    pitch:
+      "Trois agents d'IA planifient, écrivent et réparent des tests Playwright sur Ytosign, jusqu'à la CI : périmètre fermé, tests prouvés par des fautes plantées, fusion humaine.",
+    badge: { label: 'Cas réel · parcours enregistré', tone: 'info' },
+    proof:
+      '7 fautes plantées une à une dans le code : aucune ne passe. En CI, la branche des agents passe avec ses 79 tests ; une branche témoin, une ligne hors périmètre, est refusée.',
+    stack: ['Playwright 1.64', 'TypeScript', 'GitHub Actions', 'Bash', 'Claude'],
+    period: 'Décembre 2026',
+    role: "Cadrage, garde-fous, décisions et relecture ; l'exécution est confiée à des agents d'IA",
+    repo: { visibility: 'private', license: 'Dépôt privé de Ytosign' },
+    links: [{ label: "L'étude de cas Ytosign", href: '/fr/projects/ytosign' }],
+    problem:
+      "Un agent d'IA écrit un test en quelques minutes. La difficulté est ailleurs : savoir si ce test vérifie quelque chose, et être sûr que l'agent n'a rien modifié d'autre pour le faire passer. Ce cas y répond par des preuves, sur une vraie suite : celle de Ytosign. Le sujet : le code à usage unique de la signature, valable 10 minutes et 5 essais.",
+    features: [
+      "Un périmètre fermé : un agent de test n'écrit que dans les plans et dans les tests. Un script le vérifie, en local comme en CI",
+      "Un rapporteur Playwright qui fait échouer la suite dès qu'un test est sauté, remis à plus tard ou attendu en échec",
+      'La boucle planifier, générer, réparer fournie par Playwright 1.64, pilotée en ligne de commande par trois agents, un par rôle, sans rien installer de plus',
+      'Un plan de test lu par une personne avant tout test : 7 scénarios proposés, 4 retenus, un par règle',
+      'Un outil de preuve qui plante une faute à la fois dans le code, rejoue les tests, puis restaure le code',
+      'Une contre-vérification indépendante après chaque agent : typage, lint, suite entière et empreinte du dépôt, sans croire son rapport sur parole',
+      'Un journal horodaté et les vidéos du navigateur de chaque agent',
+    ],
+    architecture: [
+      { label: 'Garde-fous', detail: 'périmètre, tests actifs' },
+      { label: 'Planificateur', detail: 'explore, propose' },
+      { label: 'Relecture', detail: 'une personne choisit' },
+      { label: 'Générateur', detail: 'écrit les tests' },
+      { label: 'Preuve', detail: 'fautes plantées' },
+      { label: 'Réparateur', detail: 'répare ou signale' },
+      { label: 'CI', detail: 'périmètre et tests' },
+    ],
+    architectureNote:
+      "Les agents travaillent sur une instance locale et jetable de Ytosign, avec des données fictives, et n'écrivent que dans deux dossiers : les plans et les tests. Leur travail part sur une branche agents/*, que la CI contrôle comme les autres et dont elle vérifie en plus le périmètre. La fusion se décide ensuite, par une personne.",
+    quality: [
+      {
+        title: 'Garde-fous, éprouvés avant le premier agent',
+        items: [
+          'Contrôle de périmètre : 8 cas, 6 écarts volontaires refusés, 2 changements admis',
+          'Quatre façons de faire taire un test : la suite échoue et nomme les quatre',
+          'Empreinte du dépôt relevée avant et après chaque agent : aucun fichier hors périmètre',
+        ],
+      },
+      {
+        title: 'Ce que les agents ont rendu',
+        items: [
+          'Planificateur : 30 minutes dans un vrai navigateur, 7 scénarios proposés et 13 constats',
+          'Générateur : 4 tests en Page Object Model ; la suite passe de 71 à 79 tests, sur Chrome desktop et Pixel 7',
+          'Réparateur : le bouton renommé est réparé, la régression non annoncée est signalée, 2 tests laissés rouges',
+        ],
+      },
+      {
+        title: 'Preuve par fautes plantées',
+        items: [
+          '7 fautes plantées une à une, le code restauré après chacune',
+          "5 arrêtées par les tests de l'agent, 1 par les tests serveur, 1 par le typage",
+          'Chacun des 4 tests a échoué pour sa propre règle : aucune faute ne passe',
+        ],
+      },
+      {
+        title: 'En CI (GitHub Actions)',
+        items: [
+          'Branche des agents : périmètre respecté, 799 tests serveur et 79 tests navigateur au vert',
+          'Branche témoin, une ligne de commentaire dans le code du produit : refusée en 4 secondes, le fichier est nommé',
+          "Tous les tests de la branche témoin passent : seul le garde-fou l'arrête",
+        ],
+      },
+    ],
+    measuredOn: 'Chiffres mesurés le 04/12/2026',
+    tests: {
+      unit: 'Aucun écrit par les agents : les 799 tests serveur de Ytosign restent le second filet',
+      e2e: '4 tests écrits par un agent, dans une suite de 79, sur Chrome desktop et Pixel 7',
+      focus: '7 fautes plantées une à une dans le code : aucune ne passe',
+      ci: "Contrôle de périmètre : une branche d'agent ne change que les plans et les tests",
+    },
+    excerpt: {
+      ...excerptCode.agents,
+      caption:
+        'Extrait du premier des 4 tests écrits par le générateur : au cinquième code erroné, le code se verrouille, et même le bon code est alors refusé. Les coupes sont marquées « // … ».',
+    },
+    pipeline: {
+      title: 'Pipeline CI (GitHub Actions)',
+      steps: [
+        { label: 'Contrôle de périmètre', detail: 'branches agents/*' },
+        { label: 'Typecheck + ESLint' },
+        { label: 'Vitest', detail: '799 tests serveur' },
+        { label: 'Playwright', detail: '79 tests, aucun désactivé' },
+        { label: 'Image Docker', detail: 'amd64 et arm64' },
+        { label: 'Fusion', detail: 'décidée par une personne' },
+      ],
+    },
+    terminal: [
+      '$ scripts/check-agent-scope.sh "origin/$BASE_REF"',
+      'Changed outside specs/ and e2e/, where a test agent may not write:',
+      '  src/server/ceremony.ts',
+      'Process completed with exit code 1.',
+    ],
+    media: [],
+    nextSteps: [
+      'Rendre le contrôle de périmètre obligatoire, par la protection de la branche principale',
+      "Ajouter les règles de lint propres aux tests : pas d'attente fixe, pas de networkidle",
+      "Étendre la boucle à d'autres parcours de Ytosign, un plan relu à la fois",
+    ],
+  },
   'contract-reader': {
     slug: 'contract-reader',
     story: storiesFr['contract-reader'],

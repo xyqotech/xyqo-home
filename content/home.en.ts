@@ -7,7 +7,7 @@ export const homeEn: HomeContent = {
   meta: {
     title: 'Bassirou Diop — Lead QA, SDET, QA Architect · XYQO',
     description:
-      'With or without AI, I verify what goes into production, and I prove it. Lead QA, SDET and QA Architect with a DevOps mindset: my method, my tests and five detailed projects (QA360, SenBimo, Ytosign, kalmqa-lab, Contract Reader).',
+      'With or without AI, I verify what goes into production, and I prove it. Lead QA, SDET and QA Architect with a DevOps mindset: my method, my tests and six case studies (QA360, SenBimo, Ytosign, kalmqa-lab, AI agents under guardrails, Contract Reader).',
   },
   nav: {
     missions: 'Clients',
@@ -234,13 +234,14 @@ export const homeEn: HomeContent = {
   projectsSection: {
     title: 'Projects',
     intro:
-      'Five products designed, built and run end to end. Each case study starts with the essentials in plain language, then covers the architecture, the tests and what is left to do.',
+      'Five products designed, built and run end to end, and one real case: AI agents on the tests of one of them. Each case study starts with the essentials in plain language, then covers the architecture, the tests and what is left to do.',
     readCaseStudy: 'Read the case study',
     stackLabel: 'Technologies',
     audienceLabel: "Who it's for:",
     ecosystem: {
       title: 'Three products that work together',
-      caption: 'Each link has its own case study. QA360 and Contract Reader are standalone products.',
+      caption:
+        "Each link has its own case study. The AI agents case works on Ytosign's tests. QA360 and Contract Reader are standalone products.",
       nodes: [
         { slug: 'senbimo', tag: 'housing platform' },
         { slug: 'ytosign', tag: 'electronic signature' },
@@ -253,7 +254,7 @@ export const homeEn: HomeContent = {
     title: 'Test automation',
     intro:
       "What my products actually test, recounted in their repositories. Each row leads to the case study's quality section, and what is missing is stated as such.",
-    caption: "Figures measured on 2026-11-29 in each product's repository",
+    caption: "Figures measured on 2026-11-29 in each product's repository; on 2026-12-04 for the AI agents",
     tableLabel: 'Test matrix by product',
     columns: {
       product: 'Product',

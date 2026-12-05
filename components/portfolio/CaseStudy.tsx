@@ -129,7 +129,7 @@ export default function CaseStudy({
       </CaseSection>
 
       <CaseSection id="quality" title={labels.quality}>
-        <p className="font-code text-xs text-console-muted">{labels.measuredOn}</p>
+        <p className="font-code text-xs text-console-muted">{project.measuredOn ?? labels.measuredOn}</p>
         {project.terminal ? <Terminal lines={project.terminal} caption={labels.terminalCaption} /> : null}
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           {project.quality.map((group) => (

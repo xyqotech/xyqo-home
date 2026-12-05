@@ -48,10 +48,10 @@ for (const locale of locales) {
       await expect(page.locator('#contact-mission')).toBeInViewport();
     });
 
-    test("5 cartes de réalisations, dans l'ordre, vers leur étude de cas", async ({ page }) => {
+    test("6 cartes de réalisations, dans l'ordre, vers leur étude de cas", async ({ page }) => {
       await page.goto(`/${locale}`);
       const cards = page.locator('#projects article');
-      await expect(cards).toHaveCount(5);
+      await expect(cards).toHaveCount(6);
       const projects = getProjects(locale);
       for (let index = 0; index < projects.length; index++) {
         const project = projects[index];
