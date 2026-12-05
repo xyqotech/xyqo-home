@@ -402,6 +402,107 @@ export const storiesEn: Partial<Record<ProjectSlug, ProjectStory>> = {
       },
     ],
   },
+  'agents-playwright': {
+    audience: 'Teams that want to hand tests to AI agents without handing them quality.',
+    before:
+      'An AI agent quickly writes a test that passes. Nothing says whether it checks anything, or what the agent changed along the way to make it pass.',
+    after:
+      'Three agents plan, write and heal Playwright tests within a closed scope. Each test is proven by a planted fault, CI refuses any deviation, and merging stays my decision.',
+    afterTerm: 'With the guardrails',
+    context:
+      "The ground is real: Ytosign's test suite, in its private repository. The agents add tests there without touching the product code, and the whole journey of 4 December 2026 is recorded in a timestamped log.",
+    steps: [
+      {
+        icon: 'rules',
+        title: 'Guardrails first',
+        text: 'Before the first agent: a script that refuses any file changed outside the plans and the tests, and a reporter that fails the suite if a test is switched off. Both are put to the test with deliberate deviations.',
+      },
+      {
+        icon: 'search',
+        title: 'Plan: the agent explores, I choose',
+        text: 'The planner goes through the application in a real browser for 30 minutes, then proposes 7 scenarios. I read the plan before any test and keep 4, one per rule.',
+        shot: {
+          ...shots['agents-playwright'].planifier,
+          alt: 'The browser driven by the planner, on a local Ytosign instance: the signing page of the fictional signer Daniel Weber, a code typed in, the message "Code incorrect." and the current Playwright action, shown as an overlay.',
+        },
+      },
+      {
+        icon: 'code',
+        title: 'Generate: the agent writes the tests',
+        text: 'The generator writes the 4 chosen tests in Page Object Model, like the rest of the suite. It goes from 71 to 79 tests, all green, without a single file out of scope.',
+        shot: {
+          ...shots['agents-playwright'].generer,
+          alt: 'Recording of the generator: after a refusal, Ytosign shows "Vous avez refusé ce document." with the reason typed in, and the fictional signer Daniel Weber moves to "A refusé".',
+        },
+      },
+      {
+        icon: 'target',
+        title: 'Prove: one fault, one red test',
+        text: "A passing test proves nothing until it has failed once. 7 faults are planted in the code, one at a time: 5 are caught by the agent's tests, 1 by the server tests, 1 by the type-check. None gets through.",
+      },
+      {
+        icon: 'diff',
+        title: 'Heal, never disguise',
+        text: 'Two failures are planted, only one is announced. The healer fixes the test for the renamed button, but refuses to make the regression pass: it flags it and leaves 2 tests red.',
+        shot: {
+          ...shots['agents-playwright'].reparer,
+          alt: 'Recording of the healer: the Ytosign signing form with the button renamed for the exercise, "Envoyer un nouveau code", a wrong code typed in and the message "Code incorrect.".',
+        },
+      },
+      {
+        icon: 'merge',
+        title: 'CI settles it, merging stays human',
+        text: "On GitHub Actions, the agents' branch passes: scope, 799 server tests, 79 browser tests. A control branch, with a single line out of scope, is refused in 4 seconds. CI merges nothing: I review, then I decide.",
+      },
+    ],
+    decisions: [
+      {
+        choice: 'Guardrails before agents',
+        why: 'An agent optimises what it is asked for: making the tests pass. So the scope and the ban on switching off a test are checked by scripts, not left to its goodwill.',
+      },
+      {
+        choice: 'A plan read before any test',
+        why: 'A plan reads in a few minutes; mass-written tests do not. Keeping 4 scenarios out of 7 costs less than reviewing what should never have been written.',
+      },
+      {
+        choice: 'A red test is never disguised',
+        why: 'A healer that makes every test pass hides regressions. Here, it fixes a test that has gone stale and flags a product that has regressed.',
+      },
+      {
+        choice: 'Merging stays human',
+        why: 'CI says what is true: scope respected, tests green. It does not say whether the change is wanted: that decision stays with a person.',
+      },
+    ],
+    recruiter: [
+      'Supervise AI agents on a real codebase: closed scope, checks in CI, timestamped log',
+      'Prove what a test is worth: 7 faults planted, none gets through',
+      'Stay in control: read the plan, choose the scenarios, decide on the merge',
+    ],
+    client: [
+      'Bring AI agents into your Playwright tests, with guardrails checked in CI',
+      'Know what your tests are worth: put them to the test with planted faults, one at a time',
+    ],
+    cta: 'AI agents on your tests?',
+    glossary: [
+      {
+        term: 'Guardrail',
+        definition: 'An automatic check the agent cannot get around: here, a scope script and a test reporter.',
+      },
+      {
+        term: 'Planted fault',
+        definition:
+          'An error introduced on purpose in the code, to check that a test detects it. If the test stays green, it protects nothing.',
+      },
+      {
+        term: 'Control branch',
+        definition: 'A branch created to fail: it proves that the check does refuse what it must refuse.',
+      },
+      {
+        term: 'Page Object',
+        definition: 'A class that describes a screen and its actions: the tests say what to do, it knows where to click.',
+      },
+    ],
+  },
   'contract-reader': {
     audience: 'People who need to understand a contract without being lawyers, and present it to a board.',
     before: 'Reading a contract to extract what matters takes time and legal expertise.',

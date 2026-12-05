@@ -3,6 +3,7 @@ import path from 'node:path';
 import { test, expect } from '@playwright/test';
 import { homeFr } from '../../content/home.fr';
 import { homeEn } from '../../content/home.en';
+import { getProjects } from '../../content';
 import { clientLogos, recommendations } from '../../content/shared';
 import { emptyStrings, shape } from './helpers';
 
@@ -48,6 +49,28 @@ test('la promesse dit « je vérifie », et la description pour Google commence 
     expect(JSON.stringify({ hero: home.hero, meta: home.meta })).not.toMatch(/garanti|guarantee/i);
     expect(home.meta.description.startsWith(home.hero.promise)).toBe(true);
   }
+});
+
+// Six études de cas depuis le 05/12/2026 : cinq produits, et un cas réel d'agents d'IA sur les tests de l'un d'eux.
+test("l'accueil annonce ce qu'il montre : cinq produits et le cas des agents d'IA", () => {
+  for (const [locale, home] of [['fr', homeFr], ['en', homeEn]] as const) {
+    const names = getProjects(locale).map((project) => project.name.toLowerCase());
+    expect(names).toHaveLength(6);
+    // La description pour Google nomme chaque étude de cas.
+    for (const name of names) expect(home.meta.description.toLowerCase(), name).toContain(name);
+    expect(home.meta.description).toMatch(/six (études de cas|case studies)/);
+    // Le cas des agents n'est pas un produit : l'introduction ne le compte pas comme tel.
+    expect(home.projectsSection.intro).toMatch(/^(Cinq produits|Five products)/);
+    expect(home.projectsSection.intro).toMatch(/agents d'IA|AI agents/);
+  }
+});
+
+// La matrice des tests a une ligne mesurée un autre jour que les autres : sa légende donne les deux dates.
+test('la légende de la matrice des tests donne les deux dates de mesure', () => {
+  expect(homeFr.testing.caption).toContain('29/11/2026');
+  expect(homeFr.testing.caption).toContain('04/12/2026');
+  expect(homeEn.testing.caption).toContain('2026-11-29');
+  expect(homeEn.testing.caption).toContain('2026-12-04');
 });
 
 test("le titre de la page : le nom d'abord, la marque ensuite", () => {

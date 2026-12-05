@@ -43,6 +43,12 @@ export const shots = {
     alerte: { src: '/projects/kalmqa-lab/etapes/alerte.webp', width: 1600, height: 574 },
     supervision: { src: '/projects/kalmqa-lab/etapes/supervision.webp', width: 1600, height: 744 },
   },
+  // Images tirées des enregistrements du navigateur piloté par les agents, sur une instance locale de Ytosign.
+  'agents-playwright': {
+    planifier: { src: '/projects/agents-playwright/etapes/planifier.webp', width: 800, height: 450 },
+    generer: { src: '/projects/agents-playwright/etapes/generer.webp', width: 800, height: 450 },
+    reparer: { src: '/projects/agents-playwright/etapes/reparer.webp', width: 800, height: 450 },
+  },
   ytosign: {
     envoi: {
       src: '/projects/ytosign/etapes/envoi.webp',

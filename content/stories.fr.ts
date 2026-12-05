@@ -408,6 +408,108 @@ export const storiesFr: Partial<Record<ProjectSlug, ProjectStory>> = {
       },
     ],
   },
+  'agents-playwright': {
+    audience: "Les équipes qui veulent confier des tests à des agents d'IA sans leur confier la qualité.",
+    before:
+      "Un agent d'IA écrit vite un test qui passe. Rien ne dit s'il vérifie quelque chose, ni ce que l'agent a modifié en chemin pour qu'il passe.",
+    after:
+      'Trois agents planifient, écrivent et réparent des tests Playwright dans un périmètre fermé. Chaque test est prouvé par une faute plantée, la CI refuse tout écart, et la fusion reste ma décision.',
+    afterTerm: 'Avec les garde-fous',
+    context:
+      'Le terrain est réel : la suite de tests de Ytosign, dans son dépôt privé. Les agents y ajoutent des tests sans toucher au code du produit, et tout le parcours du 4 décembre 2026 est consigné dans un journal horodaté.',
+    steps: [
+      {
+        icon: 'rules',
+        title: "Poser les garde-fous d'abord",
+        text: 'Avant le premier agent : un script qui refuse tout fichier modifié hors des plans et des tests, et un rapporteur qui fait échouer la suite si un test est désactivé. Les deux sont éprouvés par des écarts volontaires.',
+      },
+      {
+        icon: 'search',
+        title: "Planifier : l'agent explore, je choisis",
+        text: "Le planificateur parcourt l'application dans un vrai navigateur pendant 30 minutes, puis propose 7 scénarios. Je lis le plan avant tout test et j'en retiens 4, un par règle.",
+        shot: {
+          ...shots['agents-playwright'].planifier,
+          alt: "Le navigateur piloté par le planificateur, sur une instance locale de Ytosign : la page de signature du signataire fictif Daniel Weber, un code saisi, le message « Code incorrect. » et l'action Playwright en cours, affichée en surimpression.",
+        },
+      },
+      {
+        icon: 'code',
+        title: "Générer : l'agent écrit les tests",
+        text: 'Le générateur écrit les 4 tests retenus en Page Object Model, comme le reste de la suite. Elle passe de 71 à 79 tests, tous verts, sans un fichier hors périmètre.',
+        shot: {
+          ...shots['agents-playwright'].generer,
+          alt: 'Enregistrement du générateur : après un refus, Ytosign affiche « Vous avez refusé ce document. » avec le motif saisi, et le signataire fictif Daniel Weber passe à « A refusé ».',
+        },
+      },
+      {
+        icon: 'target',
+        title: 'Prouver : une faute, un test rouge',
+        text: "Un test qui passe ne prouve rien tant qu'il n'a jamais échoué. 7 fautes sont plantées dans le code, une à la fois : 5 sont arrêtées par les tests de l'agent, 1 par les tests serveur, 1 par le typage. Aucune ne passe.",
+      },
+      {
+        icon: 'diff',
+        title: 'Réparer sans maquiller',
+        text: 'Deux pannes sont plantées, une seule est annoncée. Le réparateur corrige le test du bouton renommé, mais refuse de faire passer la régression : il la signale et laisse 2 tests rouges.',
+        shot: {
+          ...shots['agents-playwright'].reparer,
+          alt: "Enregistrement du réparateur : le formulaire de signature de Ytosign avec le bouton renommé pour l'exercice, « Envoyer un nouveau code », un code erroné saisi et le message « Code incorrect. ».",
+        },
+      },
+      {
+        icon: 'merge',
+        title: 'La CI tranche, la fusion reste humaine',
+        text: 'Sur GitHub Actions, la branche des agents passe : périmètre, 799 tests serveur, 79 tests navigateur. Une branche témoin, avec une seule ligne hors périmètre, est refusée en 4 secondes. La CI ne fusionne rien : je relis, puis je décide.',
+      },
+    ],
+    decisions: [
+      {
+        choice: 'Les garde-fous avant les agents',
+        why: "Un agent optimise ce qu'on lui demande : faire passer les tests. Le périmètre et l'interdiction de désactiver un test sont donc vérifiés par des scripts, pas confiés à sa bonne volonté.",
+      },
+      {
+        choice: 'Un plan relu avant tout test',
+        why: "Un plan se lit en quelques minutes ; des tests écrits en masse, non. Retenir 4 scénarios sur 7 coûte moins cher que relire ce qu'il ne fallait pas écrire.",
+      },
+      {
+        choice: 'Un test rouge ne se maquille pas',
+        why: 'Un réparateur qui fait passer tous les tests masque les régressions. Ici, il corrige un test qui a vieilli et signale un produit qui a régressé.',
+      },
+      {
+        choice: 'La fusion reste humaine',
+        why: 'La CI dit ce qui est vrai : périmètre respecté, tests verts. Elle ne dit pas si le changement est souhaitable : cette décision reste à une personne.',
+      },
+    ],
+    recruiter: [
+      "Encadrer des agents d'IA sur une vraie base de code : périmètre fermé, contrôles en CI, journal horodaté",
+      "Prouver ce que vaut un test : 7 fautes plantées, aucune ne passe",
+      'Garder la main : lire le plan, choisir les scénarios, décider de la fusion',
+    ],
+    client: [
+      "Introduire des agents d'IA dans vos tests Playwright, avec des garde-fous vérifiés en CI",
+      'Savoir ce que valent vos tests : les éprouver par des fautes plantées, une à la fois',
+    ],
+    cta: "Des agents d'IA sur vos tests ?",
+    glossary: [
+      {
+        term: 'Garde-fou',
+        definition:
+          "Un contrôle automatique que l'agent ne peut pas contourner : ici, un script de périmètre et un rapporteur de tests.",
+      },
+      {
+        term: 'Faute plantée',
+        definition:
+          "Une erreur introduite exprès dans le code, pour vérifier qu'un test la détecte. Si le test reste vert, il ne protège rien.",
+      },
+      {
+        term: 'Branche témoin',
+        definition: "Une branche créée pour échouer : elle prouve que le contrôle refuse bien ce qu'il doit refuser.",
+      },
+      {
+        term: 'Page Object',
+        definition: 'Une classe qui décrit un écran et ses actions : les tests disent quoi faire, elle sait où cliquer.',
+      },
+    ],
+  },
   'contract-reader': {
     audience:
       'Les personnes qui doivent comprendre un contrat sans être juristes, et le présenter en comité.',

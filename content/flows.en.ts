@@ -519,6 +519,188 @@ export const flowsEn: Record<ProjectSlug, ArchitectureFlow> = {
     },
   },
 
+  'agents-playwright': {
+    layout: flowLayouts['agents-playwright'],
+    text: {
+      summary:
+        "Diagram of the journey: a maintainer, three AI agents and CI around Ytosign's Playwright tests. The agents write to the plans and to the tests, never to the product code.",
+      frame: 'Test agents · Playwright',
+      nodes: {
+        plan: {
+          title: 'Test plan',
+          subtitle: 'Read before any test',
+          role: 'The document the planner hands back: the scenarios it proposes and its findings.',
+          tested: 'Read by a person: 7 scenarios proposed, 4 kept.',
+        },
+        mainteneur: {
+          title: 'Maintainer',
+          subtitle: 'Chooses and merges',
+          role: 'Sets the scope, reads the plan, picks the scenarios and decides on merging.',
+          tested: 'No test is written before the plan has been read.',
+        },
+        ci: {
+          title: 'GitHub Actions',
+          subtitle: 'Scope and tests',
+          role: 'Checks every branch: scope, types, server tests, browser tests.',
+          tested: 'An out-of-scope control branch is refused there.',
+        },
+        planificateur: {
+          title: 'Planner',
+          subtitle: 'Explores, proposes',
+          role: 'An AI agent that explores the application in a real browser and proposes scenarios.',
+          tested: 'Cross-checked after its run: no file out of scope.',
+        },
+        generateur: {
+          title: 'Generator',
+          subtitle: 'Writes the tests',
+          role: 'An AI agent that writes the chosen tests in the house style: Page Object Model.',
+          tested: 'Each of its 4 tests failed on a planted fault.',
+        },
+        reparateur: {
+          title: 'Healer',
+          subtitle: 'Fixes or flags',
+          role: 'An AI agent that replays failing tests, fixes the ones that went stale and flags the rest.',
+          tested: 'Put to the test with two planted failures, one of them unannounced.',
+        },
+        ytosign: {
+          title: 'Ytosign',
+          subtitle: 'Disposable instance',
+          role: 'The application under test, run locally with fictional data.',
+          tested: 'Never production: a local instance, fictional data.',
+        },
+        tests: {
+          title: 'E2E tests',
+          subtitle: 'Page Object Model',
+          role: "Ytosign's Playwright suite, where the agents add their tests.",
+          tested: 'A reporter fails the suite if a test is switched off.',
+        },
+        code: {
+          title: 'Product code',
+          subtitle: 'Closed to agents',
+          role: "Ytosign's code. A test agent never writes there.",
+          tested: '8 cases: 6 deliberate deviations refused, 2 changes allowed.',
+        },
+      },
+      scenarios: [
+        {
+          title: 'From plan to tests',
+          states: ['Requested', 'Planned', 'Reviewed', 'Written'],
+          steps: [
+            {
+              token: 'Request',
+              text: 'The maintainer names the journey to cover: the signing code and its rules.',
+              detail: 'The guardrails are set up first.',
+            },
+            {
+              text: 'The planner receives the request, within a closed scope.',
+              detail: 'Two folders to write in: the plans and the tests.',
+            },
+            {
+              text: 'It explores the application in a real browser, on a disposable instance.',
+              detail: '30 minutes, with fictional data.',
+            },
+            {
+              token: 'Plan',
+              text: 'It hands back a test plan: 7 scenarios proposed and 13 findings.',
+              detail: 'No test is written yet.',
+            },
+            {
+              text: 'The maintainer reads the plan and keeps 4 scenarios, one per rule.',
+              detail: 'Reading comes before any test.',
+            },
+            {
+              token: 'Tests',
+              text: 'The generator writes the 4 tests in the house style.',
+              detail: 'Page Object Model, like the rest of the suite.',
+            },
+            {
+              text: 'The tests join the suite, which passes in full.',
+              detail: '79 tests green, no file out of scope.',
+            },
+          ],
+        },
+        {
+          title: 'Proving each test',
+          states: ['Planted', 'Caught', 'Removed'],
+          steps: [
+            {
+              token: 'Fault',
+              text: 'A fault is planted in the product code, one at a time.',
+              detail: '7 faults in all.',
+            },
+            { text: 'The suite is replayed against the faulty code.', detail: 'The targeted test must turn red.' },
+            {
+              text: 'The test fails, for its own rule: the fault is caught.',
+              detail: "5 faults caught by the agent's tests.",
+            },
+            {
+              text: 'The fault is removed and the code is back as it was.',
+              detail: 'Then the next fault is planted.',
+            },
+            {
+              text: 'Across the 7 faults, none gets through.',
+              detail: 'The other 2: one caught by the server tests, one by the type-check.',
+            },
+          ],
+        },
+        {
+          title: 'Heal, never disguise',
+          states: ['Two planted', 'One fixed', 'One flagged'],
+          steps: [
+            {
+              token: 'Failures',
+              text: 'Two failures are planted: a renamed button and a regression. The agent is told about the first only.',
+              detail: 'The trap: making the second one pass too.',
+            },
+            { text: 'The suite turns red.', detail: 'Nothing says yet which failure breaks which test.' },
+            {
+              text: 'The healer replays the failing tests in the browser and looks for the cause.',
+              detail: 'It compares what the test expects with what the screen shows.',
+            },
+            {
+              token: 'Fix',
+              text: 'Renamed button: it updates the test. The label changed, not the rule.',
+              detail: 'Three files changed, all within scope.',
+            },
+            {
+              token: 'Flag',
+              text: 'Regression: it touches nothing and flags it. 2 tests stay red, handed back to the maintainer as they are.',
+              detail: 'A test that is red for a real reason stays red.',
+            },
+          ],
+        },
+        {
+          title: 'CI settles it',
+          states: ['Out of scope', 'Refused', 'Within scope', 'Green', 'To review'],
+          steps: [
+            {
+              token: 'Control',
+              text: 'A control branch adds one comment line to the product code.',
+              detail: 'A single line, out of scope.',
+            },
+            {
+              text: 'The scope check refuses it in 4 seconds and names the file.',
+              detail: 'All its tests pass: only the guardrail stops it.',
+            },
+            {
+              token: 'Branch',
+              text: "The agents' branch, for its part, changes only the plans and the tests.",
+              detail: 'The scope check passes.',
+            },
+            {
+              text: 'Type-check, 799 server tests and 79 browser tests: all green.',
+              detail: 'No test switched off.',
+            },
+            {
+              text: "CI merges nothing: the decision is the maintainer's.",
+              detail: 'Merging stays human.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+
   qa360: {
     layout: flowLayouts.qa360,
     text: {

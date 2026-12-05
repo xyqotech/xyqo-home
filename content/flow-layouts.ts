@@ -245,6 +245,84 @@ export const flowLayouts = {
     ],
   },
 
+  // Les trois agents dans le cadre ; au-dessus, ce qu'une personne lit et décide ; en dessous, ce sur quoi ils agissent.
+  'agents-playwright': {
+    height: 400,
+    frame: { x: 15, y: 110, w: 650, h: 136, labelX: 640, labelY: 130 },
+    boxes: [
+      { id: 'plan', x: 30, y: 20, w: 150, h: 56, tone: 'data' },
+      { id: 'mainteneur', x: 260, y: 20, w: 150, h: 56, tone: 'people' },
+      { id: 'ci', x: 490, y: 20, w: 150, h: 56, tone: 'external' },
+      { id: 'planificateur', x: 30, y: 150, w: 150, h: 56, tone: 'app' },
+      { id: 'generateur', x: 260, y: 150, w: 150, h: 56, tone: 'app' },
+      { id: 'reparateur', x: 490, y: 150, w: 150, h: 56, tone: 'app' },
+      { id: 'ytosign', x: 30, y: 300, w: 150, h: 56, tone: 'external' },
+      { id: 'tests', x: 260, y: 300, w: 150, h: 56, tone: 'data' },
+      { id: 'code', x: 490, y: 300, w: 150, h: 56, tone: 'data' },
+    ],
+    edges: [
+      { d: 'M290 76 V93 H140 V148' },
+      { d: 'M105 206 V298', start: true },
+      { d: 'M70 150 V78' },
+      { d: 'M180 48 H258' },
+      { d: 'M335 76 V148' },
+      { d: 'M335 206 V298' },
+      { d: 'M490 328 H412' },
+      { d: 'M385 300 V272 H565 V208', start: true },
+      { d: 'M335 356 V376 H652 V48 H642' },
+      { d: 'M565 356 V376', end: false },
+      { d: 'M490 48 H412' },
+    ],
+    scenarios: [
+      {
+        id: 'plan',
+        birth: [290, 93],
+        steps: [
+          { at: 'mainteneur', via: [], state: 0 },
+          { at: 'planificateur', via: [[140, 93], [140, 130]] },
+          { at: 'ytosign', via: [[105, 178], [105, 272]] },
+          { at: 'plan', via: [[105, 178], [105, 93]], state: 1 },
+          { at: 'mainteneur', via: [[105, 48], [220, 48]], state: 2 },
+          { at: 'generateur', via: [[335, 48], [335, 130]] },
+          { at: 'tests', via: [[335, 178], [335, 272]], state: 3 },
+        ],
+      },
+      {
+        id: 'preuve',
+        birth: [450, 328],
+        steps: [
+          { at: 'code', via: [], state: 0, alert: true },
+          { at: 'tests', via: [[335, 328], [335, 272]], alert: true },
+          { at: 'tests', via: [], state: 1 },
+          { at: 'code', via: [[335, 328], [450, 328]] },
+          { at: 'code', via: [], state: 2 },
+        ],
+      },
+      {
+        id: 'reparer',
+        birth: [450, 328],
+        steps: [
+          { at: 'code', via: [], state: 0, alert: true },
+          { at: 'tests', via: [[335, 328], [335, 272]], alert: true },
+          { at: 'reparateur', also: ['ytosign'], via: [[385, 272], [565, 272], [565, 230]] },
+          { at: 'tests', via: [[565, 272], [385, 272]], state: 1 },
+          { at: 'tests', also: ['mainteneur'], via: [], state: 2, alert: true },
+        ],
+      },
+      {
+        id: 'ci',
+        birth: [565, 376],
+        steps: [
+          { at: 'code', via: [], state: 0, alert: true },
+          { at: 'ci', via: [[652, 376], [652, 93], [565, 93]], state: 1, alert: true },
+          { at: 'ci', also: ['tests'], via: [], state: 2 },
+          { at: 'ci', via: [], state: 3 },
+          { at: 'mainteneur', via: [[450, 93], [450, 48]], state: 4 },
+        ],
+      },
+    ],
+  },
+
   qa360: {
     height: 380,
     frame: { x: 15, y: 15, w: 410, h: 345, labelX: 412, labelY: 348 },

@@ -51,14 +51,20 @@ for (const locale of locales) {
       for (const item of [...pillars.flatMap((pillar) => pillar.items), ...coach.items]) expect(html).toContain(esc(item));
     });
 
-    test('présente les cinq réalisations avec leur statut et leur page', () => {
-      const projects = getProjects(locale);
-      expect(projects).toHaveLength(5);
-      for (const project of projects) {
+    // Deux pages, pas une ligne de plus : le CV liste les produits. Le cas des agents d'IA, qui n'en est pas un, se lit sur le site.
+    test('présente les cinq produits avec leur statut et leur page, sans le cas des agents', () => {
+      const all = getProjects(locale);
+      const products = all.filter((project) => project.slug !== 'agents-playwright');
+      expect(products).toHaveLength(5);
+      for (const project of products) {
         expect(html).toContain(esc(project.name));
         expect(html).toContain(esc(project.badge.label));
         expect(html).toContain(esc(project.pitch));
         expect(html).toContain(`href="${SITE_URL}/${locale}/projects/${project.slug}"`);
+      }
+      for (const project of all.filter((candidate) => !products.includes(candidate))) {
+        expect(html).not.toContain(esc(project.name));
+        expect(html).not.toContain(`/projects/${project.slug}"`);
       }
     });
 

@@ -427,6 +427,113 @@ export const projectsEn: Record<ProjectSlug, Project> = {
       'Rehearse a full restore on a fresh server',
     ],
   },
+  'agents-playwright': {
+    slug: 'agents-playwright',
+    story: storiesEn['agents-playwright'],
+    flow: flowsEn['agents-playwright'],
+    name: 'AI agents under guardrails',
+    pitch:
+      'Three AI agents plan, write and heal Playwright tests on Ytosign, through to CI: closed scope, tests proven by planted faults, merging left to a person.',
+    badge: { label: 'Real case · recorded journey', tone: 'info' },
+    proof:
+      "7 faults planted one at a time in the code: none gets through. In CI, the agents' branch passes with its 79 tests; a control branch, one line out of scope, is refused.",
+    stack: ['Playwright 1.64', 'TypeScript', 'GitHub Actions', 'Bash', 'Claude'],
+    period: 'December 2026',
+    role: 'Framing, guardrails, decisions and review; execution is entrusted to AI agents',
+    repo: { visibility: 'private', license: 'Private Ytosign repository' },
+    links: [{ label: 'The Ytosign case study', href: '/en/projects/ytosign' }],
+    problem:
+      'An AI agent writes a test in a few minutes. The hard part lies elsewhere: knowing whether that test checks anything, and being sure the agent changed nothing else to make it pass. This case answers with proof, on a real suite: the Ytosign one. The subject: the one-time code of the signature, valid for 10 minutes and 5 attempts.',
+    features: [
+      'A closed scope: a test agent writes only in the plans and in the tests. A script checks it, locally and in CI',
+      'A Playwright reporter that fails the suite as soon as a test is skipped, put off or expected to fail',
+      'The plan, generate, heal loop that ships with Playwright 1.64, driven from the command line by three agents, one per role, with nothing more to install',
+      'A test plan read by a person before any test: 7 scenarios proposed, 4 kept, one per rule',
+      'A proof tool that plants one fault at a time in the code, replays the tests, then restores the code',
+      'An independent cross-check after each agent: types, lint, full suite and repository fingerprint, without taking its report at its word',
+      "A timestamped log and the browser videos of each agent's run",
+    ],
+    architecture: [
+      { label: 'Guardrails', detail: 'scope, active tests' },
+      { label: 'Planner', detail: 'explores, proposes' },
+      { label: 'Review', detail: 'a person chooses' },
+      { label: 'Generator', detail: 'writes the tests' },
+      { label: 'Proof', detail: 'planted faults' },
+      { label: 'Healer', detail: 'fixes or flags' },
+      { label: 'CI', detail: 'scope and tests' },
+    ],
+    architectureNote:
+      'The agents work on a local, disposable Ytosign instance, with fictional data, and write in two folders only: the plans and the tests. Their work goes to an agents/* branch, which CI checks like any other and whose scope it checks on top. Merging is then decided by a person.',
+    quality: [
+      {
+        title: 'Guardrails, put to the test before the first agent',
+        items: [
+          'Scope check: 8 cases, 6 deliberate deviations refused, 2 changes allowed',
+          'Four ways to silence a test: the suite fails and names all four',
+          'Repository fingerprint taken before and after each agent: no file out of scope',
+        ],
+      },
+      {
+        title: 'What the agents handed back',
+        items: [
+          'Planner: 30 minutes in a real browser, 7 scenarios proposed and 13 findings',
+          'Generator: 4 Page Object Model tests; the suite goes from 71 to 79 tests, on desktop Chrome and Pixel 7',
+          'Healer: the renamed button is fixed, the unannounced regression is flagged, 2 tests left red',
+        ],
+      },
+      {
+        title: 'Proof by planted faults',
+        items: [
+          '7 faults planted one at a time, the code restored after each',
+          "5 caught by the agent's tests, 1 by the server tests, 1 by the type-check",
+          'Each of the 4 tests failed for its own rule: no fault gets through',
+        ],
+      },
+      {
+        title: 'In CI (GitHub Actions)',
+        items: [
+          "Agents' branch: scope respected, 799 server tests and 79 browser tests green",
+          'Control branch, one comment line in the product code: refused in 4 seconds, the file is named',
+          'All the tests of the control branch pass: only the guardrail stops it',
+        ],
+      },
+    ],
+    measuredOn: 'Figures measured on 2026-12-04',
+    tests: {
+      unit: "None written by the agents: Ytosign's 799 server tests remain the second safety net",
+      e2e: '4 tests written by an agent, in a suite of 79, on desktop Chrome and Pixel 7',
+      focus: '7 faults planted one at a time in the code: none gets through',
+      ci: "Scope check: an agent's branch changes only the plans and the tests",
+    },
+    excerpt: {
+      ...excerptCode.agents,
+      caption:
+        'Excerpt from the first of the 4 tests written by the generator: at the fifth wrong code, the code locks, and even the right code is then refused. Cuts are marked "// …".',
+    },
+    pipeline: {
+      title: 'CI pipeline (GitHub Actions)',
+      steps: [
+        { label: 'Scope check', detail: 'agents/* branches' },
+        { label: 'Typecheck + ESLint' },
+        { label: 'Vitest', detail: '799 server tests' },
+        { label: 'Playwright', detail: '79 tests, none switched off' },
+        { label: 'Docker image', detail: 'amd64 and arm64' },
+        { label: 'Merge', detail: 'decided by a person' },
+      ],
+    },
+    terminal: [
+      '$ scripts/check-agent-scope.sh "origin/$BASE_REF"',
+      'Changed outside specs/ and e2e/, where a test agent may not write:',
+      '  src/server/ceremony.ts',
+      'Process completed with exit code 1.',
+    ],
+    media: [],
+    nextSteps: [
+      'Make the scope check mandatory, through protection of the main branch',
+      'Add the lint rules specific to tests: no fixed waits, no networkidle',
+      'Extend the loop to other Ytosign journeys, one reviewed plan at a time',
+    ],
+  },
   'contract-reader': {
     slug: 'contract-reader',
     story: storiesEn['contract-reader'],

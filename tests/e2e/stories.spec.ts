@@ -25,7 +25,8 @@ for (const locale of locales) {
       await expect(overview.getByRole('heading', { level: 2 })).toHaveText(labels.overview);
       await expect(overview).toContainText(story.audience);
       await expect(overview).toContainText(story.before);
-      await expect(overview).toContainText(`${labels.after} ${project.name}`);
+      // « Avec <nom> » pour un produit ; son propre libellé pour une étude qui n'en est pas un.
+      await expect(overview).toContainText(story.afterTerm ?? `${labels.after} ${project.name}`);
       await expect(overview).toContainText(story.context);
 
       const steps = page.locator('#how-it-works ol > li');
