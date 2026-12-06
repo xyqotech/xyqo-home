@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { test, expect } from '@playwright/test';
 import { projectsFr } from '../../content/projects.fr';
@@ -121,4 +121,39 @@ test('le fil rouge relie des réalisations existantes, et les récits le raconte
   }
   const slugs = (home: typeof homeFr) => home.projectsSection.ecosystem.nodes.map((node) => node.slug);
   expect(slugs(homeEn)).toEqual(slugs(homeFr));
+});
+
+/** Durée d'un MP4 en secondes, lue dans sa boîte « mvhd » (en tête de fichier grâce à faststart). */
+function mp4Seconds(file: string): number {
+  const head = readFileSync(file).subarray(0, 1 << 20);
+  const at = head.indexOf('mvhd');
+  expect(at, `${file} : boîte mvhd en tête de fichier (faststart)`).toBeGreaterThan(0);
+  const version = head[at + 4];
+  // Version 0 : dates sur 4 octets ; version 1 : sur 8 octets. Puis l'échelle de temps et la durée.
+  const timescale = head.readUInt32BE(at + (version === 1 ? 24 : 16));
+  const duration = version === 1 ? Number(head.readBigUInt64BE(at + 28)) : head.readUInt32BE(at + 20);
+  return duration / timescale;
+}
+
+// Les vidéos du fil rouge : le même fichier sert au site et à LinkedIn, sans réencodage, d'où une limite plus haute
+// que les 4 Mo des études de cas. Le MP4 n'est chargé qu'au clic : la page n'en pâtit pas.
+test('fil rouge : la démo et la visite technique, une par langue, présentes et annoncées à leur vraie durée', () => {
+  const names = ['demo', 'technical'];
+  for (const [locale, home] of [
+    ['fr', homeFr],
+    ['en', homeEn],
+  ] as const) {
+    const { items } = home.projectsSection.ecosystem.videos;
+    expect(items.map(({ video }) => video.src)).toEqual(names.map((name) => `/ecosystem/${name}-${locale}.mp4`));
+    for (const { video } of items) {
+      expect(video.poster).toBe(video.src.replace(/\.mp4$/, '.webp'));
+      expect(video.description.length, video.src).toBeGreaterThan(150);
+      const mp4 = path.join('public', video.src);
+      expect(statSync(mp4).size, video.src).toBeLessThan(20 * 1024 * 1024);
+      expect(statSync(path.join('public', video.poster)).size, video.poster).toBeLessThan(150 * 1024);
+      // La durée du bouton est celle qu'affichent les lecteurs : les secondes entières, arrondies vers le bas.
+      expect(video.seconds, video.src).toBe(Math.floor(mp4Seconds(mp4)));
+      expect([video.width, video.height], video.src).toEqual([1920, 1080]);
+    }
+  }
 });

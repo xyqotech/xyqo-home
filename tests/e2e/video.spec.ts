@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { getHome, getProject } from '../../content';
 import { projectSlugs } from '../../content/types';
+import { formatDuration } from '../../lib/format';
 import { locales } from '../../lib/i18n';
 
 // Les vidéos des études de cas : jamais de lecture automatique (WCAG 2.2.2), rien de chargé avant le clic,
@@ -50,6 +51,51 @@ for (const locale of locales) {
       await expect.poll(() => mp4).toContain(video.src);
     });
   }
+}
+
+// Le fil rouge de l'accueil : deux vidéos tournées en production, avec voix et sous-titres. Plus bas que la ligne de
+// flottaison, leurs affiches se chargent à l'approche ; le MP4, seulement au clic, et la lecture garde le son.
+for (const locale of locales) {
+  const { videos } = getHome(locale).projectsSection.ecosystem;
+
+  test(`${locale} · accueil : les vidéos du fil rouge ne se chargent qu'au clic, et jouent avec le son`, async ({ page }) => {
+    const mp4: string[] = [];
+    page.on('request', (request) => {
+      const { pathname } = new URL(request.url());
+      if (pathname.endsWith('.mp4')) mp4.push(pathname);
+    });
+
+    await page.goto(`/${locale}`);
+    const group = page.getByRole('region', { name: videos.title });
+    await expect(group).toBeVisible();
+    const buttons = group.getByRole('button', { name: new RegExp(`^${videos.play}`) });
+    await expect(buttons).toHaveCount(videos.items.length);
+
+    for (const [index, { title, video }] of videos.items.entries()) {
+      const figure = group.locator('figure').nth(index);
+      await expect(figure.getByRole('heading', { name: title })).toBeVisible();
+      const play = figure.getByRole('button');
+      await expect(play).toContainText(`${formatDuration(video.seconds)}, ${videos.voice}`);
+      await expect(play.locator('img')).toHaveAttribute('src', new RegExp(encodeURIComponent(video.poster)));
+      await expect(play.locator('img')).toHaveAttribute('loading', 'lazy');
+      await expect(figure.locator('figcaption')).toContainText(video.description);
+      await expect(figure.locator('figcaption')).toContainText(videos.note);
+    }
+
+    // Avant le clic : aucun lecteur dans la page, aucune requête vers un MP4.
+    await expect(page.locator('video')).toHaveCount(0);
+    expect(mp4).toEqual([]);
+
+    const [first] = videos.items;
+    await buttons.first().click();
+    const player = group.locator('video');
+    await expect(player).toHaveAttribute('src', first.video.src);
+    await expect(player).toBeFocused();
+    expect(await player.evaluate((v: HTMLVideoElement) => !v.muted && v.controls)).toBe(true);
+    await expect.poll(() => mp4).toContain(first.video.src);
+    // L'autre vidéo reste une affiche : rien d'autre n'est téléchargé.
+    expect(mp4.filter((src) => src !== first.video.src)).toEqual([]);
+  });
 }
 
 test('seules les études de cas qui ont une vidéo affichent un lecteur', async ({ page }) => {
