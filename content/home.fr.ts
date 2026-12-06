@@ -248,6 +248,38 @@ export const homeFr: HomeContent = {
         { slug: 'kalmqa-lab', tag: 'infrastructure et supervision' },
       ],
       links: ['fait signer ses baux avec', 'déployé et supervisé par'],
+      videos: {
+        title: 'Les voir travailler ensemble, en production',
+        play: 'Lire la vidéo',
+        voice: 'voix et sous-titres',
+        note: 'Tourné sur les vrais services en production, avec un dossier de démonstration aux noms fictifs.',
+        items: [
+          {
+            title: 'La démo : un bail signé de bout en bout',
+            video: {
+              src: '/ecosystem/demo-fr.mp4',
+              poster: '/ecosystem/demo-fr.webp',
+              width: 1920,
+              height: 1080,
+              seconds: 76,
+              description:
+                "Un bail est préparé sur SenBimo puis envoyé à la signature : SenBimo le transmet à Ytosign par son API. Les locataires signent, puis la société de gestion. Le bail passe seul à « Bail signé », avec son PDF scellé, que l'on vérifie ensuite sur Ytosign. Pour finir, la sonde Prometheus de kalmqa-lab qui surveille Ytosign.",
+            },
+          },
+          {
+            title: "Sous le capot : la même signature, vue de l'intérieur",
+            video: {
+              src: '/ecosystem/technical-fr.mp4',
+              poster: '/ecosystem/technical-fr.webp',
+              width: 1920,
+              height: 1080,
+              seconds: 165,
+              description:
+                "Pour les architectes, tech leads et leads QA. L'architecture des trois produits, reliés par deux liens seulement : l'API et des webhooks signés. Puis ce qui protège la chaîne : un contrat d'API daté et surveillé contre la dérive, l'idempotence, une relève horaire, le PDF vérifié avant d'être enregistré, une version épinglée au déploiement et les alertes de kalmqa-lab. Enfin, les tests de chaque produit, avec leur dernier passage de CI.",
+            },
+          },
+        ],
+      },
     },
   },
   testing: {

@@ -248,6 +248,38 @@ export const homeEn: HomeContent = {
         { slug: 'kalmqa-lab', tag: 'infrastructure and monitoring' },
       ],
       links: ['signs its leases with', 'deployed and monitored by'],
+      videos: {
+        title: 'See them work together, in production',
+        play: 'Play the video',
+        voice: 'voice and subtitles',
+        note: 'Filmed on the real services in production, with a demo file and fictitious names. SenBimo, available in French only, appears in French.',
+        items: [
+          {
+            title: 'The demo: a lease signed end to end',
+            video: {
+              src: '/ecosystem/demo-en.mp4',
+              poster: '/ecosystem/demo-en.webp',
+              width: 1920,
+              height: 1080,
+              seconds: 79,
+              description:
+                'A lease is prepared on SenBimo, then sent for signature: SenBimo hands it to Ytosign through its API. The tenants sign, then the property management company. The lease moves to signed on its own, with its sealed PDF, which is then verified on Ytosign. Last, the Prometheus probe kalmqa-lab keeps on Ytosign.',
+            },
+          },
+          {
+            title: 'Under the hood: the same signature, seen from inside',
+            video: {
+              src: '/ecosystem/technical-en.mp4',
+              poster: '/ecosystem/technical-en.webp',
+              width: 1920,
+              height: 1080,
+              seconds: 178,
+              description:
+                "For architects, tech leads and QA leads. The architecture of the three products, joined by two links only: the API and signed webhooks. Then what protects the chain: a dated API contract watched for drift, idempotency, an hourly sweep, the PDF verified before it is stored, a version pinned at deployment and kalmqa-lab's alerts. Last, each product's tests, with their latest CI run.",
+            },
+          },
+        ],
+      },
     },
   },
   testing: {

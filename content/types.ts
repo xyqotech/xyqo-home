@@ -173,6 +173,16 @@ export interface CaseVideo {
   note?: string;
 }
 
+/**
+ * Vidéo du bloc « Trois produits qui travaillent ensemble » : tournée en production, avec voix et sous-titres incrustés.
+ * Le même fichier sert au site et à LinkedIn : il n'est pas réencodé, d'où sa taille (jusqu'à 18 Mo, chargé au clic).
+ */
+export interface EcosystemVideo {
+  /** Titre affiché au-dessus du lecteur. */
+  title: string;
+  video: CaseVideo;
+}
+
 /** Une ligne de la matrice des tests : ce qui est réellement testé, couche par couche. */
 export interface TestCoverage {
   unit: string;
@@ -332,7 +342,23 @@ export interface HomeContent {
     stackLabel: string;
     audienceLabel: string;
     /** Fil rouge : une chaîne de réalisations reliées ; links[i] relie nodes[i] à nodes[i + 1]. */
-    ecosystem: { title: string; caption: string; nodes: { slug: ProjectSlug; tag: string }[]; links: string[] };
+    ecosystem: {
+      title: string;
+      caption: string;
+      nodes: { slug: ProjectSlug; tag: string }[];
+      links: string[];
+      /** Les trois produits filmés ensemble, en production : la démo, puis la visite technique. */
+      videos: {
+        title: string;
+        /** Texte du bouton, ex. « Lire la vidéo ». */
+        play: string;
+        /** Suit la durée sur le bouton : « 1 min 16 s, voix et sous-titres ». */
+        voice: string;
+        /** Légende commune sous chaque vidéo. */
+        note: string;
+        items: EcosystemVideo[];
+      };
+    };
   };
   testing: {
     title: string;
