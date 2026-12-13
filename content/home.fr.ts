@@ -31,7 +31,7 @@ export const homeFr: HomeContent = {
       { label: "État d'esprit DevOps", detail: 'CI/CD, supervision' },
       { label: 'Ancien développeur', detail: '2009–2012' },
       { label: 'Orienté métier', detail: 'résultats chiffrés' },
-      { label: "Orchestrateur d'IA", detail: 'depuis janvier 2023' },
+      { label: "Orchestrateur d'IA", detail: "l'IA au quotidien depuis janvier 2023" },
     ],
     metrics: [
       { value: '10+', label: "ans d'assurance qualité", source: 'CV, novembre 2026' },
@@ -132,7 +132,7 @@ export const homeFr: HomeContent = {
           orchestrer: {
             title: '3 · Orchestrer',
             subtitle: "Agents d'IA",
-            role: "Depuis janvier 2023, j'orchestre des agents d'IA : chacun a une tâche, un périmètre, des consignes.",
+            role: "J'utilise l'IA au quotidien depuis janvier 2023. Aujourd'hui, j'orchestre des agents d'IA : chacun a une tâche, un périmètre, des consignes.",
             tested: 'Claude Code, GPT, Gemini, n8n, Windsurf, Cursor.',
           },
           garder: {
@@ -173,7 +173,7 @@ export const homeFr: HomeContent = {
               {
                 token: 'Code',
                 text: "J'orchestre des agents d'IA : chacun a une tâche, un périmètre, des consignes. Ils produisent le code.",
-                detail: 'Depuis janvier 2023.',
+                detail: "L'IA au quotidien depuis janvier 2023, des agents aujourd'hui.",
               },
               {
                 text: 'Les quality gates jouent les tests du contrat : rien ne passe sans eux, humain ou IA.',
@@ -358,7 +358,7 @@ export const homeFr: HomeContent = {
       {
         title: "Orchestration d'IA",
         items: [
-          "Agents d'IA au quotidien depuis janvier 2023 ; aujourd'hui : Claude Code, GPT, Gemini, Cursor, Windsurf, n8n",
+          "L'IA au quotidien depuis janvier 2023 ; aujourd'hui, des agents d'IA avec Claude Code, GPT, Gemini, Cursor, Windsurf, n8n",
           'Une tâche, un périmètre et des consignes par agent',
           "Le code écrit par l'IA passe les mêmes quality gates et la même revue",
           'Quand un agent se trompe, le test qui échoue devient sa consigne',

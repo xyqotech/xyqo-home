@@ -31,7 +31,7 @@ export const homeEn: HomeContent = {
       { label: 'DevOps mindset', detail: 'CI/CD, monitoring' },
       { label: 'Former developer', detail: '2009–2012' },
       { label: 'Business-centric', detail: 'measured results' },
-      { label: 'AI orchestrator', detail: 'since January 2023' },
+      { label: 'AI orchestrator', detail: 'AI in daily use since January 2023' },
     ],
     metrics: [
       { value: '10+', label: 'years in quality assurance', source: 'Résumé, November 2026' },
@@ -132,7 +132,7 @@ export const homeEn: HomeContent = {
           orchestrer: {
             title: '3 · Orchestrate',
             subtitle: 'AI agents',
-            role: 'Since January 2023, I have orchestrated AI agents: each gets a task, a scope and instructions.',
+            role: 'I have used AI daily since January 2023. Today I orchestrate AI agents: each gets a task, a scope and instructions.',
             tested: 'Claude Code, GPT, Gemini, n8n, Windsurf, Cursor.',
           },
           garder: {
@@ -173,7 +173,7 @@ export const homeEn: HomeContent = {
               {
                 token: 'Code',
                 text: 'I orchestrate AI agents: each gets a task, a scope and instructions. They produce the code.',
-                detail: 'Since January 2023.',
+                detail: 'AI in daily use since January 2023, agents today.',
               },
               {
                 text: "Quality gates run the contract's tests: nothing gets through without them, human or AI.",
@@ -358,7 +358,7 @@ export const homeEn: HomeContent = {
       {
         title: 'AI orchestration',
         items: [
-          'AI agents daily since January 2023; today: Claude Code, GPT, Gemini, Cursor, Windsurf, n8n',
+          'AI in daily use since January 2023; today, AI agents with Claude Code, GPT, Gemini, Cursor, Windsurf, n8n',
           'One task, one scope and clear instructions per agent',
           'AI-written code goes through the same quality gates and the same review',
           'When an agent gets it wrong, the failing test becomes its instruction',

@@ -145,3 +145,18 @@ test("l'en-tête met l'expert d'abord : l'orchestration d'IA est le dernier rep�
     expect(home.hero.traits.at(-1)!.detail).toMatch(/2023/);
   }
 });
+
+test("janvier 2023 date l'usage de l'IA, pas l'orchestration d'agents", () => {
+  const dated = { fr: /janvier 2023/g, en: /January 2023/g };
+  // « Agents d'IA au quotidien depuis janvier 2023 » ne doit pas passer : le motif exige « l'IA », pas « d'IA ».
+  const usage = { fr: /l'IA au quotidien depuis janvier 2023/gi, en: /AI (in daily use|daily) since January 2023/g };
+  for (const [locale, home] of [
+    ['fr', homeFr],
+    ['en', homeEn],
+  ] as const) {
+    const text = JSON.stringify(home);
+    const mentions = text.match(dated[locale]) ?? [];
+    expect(mentions.length, locale).toBeGreaterThan(0);
+    expect(text.match(usage[locale]) ?? [], locale).toHaveLength(mentions.length);
+  }
+});
